@@ -15,7 +15,9 @@ MediaLightbox::MediaLightbox(QWidget *parent)
       m_nextButton(new QPushButton(tr("Next \u25b6"), this)),
       m_downloadButton(new QPushButton(tr("Download"), this)),
       m_deleteButton(new QPushButton(tr("🗑 Delete"), this)),
-      m_closeButton(new QPushButton(tr("Close"), this)), m_currentIndex(-1) {
+      m_closeButton(new QPushButton(tr("Close"), this)),
+      m_rawButton(new QPushButton(tr("Download raw frames"), this)),
+      m_currentIndex(-1) {
 
   setWindowTitle(tr("Media Preview"));
   setMinimumSize(600, 500);
@@ -47,6 +49,7 @@ MediaLightbox::MediaLightbox(QWidget *parent)
   QHBoxLayout *buttonLayout = new QHBoxLayout;
   buttonLayout->addWidget(m_deleteButton);
   buttonLayout->addStretch();
+  buttonLayout->addWidget(m_rawButton);
   buttonLayout->addWidget(m_downloadButton);
   buttonLayout->addWidget(m_closeButton);
 
@@ -65,6 +68,10 @@ MediaLightbox::MediaLightbox(QWidget *parent)
   connect(m_downloadButton, &QPushButton::clicked, this, [this]() {
     emit downloadRequested(m_mediaInfo);
   });
+
+  m_rawButton->setVisible(false);
+  connect(m_rawButton, &QPushButton::clicked, this,
+          [this]() { emit rawDownloadRequested(m_sessionDir); });
 
   connect(m_deleteButton, &QPushButton::clicked, this, [this]() {
     emit deleteRequested(m_mediaInfo);
@@ -124,6 +131,14 @@ void MediaLightbox::setMedia(const QJsonObject &mediaInfo,
     info += QStringLiteral(" | %1: %2").arg(tr("Camera"), camStr);
 
   m_info = info;
+  // Astro sessions keep their single frames beside the stacked picture
+  m_sessionDir = mediaInfo.value("astroImageDetails")
+                     .toObject()
+                     .value("srcDir")
+                     .toString();
+  if (m_sessionDir.isEmpty() && mediaType == 4)
+    m_sessionDir = QFileInfo(filePath).path();
+  m_rawButton->setVisible(mediaType == 4 && !m_sessionDir.isEmpty());
   m_infoLabel->setText(info);
 
   setWindowTitle(fileName);

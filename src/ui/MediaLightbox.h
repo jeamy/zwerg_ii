@@ -26,6 +26,8 @@ public:
 signals:
   void downloadRequested(const QJsonObject &mediaInfo);
   void deleteRequested(const QJsonObject &mediaInfo);
+  // sessionDir: the astro session folder on the device
+  void rawDownloadRequested(const QString &sessionDir);
 
 protected:
   void keyPressEvent(QKeyEvent *event) override;
@@ -46,6 +48,8 @@ private:
   QPushButton *m_downloadButton;
   QPushButton *m_deleteButton;
   QPushButton *m_closeButton;
+  QPushButton *m_rawButton;
+  QString m_sessionDir;
   QJsonObject m_mediaInfo;
   QVector<QJsonObject> m_mediaList;
   QVector<QPixmap> m_thumbnails;

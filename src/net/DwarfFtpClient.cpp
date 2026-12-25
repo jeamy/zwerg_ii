@@ -27,6 +27,11 @@ DwarfFtpClient::DwarfFtpClient(QObject *parent)
           &DwarfFtpClient::onDataDisconnected);
   connect(m_dataSocket, &QTcpSocket::errorOccurred, this,
           &DwarfFtpClient::onDataError);
+
+  m_timeout.setSingleShot(true);
+  m_timeout.setInterval(TIMEOUT_MS);
+  connect(&m_timeout, &QTimer::timeout, this,
+          [this]() { finishDownload(false, tr("Connection timeout")); });
 }
 
 DwarfFtpClient::~DwarfFtpClient() { cleanup(); }
@@ -59,6 +64,19 @@ void DwarfFtpClient::downloadToMemory(
   qDebug() << "[FtpClient] Queued memory download:" << remotePath
            << "queue size:" << m_queue.size() << "state:" << static_cast<int>(m_state);
 
+  tryStartNextJob();
+}
+
+void DwarfFtpClient::listDirectory(
+    const QString &host, const QString &remoteDir,
+    std::function<void(bool ok, const QByteArray &)> callback) {
+  Job job;
+  job.host = host;
+  job.remotePath = remoteDir;
+  job.listCallback = callback;
+  job.type = JobType::List;
+
+  m_queue.enqueue(job);
   tryStartNextJob();
 }
 
@@ -111,6 +129,7 @@ void DwarfFtpClient::startNextJob() {
   m_dataBuffer.clear();
   m_controlBuffer.clear();
   m_fileSize = -1;
+  m_transferConfirmed = false;
 
   qDebug() << "[FtpClient] Starting job:" << m_currentJob.remotePath
            << "type" << static_cast<int>(m_currentJob.type);
@@ -121,12 +140,7 @@ void DwarfFtpClient::startNextJob() {
   m_state = State::Connecting;
   m_controlSocket->connectToHost(m_currentJob.host, FTP_PORT);
 
-  // Timeout
-  QTimer::singleShot(TIMEOUT_MS, this, [this]() {
-    if (m_state != State::Idle && m_state != State::Done) {
-      finishDownload(false, tr("Connection timeout"));
-    }
-  });
+  m_timeout.start();
 }
 
 void DwarfFtpClient::sendCommand(const QString &cmd) {
@@ -273,8 +287,9 @@ void DwarfFtpClient::handleResponse(int code, const QString &line) {
 
   case State::Downloading:
     if (code == 226) {
-      // Transfer complete
-      finishDownload(true);
+      // The data connection may still be delivering the rest
+      m_transferConfirmed = true;
+      finishWhenDataComplete();
     }
     break;
 
@@ -307,12 +322,15 @@ void DwarfFtpClient::connectToDataPort(const QString &pasvResponse) {
 void DwarfFtpClient::onDataConnected() {
   qDebug() << "[FtpClient] Data connection established";
   m_state = State::SendingRetr;
-  sendCommand(QString("RETR %1").arg(m_currentJob.remotePath));
+  sendCommand(QString(m_currentJob.type == JobType::List ? "LIST %1"
+                                                        : "RETR %1")
+                  .arg(m_currentJob.remotePath));
 }
 
 void DwarfFtpClient::onDataReadyRead() {
   QByteArray data = m_dataSocket->readAll();
   m_dataBuffer.append(data);
+  m_timeout.start();
 
   if (m_fileSize > 0) {
     emit downloadProgress(m_currentJob.remotePath, m_dataBuffer.size(),
@@ -323,7 +341,15 @@ void DwarfFtpClient::onDataReadyRead() {
 void DwarfFtpClient::onDataDisconnected() {
   qDebug() << "[FtpClient] Data connection closed, received"
            << m_dataBuffer.size() << "bytes";
-  // Data transfer complete, wait for 226 response on control channel
+  finishWhenDataComplete();
+}
+
+void DwarfFtpClient::finishWhenDataComplete() {
+  if (!m_transferConfirmed ||
+      m_dataSocket->state() != QAbstractSocket::UnconnectedState)
+    return;
+  m_dataBuffer.append(m_dataSocket->readAll());
+  finishDownload(true);
 }
 
 void DwarfFtpClient::onDataError(QAbstractSocket::SocketError error) {
@@ -346,6 +372,18 @@ void DwarfFtpClient::finishDownload(bool success, const QString &error) {
     return;
 
   m_state = State::Done;
+  m_timeout.stop();
+
+  // A directory listing may be empty; it has its own callback
+  if (m_currentJob.type == JobType::List) {
+    const QByteArray listing = m_dataBuffer;
+    const auto callback = m_currentJob.listCallback;
+    cleanup();
+    QTimer::singleShot(200, this, &DwarfFtpClient::tryStartNextJob);
+    if (callback)
+      callback(success, listing);
+    return;
+  }
 
   // Handle delete operation
   if (m_currentJob.type == JobType::Delete) {

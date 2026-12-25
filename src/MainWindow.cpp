@@ -27,6 +27,7 @@
 #include "ui/HelpWindow.h"
 #include "ui/ParametersOverlayPanel.h"
 #include "ui/MediaLightbox.h"
+#include "ui/RawDownloadDialog.h"
 #include "ui/StarMapWidget.h"
 #include "ui/TrackingOverlayWidget.h"
 #include <QButtonGroup>
@@ -3526,6 +3527,18 @@ void MainWindow::onMediaItemClicked(QListWidgetItem *item) {
   lightbox->setMediaList(mediaList, currentIndex, thumbnails);
   m_currentLightbox = lightbox;
 
+  connect(lightbox, &MediaLightbox::rawDownloadRequested, this,
+          [this](const QString &sessionDir) {
+            QString target = m_downloadDir;
+            if (target.isEmpty())
+              target = QStandardPaths::writableLocation(
+                  QStandardPaths::DownloadLocation);
+            // Owned by the main window: stays open when the preview closes
+            auto *dialog = new RawDownloadDialog(
+                m_ipInput->text().trimmed(), sessionDir, target, this);
+            dialog->show();
+          });
+
   connect(lightbox, &MediaLightbox::downloadRequested, this,
           [this](const QJsonObject &mediaInfo) {
             // Create a temporary item to trigger download
@@ -3547,11 +3560,17 @@ void MainWindow::onMediaItemClicked(QListWidgetItem *item) {
         }
 
         // Confirm deletion
-        QMessageBox::StandardButton reply = QMessageBox::question(
-            this, tr("Delete Media"),
+        QString question =
             tr("Are you sure you want to delete '%1' from the DWARF II?")
-                .arg(fileName),
-            QMessageBox::Yes | QMessageBox::No);
+                .arg(fileName);
+        if (mediaInfo.value(QStringLiteral("mediaType")).toInt() == 4) {
+          question += QStringLiteral("\n\n") +
+                      tr("This is an astro session: the device may delete the "
+                         "whole session including its raw frames.");
+        }
+        QMessageBox::StandardButton reply = QMessageBox::question(
+            this, tr("Delete Media"), question,
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
 
         if (reply == QMessageBox::Yes) {
           statusBar()->showMessage(tr("Deleting %1...").arg(fileName), 0);
@@ -3649,7 +3668,9 @@ void MainWindow::onMediaItemClicked(QListWidgetItem *item) {
                       }
                     });
 
-            m_httpClient->deleteMedia(filePath);
+            m_httpClient->deleteMedia(
+                filePath, mediaInfo.value(QStringLiteral("mediaType")).toInt(),
+                mediaInfo.value(QStringLiteral("fileName")).toString());
             
           } else {
             QMessageBox::warning(this, tr("Delete Failed"),

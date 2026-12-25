@@ -108,7 +108,7 @@ void HelpWindow::updateContent() {
             <h3>6. Galerie (GALERIE)</h3>
             <ul>
                 <li>Fotos, Videos, Serien, Astro und Panoramen von der SD-Karte.</li>
-                <li>Ein Klick öffnet die Vorschau mit <b>Herunterladen</b> und <b>Löschen</b>. Der Zielordner wird unter SETUP gewählt.</li>
+                <li>Ein Klick öffnet die Vorschau mit <b>Herunterladen</b> und <b>Löschen</b>. Der Zielordner wird unter SETUP gewählt. Bei Astro-Aufnahmen holt <b>Rohbilder herunterladen</b> die FITS-Einzelbilder (oft mehrere GB); ein abgebrochener Download wird beim nächsten Start fortgesetzt.</li>
             </ul>
 
             <h3>7. Einstellungen (SETUP)</h3>
@@ -181,7 +181,7 @@ void HelpWindow::updateContent() {
             <h3>6. Gallery (GAL)</h3>
             <ul>
                 <li>Photos, videos, bursts, astro and panoramas from the SD card.</li>
-                <li>A click opens the preview with <b>Download</b> and <b>Delete</b>. Choose the target folder under SET.</li>
+                <li>A click opens the preview with <b>Download</b> and <b>Delete</b>. Choose the target folder under SET. For astro sessions <b>Download raw frames</b> fetches the single FITS frames (often several GB); an interrupted download continues when started again.</li>
             </ul>
 
             <h3>7. Settings (SET)</h3>

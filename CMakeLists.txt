@@ -101,6 +101,8 @@ set(SOURCES
     src/net/DwarfMtpClient.cpp
     src/net/DwarfMtpClient.h
     src/ui/MediaLightbox.cpp
+    src/ui/RawDownloadDialog.cpp
+    src/ui/RawDownloadDialog.h
     src/ui/MediaLightbox.h
     src/ui/CameraSettingsPanel.cpp
     src/ui/CameraSettingsPanel.h

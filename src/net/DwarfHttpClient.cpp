@@ -100,11 +100,13 @@ void DwarfHttpClient::fetchDefaultParamsConfig() {
   (*fetchOnPort)(HTTP_PORT, true);
 }
 
-void DwarfHttpClient::deleteMedia(const QString &filePath) {
+void DwarfHttpClient::deleteMedia(const QString &filePath, int mediaType,
+                                  const QString &fileName) {
   auto sendDeleteRequest =
       std::make_shared<std::function<void(bool legacyFallbackAllowed)>>();
 
-  *sendDeleteRequest = [this, filePath, sendDeleteRequest](bool legacyFallbackAllowed) {
+  *sendDeleteRequest = [this, filePath, mediaType, fileName,
+                        sendDeleteRequest](bool legacyFallbackAllowed) {
     const bool useLegacyEndpoint = !legacyFallbackAllowed;
     const QString endpoint = useLegacyEndpoint ? QStringLiteral("/sdcard/deleteFile")
                                                : QStringLiteral("/album/delete");
@@ -118,9 +120,9 @@ void DwarfHttpClient::deleteMedia(const QString &filePath) {
       payload.insert(QStringLiteral("filePath"), filePath);
     } else {
       QJsonObject item;
-      item.insert(QStringLiteral("mediaType"), 0);
+      item.insert(QStringLiteral("mediaType"), mediaType);
       item.insert(QStringLiteral("filePath"), filePath);
-      item.insert(QStringLiteral("fileName"), QFileInfo(filePath).fileName());
+      item.insert(QStringLiteral("fileName"), fileName);
 
       QJsonArray datas;
       datas.append(item);
@@ -134,7 +136,8 @@ void DwarfHttpClient::deleteMedia(const QString &filePath) {
 
     QNetworkReply *reply = m_manager->post(request, doc.toJson());
     connect(reply, &QNetworkReply::finished, this,
-            [this, reply, filePath, sendDeleteRequest, legacyFallbackAllowed]() {
+            [this, reply, filePath, sendDeleteRequest, legacyFallbackAllowed,
+             useLegacyEndpoint]() {
               const QByteArray responseData = reply->readAll();
               const int httpCode =
                   reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -162,9 +165,27 @@ void DwarfHttpClient::deleteMedia(const QString &filePath) {
                 const int code = obj.value(QStringLiteral("code")).toInt(-1);
                 const QString msg = obj.value(QStringLiteral("msg")).toString();
 
-                if (code == 0 || msg.contains(QStringLiteral("success"),
-                                              Qt::CaseInsensitive)) {
+                // "code 0" only says the request was understood: each
+                // deleted item carries isSuccess
+                bool deleted = useLegacyEndpoint &&
+                               (code == 0 ||
+                                msg.contains(QStringLiteral("success"),
+                                             Qt::CaseInsensitive));
+                const QJsonArray items =
+                    obj.value(QStringLiteral("data")).toArray();
+                for (const QJsonValue &v : items) {
+                  const QJsonObject item = v.toObject();
+                  if (item.value(QStringLiteral("filePath")).toString() ==
+                          filePath &&
+                      item.value(QStringLiteral("isSuccess")).toBool())
+                    deleted = true;
+                }
+
+                if (deleted) {
                   emit mediaDeleted(filePath);
+                } else if (code == 0 && !useLegacyEndpoint) {
+                  emit deleteError(filePath,
+                                   tr("The DWARF II did not delete the file."));
                 } else if (legacyFallbackAllowed &&
                            (msg.contains(QStringLiteral("not implemented"),
                                          Qt::CaseInsensitive) ||

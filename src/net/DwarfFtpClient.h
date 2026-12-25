@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QTimer>
 #include <QObject>
 #include <QTcpSocket>
 #include <QString>
@@ -45,6 +46,10 @@ public:
    * @param remotePath Remote file path to delete
    * @param callback Called with success status
    */
+  // Directory listing (LIST output); ok=false if it could not be read
+  void listDirectory(const QString &host, const QString &remoteDir,
+                     std::function<void(bool ok, const QByteArray &)> callback);
+
   void deleteFile(const QString &host, const QString &remotePath,
                   std::function<void(bool success, const QString &error)> callback);
 
@@ -83,7 +88,7 @@ private:
     Done
   };
 
-  enum class JobType { Download, DownloadToMemory, Delete };
+  enum class JobType { Download, DownloadToMemory, Delete, List };
 
   struct Job {
     QString host;
@@ -92,6 +97,7 @@ private:
     QString deleteDir;  // for delete jobs: directory to CWD into
     std::function<void(const QByteArray &)> memoryCallback;
     std::function<void(bool, const QString &)> deleteCallback;
+    std::function<void(bool, const QByteArray &)> listCallback;
     JobType type;
   };
 
@@ -102,6 +108,7 @@ private:
   void connectToDataPort(const QString &pasvResponse);
   void finishDownload(bool success, const QString &error = QString());
   void cleanup();
+  void finishWhenDataComplete();
 
   QTcpSocket *m_controlSocket;
   QTcpSocket *m_dataSocket;
@@ -113,6 +120,8 @@ private:
   QString m_dataHost;
   quint16 m_dataPort;
   qint64 m_fileSize;
+  QTimer m_timeout;                  // restarted while data flows
+  bool m_transferConfirmed = false;  // 226 seen, data may still be coming
 
   static constexpr int FTP_PORT = 21;
   static constexpr int TIMEOUT_MS = 60000; // 60 seconds for slow connections

@@ -21,7 +21,10 @@ public:
   // Name, SD card and firmware version. The answer also carries passwords;
   // only these values leave the client.
   void fetchDeviceInfo();
-  void deleteMedia(const QString &filePath);
+  // mediaType and fileName as the device lists them; with another type it
+  // answers "code 0" but deletes nothing
+  void deleteMedia(const QString &filePath, int mediaType,
+                   const QString &fileName);
   void setDeviceName(const QString &newName,
                      const QString &oldName = QString());
   void setDevicePassword(const QString &oldPassword,
