@@ -30,7 +30,7 @@ Not every function has been verified against a device yet.
 
 - **Verified on a DWARF II:** live view; brightness, contrast, saturation, hue and sharpness, exposure, gain and color temperature on both cameras; photo and burst (tele and wide), video (tele), timelapse (tele and wide); autofocus; gallery download; motor control with the arrow keys in all four directions; dual-camera linkage; stopping a calibration. GOTO and a successful calibration need a night sky and are untested. Single-step and hold focus are acknowledged by the device, their movement was not measured.
 - **Open:** object tracking has not been shown to work. The direction of the IR filter switch is unconfirmed, and the wide camera reports white balance auto/manual the other way round than the tele camera.
-- **One controller at a time:** close the DWARFLAB app on the phone, otherwise the device may refuse the connection (`DEVICE_OCCUPIED`).
+- **One controller at a time:** close the DWARFLAB app on the phone, otherwise the device may refuse the connection (`DEVICE_OCCUPIED`). Conversely, a newly connecting client (another app or a second instance) makes the device drop the existing connection.
 
 ## Features
 
