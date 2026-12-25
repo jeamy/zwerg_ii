@@ -236,6 +236,7 @@ private:
     // Current selection
     CelestialObject m_selectedObject;
 
+    int m_calibrationRun = 0; // invalidates delayed starts after a stop
     bool m_hasPendingGoto = false;
     int m_pendingGotoRetryCount = 0;
     bool m_pendingGotoWaitingCalibration = false;

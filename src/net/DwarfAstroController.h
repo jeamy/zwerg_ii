@@ -67,6 +67,7 @@ public:
 signals:
     void calibrationStarted();
     void calibrationProgress(int step, int total);
+    void calibrationPlateSolving(int attempt);
     void calibrationCompleted(bool success);
     void calibrationFailed(const QString &error, int code = 0);
     
@@ -98,6 +99,7 @@ private:
     
     DwarfWebSocketClient *m_client = nullptr;
     int m_currentSpecialTargetIndex = -1;
+    bool m_calibrationStopRequested = false;
     
     // Stacking state tracking
     int m_stackingState = 0; // 0=idle, 1=capturing, 2=stacking

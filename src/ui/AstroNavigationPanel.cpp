@@ -1179,6 +1179,15 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             m_calibrationStatusLabel->setText(msg);
             Ui::setState(m_calibrationStatusLabel, "info");
         });
+        connect(m_astroController, &DwarfAstroController::calibrationPlateSolving, this, [this](int attempt) {
+            if (m_calibrationTimeoutTimer)
+                m_calibrationTimeoutTimer->stop();
+            m_calibrateButton->setEnabled(false);
+            if (m_cancelCalibrationButton)
+                m_cancelCalibrationButton->setEnabled(true);
+            m_calibrationStatusLabel->setText(tr("Plate solving, attempt %1...").arg(attempt));
+            Ui::setState(m_calibrationStatusLabel, "info");
+        });
         connect(m_astroController, &DwarfAstroController::calibrationCompleted, this, [this](bool success) {
             if (m_calibrationTimeoutTimer)
                 m_calibrationTimeoutTimer->stop();
@@ -1190,8 +1199,8 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                 m_calibrationStatusLabel->setText(tr("Calibrated successfully"));
                 Ui::setState(m_calibrationStatusLabel, "ok");
             } else {
-                m_calibrationStatusLabel->setText(tr("Calibration failed"));
-                Ui::setState(m_calibrationStatusLabel, "error");
+                m_calibrationStatusLabel->setText(tr("Stopped"));
+                Ui::setState(m_calibrationStatusLabel, "muted");
             }
 
             if (success && m_hasPendingGoto && m_pendingGotoWaitingCalibration) {
@@ -1209,8 +1218,10 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                 Ui::setState(m_calibrationStatusLabel, "warn");
                 
                 // Retry after 2 seconds
-                QTimer::singleShot(2000, this, [this]() {
-                    onCalibrateClicked();
+                const int run = m_calibrationRun;
+                QTimer::singleShot(2000, this, [this, run]() {
+                    if (run == m_calibrationRun)
+                        onCalibrateClicked();
                 });
                 return;
             }
@@ -1560,6 +1571,7 @@ void AstroNavigationPanel::onGotoClicked() {
 void AstroNavigationPanel::onStopGotoClicked() {
     if (m_astroController) {
         qDebug() << "Stopping GOTO...";
+        ++m_calibrationRun;
         m_astroController->stopGoto();
         m_gotoButton->setEnabled(true);
         m_gotoButton->setText(tr("GOTO"));
@@ -1590,8 +1602,9 @@ void AstroNavigationPanel::onCalibrateClicked() {
     
     // Increase delay to ensure Astro mode (goLive) is fully initialized.
     // Error -11501 suggests the device needs more time to transition.
-    QTimer::singleShot(1500, this, [this]() {
-        if (m_astroController) {
+    const int run = ++m_calibrationRun;
+    QTimer::singleShot(1500, this, [this, run]() {
+        if (m_astroController && run == m_calibrationRun) {
             m_astroController->startCalibration();
             if (m_calibrationTimeoutTimer)
                 m_calibrationTimeoutTimer->start(20000); // 20s timeout
@@ -1604,6 +1617,14 @@ void AstroNavigationPanel::onCancelCalibrationClicked() {
         return;
 
     qDebug() << "Stopping calibration...";
+    // Drop delayed starts, retries and a GOTO waiting for this calibration
+    ++m_calibrationRun;
+    m_hasPendingGoto = false;
+    m_pendingGotoRetryCount = 0;
+    m_pendingGotoWaitingCalibration = false;
+    m_gotoButton->setEnabled(true);
+    m_gotoButton->setText(tr("GOTO"));
+    m_stopGotoButton->setEnabled(false);
     m_astroController->stopCalibration();
     
     // Fallback: also send stop GOTO, as calibration is often part of a GOTO process
@@ -1667,8 +1688,9 @@ void AstroNavigationPanel::startPendingGoto(int delayMs) {
     }
 
     m_pendingGotoWaitingCalibration = true;
-    QTimer::singleShot(delayMs, this, [this]() {
-        if (!m_astroController || !m_hasPendingGoto)
+    const int run = ++m_calibrationRun;
+    QTimer::singleShot(delayMs, this, [this, run]() {
+        if (!m_astroController || !m_hasPendingGoto || run != m_calibrationRun)
             return;
 
         if (!m_pendingGotoWaitingCalibration)

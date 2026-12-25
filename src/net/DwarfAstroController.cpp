@@ -68,6 +68,7 @@ void DwarfAstroController::sendCommand(quint32 cmd, const QByteArray &data) {
 
 void DwarfAstroController::startCalibration() {
     qDebug() << "Starting calibration...";
+    m_calibrationStopRequested = false;
     dwarf::ReqStartCalibration req;
     sendCommand(AstroCmd::START_CALIBRATION, 
                 QByteArray::fromStdString(req.SerializeAsString()));
@@ -78,6 +79,7 @@ void DwarfAstroController::startCalibration() {
 
 void DwarfAstroController::stopCalibration() {
     qDebug() << "Stopping calibration...";
+    m_calibrationStopRequested = true;
     dwarf::ReqStopCalibration req;
     sendCommand(AstroCmd::STOP_CALIBRATION,
                 QByteArray::fromStdString(req.SerializeAsString()));
@@ -717,24 +719,21 @@ void DwarfAstroController::handleNotification(quint32 cmd, const QByteArray &dat
             dwarf::ResNotifyStateAstroCalibration res;
             if (res.ParseFromArray(data.data(), data.size())) {
                 qDebug() << "Calibration state:" << res.state() << "code:" << res.code();
+                // AstroState of the API: 0 idle, 1 running, 2 stopping,
+                // 3 stopped, 4 plate solving (field 2 then counts attempts)
                 switch (res.state()) {
-                    case 0: break; // Idle/Stopped - don't emit as error
-                    case 1: emit calibrationStarted(); break;
-                    case 2:
+                    case 1:
+                        if (!m_calibrationStopRequested)
+                            emit calibrationStarted();
+                        break;
                     case 3:
-                        // State 3 is often "Tracking" or "Success" on some firmware versions,
-                        // especially when it follows a sequence of photos.
-                        emit calibrationCompleted(true);
+                        emit calibrationCompleted(!m_calibrationStopRequested);
                         break;
                     case 4:
-                        // State 4 indicates progress (taking photos)
-                        emit calibrationProgress(res.code(), 3);
+                        if (!m_calibrationStopRequested)
+                            emit calibrationPlateSolving(res.code());
                         break;
                     default:
-                        // Unknown states are emitted as failures only if code is non-zero
-                        if (res.code() != 0) {
-                            emit calibrationFailed(QString("Error code: %1").arg(res.code()), res.code());
-                        }
                         break;
                 }
             }
