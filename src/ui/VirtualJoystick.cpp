@@ -41,15 +41,15 @@ void VirtualJoystick::paintEvent(QPaintEvent *) {
 
     // Draw Handle
     QRadialGradient gradient(m_handlePos, m_handleRadius);
-    gradient.setColorAt(0, QColor(39, 174, 96, 200));
-    gradient.setColorAt(1, QColor(39, 174, 96, 0)); 
+    gradient.setColorAt(0, QColor(174, 216, 60, 200));
+    gradient.setColorAt(1, QColor(174, 216, 60, 0)); 
 
     p.setPen(Qt::NoPen);
     p.setBrush(gradient);
     p.drawEllipse(m_handlePos, m_handleRadius, m_handleRadius);
     
     // Draw handle border
-    p.setPen(QPen(QColor(39, 174, 96, 255), 2));
+    p.setPen(QPen(QColor(174, 216, 60, 255), 2));
     p.setBrush(Qt::NoBrush);
     // Make the physical handle ring smaller than the glow
     p.drawEllipse(m_handlePos, m_handleRadius * 0.6, m_handleRadius * 0.6);

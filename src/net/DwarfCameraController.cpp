@@ -3,29 +3,20 @@
 #include "notify.pb.h"
 #include "ProtobufHelper.h"
 
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QTimer>
-#include <cmath>
+#include <QUrl>
 
 using dwarf::ReqOpenCamera;
 using dwarf::ReqPhoto;
 using dwarf::ReqBurst;
-using dwarf::ReqSetAllParams;
 using dwarf::ReqStartTimelapsePhoto;
 using dwarf::ReqStartRecord;
 using dwarf::ReqStopRecord;
-using dwarf::ResGetAllParams;
-using dwarf::ReqSetExpMode;
-using dwarf::ReqSetGain;
-using dwarf::ReqSetGainMode;
-using dwarf::ReqSetHue;
-using dwarf::ReqSetIRCut;
-using dwarf::ReqSetBrightness;
-using dwarf::ReqSetContrast;
-using dwarf::ReqSetExp;
-using dwarf::ReqSetSaturation;
-using dwarf::ReqSetSharpness;
-using dwarf::ReqSetWBMode;
-
 namespace {
 inline int clampInt(int value, int minV, int maxV) {
   return std::max(minV, std::min(maxV, value));
@@ -39,153 +30,51 @@ inline void appendVarint(QByteArray &data, quint64 value) {
   data.append(static_cast<char>(value));
 }
 
-inline void appendInt32Varint(QByteArray &data, int value) {
-  const int64_t v = static_cast<int64_t>(static_cast<int32_t>(value));
-  appendVarint(data, static_cast<quint64>(v));
+// proto3 field: zero values are omitted
+inline void appendField(QByteArray &data, int field, quint64 value) {
+  if (value == 0)
+    return;
+  data.append(static_cast<char>(field << 3));
+  appendVarint(data, value);
 }
 
-static constexpr quint64 kModule15WideSelectorOffset = 0x1000000000000ULL;
-
-static constexpr quint64 kModule15SelectorImageParamsInit =
-    0x10100000000000dULL;
-static constexpr quint64 kModule15SelectorBrightnessTele =
-    0x101000000000004ULL;
-static constexpr quint64 kModule15SelectorContrastTele = 0x101000000000005ULL;
-static constexpr quint64 kModule15SelectorSharpnessTele =
-    0x101000000000006ULL;
-static constexpr quint64 kModule15SelectorSaturationTele =
-    0x101000000000007ULL;
-static constexpr quint64 kModule15SelectorHueTele = 0x101000000000008ULL;
-
-inline quint64 module15SelectorFor(DwarfCameraController::CameraKind kind,
-                                   quint64 teleSelector) {
-  return (kind == DwarfCameraController::CameraKind::Tele)
-             ? teleSelector
-             : (teleSelector + kModule15WideSelectorOffset);
+inline quint64 int32Bits(int value) {
+  return static_cast<quint64>(static_cast<qint64>(value));
 }
 
-// Scale UI value (0-100) to API value (0-255) for
-// brightness/contrast/saturation Formula: B = (A + 100) * 255.0 / 200, where A
-// is -100 to 100 For our 0-100 slider: map 0->0, 50->127.5, 100->255
-inline int scaleToApi255(int value0to100) {
-  int a = clampInt(value0to100, -100, 100);
-  return clampInt(static_cast<int>(std::lround((a + 100) * 255.0 / 200.0)), 0,
-                  255);
-}
-
-// Scale UI value (0-100) to API value for hue
-// Formula: B = (A + 180) * 255.0 / 360, where A is -180 to 180
-inline int scaleHueToApi(int value0to100) {
-  int a = clampInt(value0to100, -180, 180);
-  return clampInt(static_cast<int>(std::lround((a + 180) * 255.0 / 360.0)), 0,
-                  255);
-}
-
-inline int scaleFromApi255(int value0to255) {
-  int b = clampInt(value0to255, 0, 255);
-  // Reverse of: B = (A + 100) * 255 / 200, with A in [-100, 100]
-  // A = B * 200 / 255 - 100
-  double a = (static_cast<double>(b) * 200.0 / 255.0) - 100.0;
-  return clampInt(static_cast<int>(std::lround(a)), -100, 100);
-}
-
-inline int scaleHueFromApi(int value0to255) {
-  int b = clampInt(value0to255, 0, 255);
-  // Reverse of: B = (A + 180) * 255 / 360, with A in [-180, 180]
-  // A = B * 360 / 255 - 180
-  double a = (static_cast<double>(b) * 360.0 / 255.0) - 180.0;
-  return clampInt(static_cast<int>(std::lround(a)), -180, 180);
-}
-
-inline int scaleWideSaturationToApi100(int value) {
-  int a = clampInt(value, -100, 100);
-  return clampInt(static_cast<int>(std::lround((a + 100) * 100.0 / 200.0)), 0,
-                  100);
-}
-
-inline int scaleWideSaturationFromApi100(int value) {
-  int b = clampInt(value, 0, 100);
-  double a = (static_cast<double>(b) * 200.0 / 100.0) - 100.0;
-  return clampInt(static_cast<int>(std::lround(a)), -100, 100);
-}
-
-inline int scaleWideHueToApi2000(int value) {
-  int a = clampInt(value, -180, 180);
-  return clampInt(static_cast<int>(std::lround(a * 2000.0 / 180.0)), -2000,
-                  2000);
-}
-
-inline int scaleWideHueFromApi2000(int value) {
-  int b = clampInt(value, -2000, 2000);
-  double a = static_cast<double>(b) * 180.0 / 2000.0;
-  return clampInt(static_cast<int>(std::lround(a)), -180, 180);
-}
-
-inline int scaleWideSharpnessToApi1to7(int value) {
-  int a = clampInt(value, 0, 100);
-  return clampInt(static_cast<int>(std::lround(a * 6.0 / 100.0 + 1.0)), 1, 7);
-}
-
-inline int scaleWideSharpnessFromApi1to7(int value) {
-  int b = clampInt(value, 1, 7);
-  double a = (static_cast<double>(b) - 1.0) * 100.0 / 6.0;
-  return clampInt(static_cast<int>(std::lround(a)), 0, 100);
-}
-
-inline QString kindKey(DwarfCameraController::CameraKind kind) {
-  return (kind == DwarfCameraController::CameraKind::Tele) ? QStringLiteral("tele")
-                                                          : QStringLiteral("wide");
-}
-
+constexpr quint32 kModuleShooting = 14;
+constexpr quint32 kModuleParams = 15;
+constexpr quint32 kCmdGetShootingMode = 16405;
+constexpr quint32 kCmdShootingModeChanged = 15261;
+constexpr quint32 kCmdSetExposure = 16700;
+constexpr quint32 kCmdSetGain = 16701;
+constexpr quint32 kCmdSetWhiteBalance = 16702;
+constexpr quint32 kCmdSetIntParam = 16703;
+constexpr quint32 kCmdNotifyParam = 15264;
 } // namespace
 
 DwarfCameraController::DwarfCameraController(QObject *parent)
-    : QObject(parent), m_client(nullptr), m_teleCameraOpenRequested(false), m_wideCameraOpenRequested(false) {
-  qWarning() << "[DwarfCameraController] Created with" << (parent ? "valid" : "null") << "parent";
-  // Initialize with sensible defaults
-  // Tele camera defaults
-  m_teleParams.set_exp_mode(0);      // Auto exposure
-  m_teleParams.set_exp_index(10);    // Mid-range exposure
-  m_teleParams.set_gain_mode(0);     // Auto gain
-  m_teleParams.set_gain_index(15);   // Mid-range gain
-  m_teleParams.set_ircut_value(0);   // IR-Cut ON (day mode)
-  m_teleParams.set_wb_mode(0);       // Auto white balance
-  m_teleParams.set_wb_index_type(0); // Color temperature
-  m_teleParams.set_wb_index(5);      // ~5500K
-  m_teleParams.set_brightness(128);  // 50%
-  m_teleParams.set_contrast(128);    // 50%
-  m_teleParams.set_hue(128);         // 50%
-  m_teleParams.set_saturation(128);  // 50%
-  m_teleParams.set_sharpness(50);    // 50%
-  m_teleParams.set_jpg_quality(90);  // High quality
-
-  // Wide camera defaults (same as tele)
-  m_wideParams.set_exp_mode(0);
-  m_wideParams.set_exp_index(8); // Mid-range for wide
-  m_wideParams.set_gain_mode(0);
-  m_wideParams.set_gain_index(5); // Mid-range for wide (0-100)
-  m_wideParams.set_ircut_value(0);
-  m_wideParams.set_wb_mode(0);
-  m_wideParams.set_wb_index_type(0);
-  m_wideParams.set_wb_index(5);
-  m_wideParams.set_brightness(0);
-  m_wideParams.set_contrast(0);
-  m_wideParams.set_hue(0);
-  m_wideParams.set_saturation(80);
-  m_wideParams.set_sharpness(2);
-  m_wideParams.set_jpg_quality(90);
+    : QObject(parent), m_client(nullptr) {
+  m_refreshTimer.setSingleShot(true);
+  m_refreshTimer.setInterval(300);
+  connect(&m_refreshTimer, &QTimer::timeout, this,
+          &DwarfCameraController::requestShootingMode);
 }
 
 void DwarfCameraController::setClient(DwarfWebSocketClient *client) {
   m_client = client;
-  m_module15ImageParamsInitialized = false;
+  m_refreshTimer.stop();
+  m_modeId = 0;
+  m_cameras[0] = CameraParams();
+  m_cameras[1] = CameraParams();
   if (!m_client) {
     m_teleCameraOpenRequested = false;
     m_wideCameraOpenRequested = false;
     m_teleRecordModeOpenAttempted = false;
+    return;
   }
-  qWarning() << "[DwarfCameraController] setClient called with"
-             << (client ? "valid" : "null") << "client";
+  connect(m_client, &DwarfWebSocketClient::connected, this,
+          [this]() { m_refreshTimer.start(); });
 }
 
 void DwarfCameraController::openCamera(CameraKind kind, bool binning,
@@ -354,358 +243,291 @@ void DwarfCameraController::stopRecord(CameraKind kind) {
   m_client->sendCommand(moduleIdFor(kind), cmdStopRecordFor(kind), data);
 }
 
-void DwarfCameraController::setExposureMode(CameraKind kind, int mode) {
-  qWarning() << "[DwarfCameraController] setExposureMode" << mode << "for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  mode = clampInt(mode, 0, 1);
-  p.set_exp_mode(mode);
-  // Use sendSingleInt32 which always serializes the field (even for value 0)
-  sendSingleInt32(kind, cmdSetExpModeFor(kind), mode);
+DwarfCameraController::Param
+DwarfCameraController::param(CameraKind kind, const QString &name) const {
+  return m_cameras[static_cast<int>(kind)].params.value(name);
+}
 
-  // Fetch params to sync UI with actual values (especially when switching
-  // Auto->Manual) Add a small delay to allow the camera to process the mode
-  // change
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
+void DwarfCameraController::setParam(CameraKind kind, const QString &name,
+                                     quint32 cmd, int mode, int value) {
+  if (!m_client || !m_client->isConnected()) {
+    emit errorOccurred("Camera client not connected");
+    return;
+  }
+
+  Param p = param(kind, name);
+  if (p.id == 0) {
+    qWarning() << "[DwarfCameraController] No parameter" << name
+               << "for camera" << static_cast<int>(kind) << "in mode"
+               << m_modeId;
+    emit errorOccurred(
+        QStringLiteral("Camera parameter not available: %1").arg(name));
+    m_refreshTimer.start();
+    return;
+  }
+  p.mode = mode;
+  p.value = value;
+  m_cameras[static_cast<int>(kind)].params.insert(name, p);
+
+  QByteArray data;
+  appendField(data, 1, p.id);
+  if (cmd == kCmdSetIntParam) {
+    appendField(data, 2, int32Bits(value));
+  } else {
+    appendField(data, 2, int32Bits(mode));
+    appendField(data, 3, int32Bits(value));
+  }
+  qDebug() << "[DwarfCameraController] set" << name << "mode" << mode
+           << "value" << value << "cmd" << cmd;
+  m_client->sendCommand(kModuleParams, cmd, data);
+}
+
+void DwarfCameraController::setExposureMode(CameraKind kind, int mode) {
+  setParam(kind, "exp", kCmdSetExposure, clampInt(mode, 0, 1),
+           param(kind, "exp").value);
+  m_refreshTimer.start();
 }
 
 void DwarfCameraController::setExposureIndex(CameraKind kind, int index) {
-  qWarning() << "[DwarfCameraController] setExposureIndex" << index << "for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  p.set_exp_index(index);
-  sendSingleInt32(kind, cmdSetExpFor(kind), index);
-
-  // Refresh from device to see actual/clamped exposure index
-  QTimer::singleShot(250, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-void DwarfCameraController::setGainMode(CameraKind kind, int mode) {
-  qWarning() << "[DwarfCameraController] setGainMode" << mode << "for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  mode = clampInt(mode, 0, 1);
-  p.set_gain_mode(mode);
-  sendSingleInt32(kind, cmdSetGainModeFor(kind), mode);
-
-  // Fetch params to sync UI
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-
+  setParam(kind, "exp", kCmdSetExposure, 1, index);
+  m_refreshTimer.start();
 }
 
 void DwarfCameraController::setGainIndex(CameraKind kind, int index) {
-  qWarning() << "[DwarfCameraController] setGainIndex" << index << "for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  p.set_gain_index(index);
-  sendSingleInt32(kind, cmdSetGainFor(kind), index);
+  // The device only offers manual gain
+  setParam(kind, "gain", kCmdSetGain, 1, index);
 }
 
 void DwarfCameraController::setIrCut(CameraKind kind, int value) {
   if (kind != CameraKind::Tele)
     return;
-
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  value = clampInt(value, 0, 1);
-  p.set_ircut_value(value);
-  sendSingleInt32(kind, cmdSetIrCutFor(kind), value);
+  setParam(kind, "filterType", kCmdSetIntParam, 0, clampInt(value, 0, 1));
 }
 
 void DwarfCameraController::setWhiteBalanceMode(CameraKind kind, int mode) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  mode = clampInt(mode, 0, 1);
-  p.set_wb_mode(mode);
-
-  if (kind == CameraKind::Tele) {
-    // Use specific command for Tele (10025)
-    sendSingleInt32(kind, 10025u, mode);
-  } else {
-    // Use specific command for Wide (12018)
-    sendSingleInt32(kind, 12018u, mode);
-  }
-
-  // Fetch params to sync UI
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
+  setParam(kind, "wb", kCmdSetWhiteBalance, clampInt(mode, 0, 1),
+           param(kind, "wb").value);
+  m_refreshTimer.start();
 }
 
 void DwarfCameraController::setWhiteBalanceByTemperature(CameraKind kind,
-                                                         int ctIndex) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  p.set_wb_index_type(0); // 0: color temperature
-  p.set_wb_index(ctIndex);
-
-  if (kind == CameraKind::Tele) {
-    // Use specific command for Tele (10029)
-    sendSingleInt32(kind, 10029u, ctIndex);
-  } else {
-    // Use specific command for Wide (12020)
-    sendSingleInt32(kind, 12020u, ctIndex);
-  }
+                                                         int kelvin) {
+  setParam(kind, "wb", kCmdSetWhiteBalance, 1, kelvin);
 }
 
 void DwarfCameraController::setBrightness(CameraKind kind, int value) {
-  qWarning() << "[DwarfCameraController] setBrightness" << value << "for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele) {
-    int scaledValue = scaleToApi255(value);
-    p.set_brightness(scaledValue);
-    ensureModule15ImageParamsInitialized();
-    sendModule15Cmd16703(
-        module15SelectorFor(kind, kModule15SelectorBrightnessTele), scaledValue);
-  } else {
-    const int v = clampInt(value, -100, 100);
-    p.set_brightness(v);
-    ensureModule15ImageParamsInitialized();
-    const quint64 selector =
-        module15SelectorFor(kind, kModule15SelectorBrightnessTele);
-    if (v == 0) {
-      sendModule15Cmd16703(selector);
-    } else {
-      sendModule15Cmd16703(selector, v);
-    }
-  }
-
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-void DwarfCameraController::setContrast(CameraKind kind, int value) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele) {
-    int scaledValue = scaleToApi255(value);
-    p.set_contrast(scaledValue);
-    ensureModule15ImageParamsInitialized();
-    sendModule15Cmd16703(
-        module15SelectorFor(kind, kModule15SelectorContrastTele), scaledValue);
-  } else {
-    const int v = clampInt(value, -100, 100);
-    p.set_contrast(v);
-    ensureModule15ImageParamsInitialized();
-    const quint64 selector =
-        module15SelectorFor(kind, kModule15SelectorContrastTele);
-    if (v == 0) {
-      sendModule15Cmd16703(selector);
-    } else {
-      sendModule15Cmd16703(selector, v);
-    }
-  }
-
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-void DwarfCameraController::setHue(CameraKind kind, int value) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  int scaledValue = 0;
-  if (kind == CameraKind::Tele) {
-    scaledValue = scaleHueToApi(value);
-  } else {
-    scaledValue = scaleWideHueToApi2000(value);
-  }
-  p.set_hue(scaledValue);
-  ensureModule15ImageParamsInitialized();
-  sendModule15Cmd16703(module15SelectorFor(kind, kModule15SelectorHueTele),
-                       scaledValue);
-
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-void DwarfCameraController::setSaturation(CameraKind kind, int value) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  int scaledValue = 0;
-  if (kind == CameraKind::Tele) {
-    scaledValue = scaleToApi255(value);
-  } else {
-    scaledValue = scaleWideSaturationToApi100(value);
-  }
-  p.set_saturation(scaledValue);
-  ensureModule15ImageParamsInitialized();
-  sendModule15Cmd16703(
-      module15SelectorFor(kind, kModule15SelectorSaturationTele), scaledValue);
-
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-void DwarfCameraController::setSharpness(CameraKind kind, int value) {
-  ReqSetAllParams &p = (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  int scaledValue = 0;
-  if (kind == CameraKind::Tele) {
-    scaledValue = clampInt(value, 0, 100);
-  } else {
-    scaledValue = scaleWideSharpnessToApi1to7(value);
-  }
-  p.set_sharpness(scaledValue);
-  ensureModule15ImageParamsInitialized();
-  sendModule15Cmd16703(
-      module15SelectorFor(kind, kModule15SelectorSharpnessTele), scaledValue);
-
-  QTimer::singleShot(200, this, [this, kind]() { fetchAllParams(kind); });
-}
-
-bool DwarfCameraController::irCutEnabled(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.ircut_value() != 0;
+  setParam(kind, "brightness", kCmdSetIntParam, 0, clampInt(value, -100, 100));
 }
 
 int DwarfCameraController::brightness(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele)
-    return scaleFromApi255(p.brightness());
-  return clampInt(p.brightness(), -100, 100);
+  return param(kind, "brightness").value;
+}
+
+void DwarfCameraController::setContrast(CameraKind kind, int value) {
+  setParam(kind, "contrast", kCmdSetIntParam, 0, clampInt(value, -100, 100));
 }
 
 int DwarfCameraController::contrast(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele)
-    return scaleFromApi255(p.contrast());
-  return clampInt(p.contrast(), -100, 100);
+  return param(kind, "contrast").value;
 }
 
-int DwarfCameraController::saturation(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele)
-    return scaleFromApi255(p.saturation());
-  return scaleWideSaturationFromApi100(p.saturation());
+void DwarfCameraController::setHue(CameraKind kind, int value) {
+  setParam(kind, "hue", kCmdSetIntParam, 0, clampInt(value, -180, 180));
 }
 
 int DwarfCameraController::hue(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele)
-    return scaleHueFromApi(p.hue());
-  return scaleWideHueFromApi2000(p.hue());
+  return param(kind, "hue").value;
+}
+
+void DwarfCameraController::setSaturation(CameraKind kind, int value) {
+  setParam(kind, "saturation", kCmdSetIntParam, 0, clampInt(value, -100, 100));
+}
+
+int DwarfCameraController::saturation(CameraKind kind) const {
+  return param(kind, "saturation").value;
+}
+
+void DwarfCameraController::setSharpness(CameraKind kind, int value) {
+  setParam(kind, "sharpness", kCmdSetIntParam, 0, clampInt(value, 0, 100));
 }
 
 int DwarfCameraController::sharpness(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  if (kind == CameraKind::Tele)
-    return clampInt(p.sharpness(), 0, 100);
-  return scaleWideSharpnessFromApi1to7(p.sharpness());
+  return param(kind, "sharpness").value;
+}
+
+bool DwarfCameraController::irCutEnabled(CameraKind kind) const {
+  return param(kind, "filterType").value != 0;
 }
 
 int DwarfCameraController::exposureMode(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.exp_mode();
+  return param(kind, "exp").mode;
 }
 
 int DwarfCameraController::exposureIndex(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.exp_index();
-}
-
-int DwarfCameraController::gainMode(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.gain_mode();
+  return param(kind, "exp").value;
 }
 
 int DwarfCameraController::gainIndex(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.gain_index();
+  return param(kind, "gain").value;
 }
 
 int DwarfCameraController::whiteBalanceMode(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.wb_mode();
+  return param(kind, "wb").mode;
 }
 
-int DwarfCameraController::whiteBalanceTemperatureIndex(CameraKind kind) const {
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-  return p.wb_index();
+int DwarfCameraController::whiteBalanceTemperature(CameraKind kind) const {
+  return param(kind, "wb").value;
 }
 
-void DwarfCameraController::fetchAllParams(CameraKind kind) {
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] Cannot fetch params: not connected";
-    emit errorOccurred("Camera client not connected");
+QVector<QPair<int, QString>>
+DwarfCameraController::exposureOptions(CameraKind kind) const {
+  return m_cameras[static_cast<int>(kind)].exposureOptions;
+}
+
+QVector<QPair<int, int>>
+DwarfCameraController::gainOptions(CameraKind kind) const {
+  return m_cameras[static_cast<int>(kind)].gainOptions;
+}
+
+void DwarfCameraController::fetchAllParams(CameraKind) {
+  m_refreshTimer.start();
+}
+
+void DwarfCameraController::requestShootingMode() {
+  if (m_client && m_client->isConnected())
+    m_client->sendCommand(kModuleShooting, kCmdGetShootingMode, QByteArray());
+}
+
+void DwarfCameraController::loadParams(int modeId) {
+  if (!m_client)
+    return;
+  QNetworkRequest request(QUrl(
+      QStringLiteral("http://%1:8082/shootingMode/getParamAndSetting")
+          .arg(m_client->ip())));
+  request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+  request.setTransferTimeout(5000);
+  const QByteArray body = QJsonDocument(QJsonObject{{"modeId", modeId}})
+                              .toJson(QJsonDocument::Compact);
+  QNetworkReply *reply = m_network.post(request, body);
+  connect(reply, &QNetworkReply::finished, this, [this, reply, modeId]() {
+    reply->deleteLater();
+    if (!m_client || modeId != m_modeId)
+      return;
+    if (reply->error() != QNetworkReply::NoError) {
+      emit errorOccurred(reply->errorString());
+      return;
+    }
+    applyParams(reply->readAll());
+  });
+}
+
+void DwarfCameraController::applyParams(const QByteArray &json) {
+  const QJsonArray cameras = QJsonDocument::fromJson(json)
+                                 .object()
+                                 .value("data")
+                                 .toObject()
+                                 .value("cameraParams")
+                                 .toArray();
+  if (cameras.isEmpty()) {
+    emit errorOccurred("Device returned no camera parameters");
     return;
   }
 
-  // CMD_CAMERA_TELE_GET_ALL_PARAMS = 10036, WIDE = 12027
-  quint32 cmd = (kind == CameraKind::Tele) ? 10036u : 12027u;
-  qWarning() << "[DwarfCameraController] Fetching all params for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide");
+  for (const QJsonValue &cameraValue : cameras) {
+    const QJsonObject camera = cameraValue.toObject();
+    const int id = camera.value("cameraId").toInt(-1);
+    if (id != 0 && id != 1)
+      continue;
+    CameraParams result;
 
-  // Empty request body for GET_ALL_PARAMS
-  m_client->sendCommand(moduleIdFor(kind), cmd, QByteArray());
+    auto read = [&result](const QJsonObject &o) {
+      Param p;
+      p.id = static_cast<quint64>(o.value("paramId").toInteger());
+      p.mode = o.value("currentMode").toInt();
+      p.value = o.value("currentValue").toInt();
+      result.params.insert(o.value("name").toString(), p);
+    };
+
+    const QJsonObject special = camera.value("specialParams").toObject();
+    for (const QJsonValue &v : special)
+      read(v.toObject());
+    const QJsonArray general = camera.value("generalParams").toArray();
+    for (const QJsonValue &v : general)
+      read(v.toObject());
+
+    const QJsonArray exposures =
+        special.value("exp").toObject().value("values").toArray();
+    for (const QJsonValue &v : exposures) {
+      const QJsonObject o = v.toObject();
+      result.exposureOptions.append(
+          {o.value("value").toInt(), o.value("name").toString()});
+    }
+    const QJsonArray gains =
+        special.value("gain").toObject().value("values").toArray();
+    for (const QJsonValue &v : gains)
+      result.gainOptions.append({v.toInt(), v.toInt()});
+
+    m_cameras[id] = result;
+  }
+
+  emit allParamsReceived(CameraKind::Tele);
+  emit allParamsReceived(CameraKind::Wide);
+}
+
+void DwarfCameraController::handleShootingMessage(quint32 cmd,
+                                                  const QByteArray &data) {
+  if (cmd == kCmdShootingModeChanged) {
+    m_refreshTimer.start();
+    return;
+  }
+  if (cmd != kCmdGetShootingMode)
+    return;
+  // Field 1 (varint) of the response is the current shooting mode
+  if (data.size() < 2 || data.at(0) != 0x08)
+    return;
+  m_modeId = static_cast<quint8>(data.at(1)) & 0x7F;
+  loadParams(m_modeId);
+}
+
+void DwarfCameraController::handleParamNotification(const QByteArray &data) {
+  quint64 fields[4] = {0, 0, 0, 0};
+  int pos = 0;
+  auto readVarint = [&data, &pos](quint64 &out) {
+    out = 0;
+    for (int shift = 0; shift < 64 && pos < data.size(); shift += 7) {
+      const quint8 byte = static_cast<quint8>(data.at(pos++));
+      out |= static_cast<quint64>(byte & 0x7F) << shift;
+      if (byte < 0x80)
+        return true;
+    }
+    return false;
+  };
+  while (pos < data.size()) {
+    quint64 key = 0, value = 0;
+    // Only integer parameters are of interest here
+    if (!readVarint(key) || (key & 7) != 0 || !readVarint(value))
+      return;
+    if ((key >> 3) < 4)
+      fields[key >> 3] = value;
+  }
+
+  for (int camera = 0; camera < 2; ++camera) {
+    auto &params = m_cameras[camera].params;
+    for (auto it = params.begin(); it != params.end(); ++it) {
+      if (it->id != fields[1])
+        continue;
+      it->mode = static_cast<int>(fields[2]);
+      it->value = static_cast<int>(static_cast<qint64>(fields[3]));
+      emit allParamsReceived(static_cast<CameraKind>(camera));
+      return;
+    }
+  }
 }
 
 void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
                                                 const QByteArray &data) {
   // Determine camera kind from module ID
   CameraKind kind = (moduleId == 1) ? CameraKind::Tele : CameraKind::Wide;
-
-  if ((moduleId == 1 || moduleId == 2) && (cmd == 10038 || cmd == 12038)) {
-    dwarf::ResGetAllFeatureParams response;
-    if (response.ParseFromArray(data.data(), data.size())) {
-      qWarning() << "[DwarfCameraController] Received all FEATURE params for"
-                 << (kind == CameraKind::Tele ? "Tele" : "Wide")
-                 << "code=" << response.code()
-                 << "param_count=" << response.all_feature_params_size();
-
-      const int limit = std::min(response.all_feature_params_size(), 80);
-      for (int i = 0; i < limit; ++i) {
-        const auto &param = response.all_feature_params(i);
-        if (param.id() == 6 || param.id() == 7) {
-          qWarning() << "[DwarfCameraController] FEATURE Param id=" << param.id()
-                     << "auto_mode=" << param.auto_mode()
-                     << "mode_index=" << param.mode_index()
-                     << "index=" << param.index()
-                     << "continue_value=" << param.continue_value();
-        }
-      }
-
-      qWarning() << "[DwarfCameraController] FEATURE params dump (first" << limit << ")"
-                 << (kind == CameraKind::Tele ? "Tele" : "Wide");
-      for (int i = 0; i < limit; ++i) {
-        const auto &param = response.all_feature_params(i);
-        qWarning() << "[DwarfCameraController] FEATURE Param id=" << param.id()
-                   << "auto_mode=" << param.auto_mode()
-                   << "mode_index=" << param.mode_index()
-                   << "index=" << param.index()
-                   << "continue_value=" << param.continue_value();
-      }
-    } else {
-      qWarning() << "[DwarfCameraController] Failed to parse FEATURE params response for"
-                 << (kind == CameraKind::Tele ? "Tele" : "Wide")
-                 << ", data size:"
-                 << data.size();
-    }
-    return;
-  }
-
-  // Handle SET_FEATURE_PARAM response (CMD 10037 on both Tele/Wide modules)
-  if ((moduleId == 1 || moduleId == 2) && (cmd == 10037 || cmd == 12037)) {
-    dwarf::ComResponse res;
-    const bool ok = res.ParseFromArray(data.data(), data.size());
-    const int code = ok ? res.code() : -1;
-    qWarning() << "[DwarfCameraController] SetFeatureParam response for"
-               << (kind == CameraKind::Tele ? "Tele" : "Wide")
-               << "cmd=" << cmd
-               << "ok=" << ok << "code=" << code
-               << "data_size=" << data.size();
-    return;
-  }
-
-  // Handle SET_EXP response (Tele: 10009, Wide: 12004)
-  if ((moduleId == 1 && cmd == 10009) || (moduleId == 2 && cmd == 12004)) {
-    dwarf::ComResponse res;
-    const bool ok = res.ParseFromArray(data.data(), data.size());
-    const int code = ok ? res.code() : -1;
-    qWarning() << "[DwarfCameraController] SetExposure response for"
-               << (kind == CameraKind::Tele ? "Tele" : "Wide")
-               << "ok=" << ok << "code=" << code;
-    return;
-  }
 
   // Handle PHOTO response (10002 for Tele, 12022 for Wide)
   if ((moduleId == 1 && cmd == 10002) || (moduleId == 2 && cmd == 12022)) {
@@ -791,84 +613,15 @@ void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
     }
     return;
   }
-
-  // Handle GET_ALL_PARAMS response (10036 for Tele, 12027 for Wide)
-  if ((moduleId == 1 && cmd == 10036) || (moduleId == 2 && cmd == 12027)) {
-    dwarf::ResGetAllParams response;
-    if (response.ParseFromArray(data.data(), data.size())) {
-      qWarning() << "[DwarfCameraController] Received all params for"
-                 << (kind == CameraKind::Tele ? "Tele" : "Wide")
-                 << "code=" << response.code()
-                 << "param_count=" << response.all_params_size();
-
-      // Update local params from response
-      // The response contains repeated CommonParam with id, auto_mode, index
-      // fields
-      ReqSetAllParams &p =
-          (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-
-      for (const auto &param : response.all_params()) {
-        int id = param.id();
-        int autoMode = param.auto_mode(); // 0=Auto, 1=Manual
-        int index = param.index();
-
-        // Keep logging focused; full spam makes debugging harder.
-        if (id == 1 || id == 2) {
-          qWarning() << "[DwarfCameraController] Param id=" << id
-                     << "auto_mode=" << autoMode << "index=" << index;
-        }
-
-        // Map parameter IDs to our local params
-        // Based on typical DWARF parameter IDs:
-        switch (id) {
-        case 1: // Exposure
-          p.set_exp_mode(autoMode);
-          p.set_exp_index(index);
-          break;
-        case 2: // Gain
-          p.set_gain_mode(autoMode);
-          p.set_gain_index(index);
-          break;
-        case 3: // Brightness
-          p.set_brightness(index);
-          break;
-        case 4: // Contrast
-          p.set_contrast(index);
-          break;
-        case 5: // Saturation
-          p.set_saturation(index);
-          break;
-        case 6: // Hue
-          p.set_hue(index);
-          break;
-        case 7: // Sharpness
-          p.set_sharpness(index);
-          break;
-        case 8: // White Balance
-          p.set_wb_mode(autoMode);
-          p.set_wb_index_type(param.mode_index());
-          p.set_wb_index(index);
-          break;
-        case 9: // IR-Cut
-          p.set_ircut_value(index);
-          break;
-        default:
-          qWarning() << "[DwarfCameraController] Unknown param id:" << id;
-          break;
-        }
-      }
-
-      emit allParamsReceived(kind);
-    } else {
-      qWarning() << "[DwarfCameraController] Failed to parse ResGetAllParams, "
-                    "data size:"
-                 << data.size();
-    }
-  }
 }
 
 void DwarfCameraController::handleNotification(quint32 cmd,
                                                const QByteArray &data) {
+  if (cmd == kCmdNotifyParam) {
+    handleParamNotification(data);
+    return;
+  }
+
   if (cmd == 15218u || cmd == 15220u) {
     dwarf::ResNotifyBurstProgress progress;
     if (!progress.ParseFromArray(data.data(), data.size()))
@@ -889,34 +642,8 @@ void DwarfCameraController::handleNotification(quint32 cmd,
   }
 }
 
-void DwarfCameraController::sendSetAllParams(CameraKind kind) {
-  qWarning() << "[DwarfCameraController] sendSetAllParams called for"
-             << (kind == CameraKind::Tele ? "Tele" : "Wide")
-             << "m_client=" << m_client
-             << "isConnected=" << (m_client ? m_client->isConnected() : false);
-
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] ERROR: Camera client not connected!";
-    emit errorOccurred("Camera client not connected");
-    return;
-  }
-
-  const ReqSetAllParams &p =
-      (kind == CameraKind::Tele) ? m_teleParams : m_wideParams;
-
-  QByteArray data = ProtobufHelper::serialize(p);
-  qWarning() << "[DwarfCameraController] Sending SetAllParams module="
-             << moduleIdFor(kind) << "cmd=" << cmdSetAllParamsFor(kind)
-             << "dataSize=" << data.size();
-  m_client->sendCommand(moduleIdFor(kind), cmdSetAllParamsFor(kind), data);
-}
-
 quint32 DwarfCameraController::moduleIdFor(CameraKind kind) const {
   return (kind == CameraKind::Tele) ? 1u : 2u; // MODULE_CAMERA_TELE / _WIDE
-}
-
-quint32 DwarfCameraController::cmdSetAllParamsFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10035u : 12028u;
 }
 
 quint32 DwarfCameraController::cmdOpenCameraFor(CameraKind kind) const {
@@ -953,119 +680,4 @@ quint32 DwarfCameraController::cmdStartRecordFor(CameraKind kind) const {
 
 quint32 DwarfCameraController::cmdStopRecordFor(CameraKind kind) const {
   return (kind == CameraKind::Tele) ? 10006u : 0u;
-}
-
-// Individual parameter command IDs (SET commands, not GET!)
-// Tele: SET = odd numbers, GET = even numbers
-// Wide: similar pattern starting at 12000
-quint32 DwarfCameraController::cmdSetExpModeFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10007u : 12002u; // SET_EXP_MODE
-}
-
-quint32 DwarfCameraController::cmdSetExpFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10009u : 12004u; // SET_EXP
-}
-
-quint32 DwarfCameraController::cmdSetGainModeFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10011u : 12005u; // SET_GAIN_MODE
-}
-
-quint32 DwarfCameraController::cmdSetGainFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10013u : 12006u; // SET_GAIN
-}
-
-quint32 DwarfCameraController::cmdSetBrightnessFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10015u : 12008u; // SET_BRIGHTNESS
-}
-
-quint32 DwarfCameraController::cmdSetContrastFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10017u : 12010u; // SET_CONTRAST
-}
-
-quint32 DwarfCameraController::cmdSetSaturationFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10019u : 12012u; // SET_SATURATION
-}
-
-quint32 DwarfCameraController::cmdSetHueFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10021u : 12014u; // SET_HUE
-}
-
-quint32 DwarfCameraController::cmdSetSharpnessFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10023u : 12016u; // SET_SHARPNESS
-}
-
-quint32 DwarfCameraController::cmdSetIrCutFor(CameraKind kind) const {
-  return (kind == CameraKind::Tele) ? 10031u : 12018u; // SET_IRCUT
-}
-
-void DwarfCameraController::sendModule15Cmd16703(quint64 selector) {
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] ERROR: Camera client not connected!";
-    emit errorOccurred("Camera client not connected");
-    return;
-  }
-
-  QByteArray data;
-  data.append(static_cast<char>(0x08));
-  appendVarint(data, selector);
-
-  qWarning() << "[DwarfCameraController] Sending module=15 cmd=16703 selector=0x"
-             << QString::number(static_cast<qulonglong>(selector), 16)
-             << "dataSize=" << data.size() << "hex=" << data.toHex();
-  m_client->sendCommand(15u, 16703u, data);
-}
-
-void DwarfCameraController::sendModule15Cmd16703(quint64 selector, int value) {
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] ERROR: Camera client not connected!";
-    emit errorOccurred("Camera client not connected");
-    return;
-  }
-
-  QByteArray data;
-  data.append(static_cast<char>(0x08));
-  appendVarint(data, selector);
-  data.append(static_cast<char>(0x10));
-  appendInt32Varint(data, value);
-
-  qWarning() << "[DwarfCameraController] Sending module=15 cmd=16703 selector=0x"
-             << QString::number(static_cast<qulonglong>(selector), 16)
-             << "value=" << value << "dataSize=" << data.size()
-             << "hex=" << data.toHex();
-  m_client->sendCommand(15u, 16703u, data);
-}
-
-void DwarfCameraController::ensureModule15ImageParamsInitialized() {
-  if (m_module15ImageParamsInitialized)
-    return;
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] ERROR: Camera client not connected!";
-    emit errorOccurred("Camera client not connected");
-    return;
-  }
-
-  sendModule15Cmd16703(kModule15SelectorImageParamsInit, 1);
-  sendModule15Cmd16703(kModule15SelectorImageParamsInit);
-  m_module15ImageParamsInitialized = true;
-}
-
-void DwarfCameraController::sendSingleInt32(CameraKind kind, quint32 cmd,
-                                            int value) {
-  if (!m_client || !m_client->isConnected()) {
-    qWarning() << "[DwarfCameraController] ERROR: Camera client not connected!";
-    emit errorOccurred("Camera client not connected");
-    return;
-  }
-
-  // Create a simple protobuf message with just an int32 value field
-  // The DWARF API expects: message { int32 value = 1; }
-  QByteArray data;
-  // Protobuf encoding: field 1, wire type 0 (varint) = 0x08, then varint value
-  data.append(static_cast<char>(0x08)); // field 1, varint
-  appendInt32Varint(data, value);
-
-  qWarning() << "[DwarfCameraController] Sending single param module="
-             << moduleIdFor(kind) << "cmd=" << cmd << "value=" << value
-             << "dataSize=" << data.size();
-  m_client->sendCommand(moduleIdFor(kind), cmd, data);
 }

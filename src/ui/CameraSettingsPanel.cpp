@@ -1,3 +1,4 @@
+#include "UiBehaviour.h"
 #include "CameraSettingsPanel.h"
 #include "../AppConfig.h"
 #include "../net/DwarfCameraController.h"
@@ -10,6 +11,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QSizePolicy>
+#include <QMouseEvent>
+#include <QSignalBlocker>
 #include <QSlider>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -60,11 +63,29 @@ const QVector<QPair<int, int>> CameraSettingsPanel::s_wideGainValues = {
     {21, 70}, {24, 80}, {27, 90}, {30, 100}, {33, 110}, {36, 120}};
 
 // White balance color temperatures in Kelvin
+// Gain values offered by the camera until the device list has been read
+static const QVector<QPair<int, int>> s_cameraGainValues = {
+    {0, 0},     {2, 2},     {5, 5},     {10, 10},   {20, 20},   {30, 30},
+    {40, 40},   {50, 50},   {60, 60},   {70, 70},   {80, 80},   {90, 90},
+    {100, 100}, {110, 110}, {120, 120}, {130, 130}, {140, 140}, {150, 150},
+    {160, 160}, {170, 170}, {180, 180}, {190, 190}, {200, 200}, {210, 210},
+    {220, 220}, {230, 230}, {240, 240}};
+
 const QVector<int> CameraSettingsPanel::s_wbTemperatureValues = {
-    2800, 3200, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000};
+    2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900,
+    4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100,
+    5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900, 6000, 6100, 6200, 6300,
+    6400, 6500, 6600, 6700, 6800, 6900, 7000, 7100, 7200, 7300, 7400, 7500};
 
 CameraSettingsPanel::CameraSettingsPanel(QWidget *parent) : QWidget(parent) {
   setupUi();
+  for (QLabel *value :
+       {m_exposureValueLabel, m_gainValueLabel, m_brightnessValueLabel,
+        m_contrastValueLabel, m_saturationValueLabel, m_sharpnessValueLabel,
+        m_hueValueLabel, m_wbTemperatureValueLabel}) {
+    value->setProperty("role", "value");
+  }
+  setupInputHandling();
   updateRangesForMode();
   updateButtonStates();
 }
@@ -170,10 +191,6 @@ void CameraSettingsPanel::applyDefaultParamsConfig(const QJsonDocument &document
     m_teleExposureValuesDyn = teleExp;
   if (!wideExp.isEmpty())
     m_wideExposureValuesDyn = wideExp;
-  if (!teleGain.isEmpty())
-    m_teleGainValuesDyn = teleGain;
-  if (!wideGain.isEmpty())
-    m_wideGainValuesDyn = wideGain;
 
   updateRangesForMode();
   updateValueLabels();
@@ -181,6 +198,11 @@ void CameraSettingsPanel::applyDefaultParamsConfig(const QJsonDocument &document
 
 void CameraSettingsPanel::setDisplayMode(DisplayMode mode) {
   m_displayMode = mode;
+  // Docked in the side column the buttons need a margin, floating they don't
+  if (auto *l = layout()) {
+    const int margin = mode == DisplayMode::CaptureOnly ? 10 : 0;
+    l->setContentsMargins(margin, margin, margin, margin);
+  }
 
   const bool compact = (m_displayMode == DisplayMode::Compact);
   const bool captureOnly = (m_displayMode == DisplayMode::CaptureOnly);
@@ -336,6 +358,9 @@ void CameraSettingsPanel::setupUi() {
   m_gainModeCombo->addItem(tr("Manual"));
   exposureLayout->addWidget(gainModeLabel, 2, 0);
   exposureLayout->addWidget(m_gainModeCombo, 2, 1, 1, 2);
+  // The device only offers manual gain: nothing to choose
+  gainModeLabel->hide();
+  m_gainModeCombo->hide();
 
   // Gain value
   QLabel *gainLabel = new QLabel(tr("Gain:"), m_exposureGroup);
@@ -375,7 +400,7 @@ void CameraSettingsPanel::setupUi() {
   imageLayout->setColumnStretch(1, 1);
 
   // IR-Cut filter
-  m_irCutCheckBox = new QCheckBox(tr("IR-Cut (Day mode)"), m_imageGroup);
+  m_irCutCheckBox = new QCheckBox(tr("IR filter: Pass (off = IR-Cut)"), m_imageGroup);
   imageLayout->addWidget(m_irCutCheckBox, 0, 0, 1, 3);
 
   // Brightness
@@ -522,6 +547,13 @@ void CameraSettingsPanel::setCameraController(
             &CameraSettingsPanel::onBurstProgress);
     connect(m_controller, &DwarfCameraController::timelapseStatus, this,
             &CameraSettingsPanel::onTimelapseStatus);
+    connect(m_controller, &DwarfCameraController::allParamsReceived, this,
+            [this](DwarfCameraController::CameraKind kind) {
+              const bool teleShown = m_cameraMode == CameraMode::Tele;
+              if (teleShown != (kind == DwarfCameraController::CameraKind::Tele))
+                return;
+              scheduleSync();
+            });
   }
 
   if (!m_recordTimer) {
@@ -533,6 +565,88 @@ void CameraSettingsPanel::setCameraController(
 
   // Initialize UI from controller state so Auto modes still show a value
   syncFromController();
+}
+
+// The device confirms values with a delay. Applying those answers while the user
+// is still adjusting would make controls jump back, so wait for a quiet moment.
+void CameraSettingsPanel::scheduleSync() {
+  constexpr int quietMs = 1200;
+  const int since = m_lastUserInput.isValid()
+                        ? static_cast<int>(m_lastUserInput.elapsed())
+                        : quietMs;
+  m_syncTimer->start(qMax(0, quietMs - since));
+}
+
+void CameraSettingsPanel::setupInputHandling() {
+  m_syncTimer = new QTimer(this);
+  m_syncTimer->setSingleShot(true);
+  connect(m_syncTimer, &QTimer::timeout, this, [this]() {
+    const auto sliders = findChildren<QSlider *>();
+    for (const QSlider *slider : sliders) {
+      if (slider->isSliderDown()) {
+        m_syncTimer->start(200);
+        return;
+      }
+    }
+    syncFromController();
+  });
+
+  const auto sliders = findChildren<QSlider *>();
+  for (QSlider *slider : sliders) {
+    // One command per drag (on release) instead of one per pixel
+    slider->setTracking(false);
+    slider->setPageStep(1);
+    slider->installEventFilter(this);
+  }
+  const auto combos = findChildren<QComboBox *>();
+  for (QComboBox *combo : combos) {
+    connect(combo, &QComboBox::activated, this,
+            [this]() { m_lastUserInput.start(); });
+  }
+
+  // The value labels still follow the handle while dragging
+  connect(m_exposureSlider, &QSlider::sliderMoved, this, [this](int v) {
+    m_exposureValueLabel->setText(formatExposureValue(v));
+  });
+  connect(m_gainSlider, &QSlider::sliderMoved, this, [this](int v) {
+    m_gainValueLabel->setText(formatGainValue(v));
+  });
+  connect(m_wbTemperatureSlider, &QSlider::sliderMoved, this, [this](int v) {
+    if (v >= 0 && v < s_wbTemperatureValues.size())
+      m_wbTemperatureValueLabel->setText(
+          QString("%1K").arg(s_wbTemperatureValues[v]));
+  });
+  const QPair<QSlider *, QLabel *> plain[] = {
+      {m_brightnessSlider, m_brightnessValueLabel},
+      {m_contrastSlider, m_contrastValueLabel},
+      {m_saturationSlider, m_saturationValueLabel},
+      {m_sharpnessSlider, m_sharpnessValueLabel},
+      {m_hueSlider, m_hueValueLabel}};
+  for (const auto &[slider, label] : plain) {
+    connect(slider, &QSlider::sliderMoved, this,
+            [label = label](int v) { label->setText(QString::number(v)); });
+  }
+}
+
+bool CameraSettingsPanel::eventFilter(QObject *watched, QEvent *event) {
+  auto *slider = qobject_cast<QSlider *>(watched);
+  if (!slider)
+    return QWidget::eventFilter(watched, event);
+
+  switch (event->type()) {
+  case QEvent::MouseButtonPress: {
+    m_lastUserInput.start();
+    break;
+  }
+  case QEvent::MouseButtonRelease:
+  case QEvent::Wheel:
+  case QEvent::KeyPress:
+    m_lastUserInput.start();
+    break;
+  default:
+    break;
+  }
+  return QWidget::eventFilter(watched, event);
 }
 
 void CameraSettingsPanel::setCameraMode(CameraMode mode) {
@@ -560,7 +674,7 @@ void CameraSettingsPanel::setClientMode(bool enabled) {
   // Exposure group
   if (m_exposureModeCombo) m_exposureModeCombo->setEnabled(controlsEnabled);
   if (m_exposureSlider) m_exposureSlider->setEnabled(controlsEnabled && (m_exposureModeCombo && m_exposureModeCombo->currentIndex() == 1));
-  if (m_gainModeCombo) m_gainModeCombo->setEnabled(controlsEnabled);
+  if (m_gainModeCombo) m_gainModeCombo->setEnabled(false);
   if (m_gainSlider) m_gainSlider->setEnabled(controlsEnabled && (m_gainModeCombo && m_gainModeCombo->currentIndex() == 1));
   
   // Image group
@@ -584,7 +698,7 @@ void CameraSettingsPanel::updateRangesForMode() {
   if (m_cameraMode == CameraMode::Tele) {
     const auto &exp = m_teleExposureValuesDyn.isEmpty() ? s_teleExposureValues
                                                         : m_teleExposureValuesDyn;
-    const auto &gain = m_teleGainValuesDyn.isEmpty() ? s_teleGainValues
+    const auto &gain = m_teleGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                      : m_teleGainValuesDyn;
     m_exposureSlider->setRange(0, exp.size() - 1);
     m_gainSlider->setRange(0, gain.size() - 1);
@@ -600,7 +714,7 @@ void CameraSettingsPanel::updateRangesForMode() {
   } else {
     const auto &exp = m_wideExposureValuesDyn.isEmpty() ? s_wideExposureValues
                                                         : m_wideExposureValuesDyn;
-    const auto &gain = m_wideGainValuesDyn.isEmpty() ? s_wideGainValues
+    const auto &gain = m_wideGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                      : m_wideGainValuesDyn;
     m_exposureSlider->setRange(0, exp.size() - 1);
     m_gainSlider->setRange(0, gain.size() - 1);
@@ -619,22 +733,17 @@ void CameraSettingsPanel::updateRangesForMode() {
   m_exposureSlider->blockSignals(false);
   m_gainSlider->blockSignals(false);
 
+  // The device only offers manual gain
+  m_gainModeCombo->setEnabled(false);
+  setGainMode(1);
+  m_gainSlider->setEnabled(!m_clientMode);
+
   updateValueLabels();
 }
 
 void CameraSettingsPanel::updateButtonStates() {
   m_teleButton->setChecked(m_cameraMode == CameraMode::Tele);
   m_wideButton->setChecked(m_cameraMode == CameraMode::Wide);
-
-  // Visual feedback for active camera
-  QString activeStyle =
-      "font-weight: bold; background-color: #3498db; color: white;";
-  QString inactiveStyle = "";
-
-  m_teleButton->setStyleSheet(m_cameraMode == CameraMode::Tele ? activeStyle
-                                                               : inactiveStyle);
-  m_wideButton->setStyleSheet(m_cameraMode == CameraMode::Wide ? activeStyle
-                                                               : inactiveStyle);
 }
 
 void CameraSettingsPanel::syncFromController() {
@@ -645,6 +754,20 @@ void CameraSettingsPanel::syncFromController() {
                   ? DwarfCameraController::CameraKind::Tele
                   : DwarfCameraController::CameraKind::Wide;
 
+  // Value lists of the current shooting mode, as reported by the device
+  const auto exposures = m_controller->exposureOptions(kind);
+  const auto gains = m_controller->gainOptions(kind);
+  if (!exposures.isEmpty() && !gains.isEmpty()) {
+    // Only the slider ranges: updateRangesForMode() would also reset buttons
+    const bool tele = kind == DwarfCameraController::CameraKind::Tele;
+    (tele ? m_teleExposureValuesDyn : m_wideExposureValuesDyn) = exposures;
+    (tele ? m_teleGainValuesDyn : m_wideGainValuesDyn) = gains;
+    const QSignalBlocker exposureBlocker(m_exposureSlider);
+    const QSignalBlocker gainBlocker(m_gainSlider);
+    m_exposureSlider->setRange(0, exposures.size() - 1);
+    m_gainSlider->setRange(0, gains.size() - 1);
+  }
+
   // Exposure
   int expMode = m_controller->exposureMode(kind);
   setExposureMode(expMode);
@@ -652,16 +775,19 @@ void CameraSettingsPanel::syncFromController() {
   setExposureIndex(expIndex);
 
   // Gain
-  int gainMode = m_controller->gainMode(kind);
-  setGainMode(gainMode);
+  setGainMode(1);
   int gainIndex = m_controller->gainIndex(kind);
   setGainIndex(gainIndex);
 
   // White balance (temperature mode only)
   int wbMode = m_controller->whiteBalanceMode(kind);
   setWhiteBalanceMode(wbMode);
-  int wbIndex = m_controller->whiteBalanceTemperatureIndex(kind);
-  setWhiteBalanceTemperature(wbIndex);
+  const int kelvin = m_controller->whiteBalanceTemperature(kind);
+  if (!s_wbTemperatureValues.isEmpty() && kelvin > 0) {
+    const int wbIndex = qBound(0, (kelvin - s_wbTemperatureValues.first() + 50) / 100,
+                               static_cast<int>(s_wbTemperatureValues.size()) - 1);
+    setWhiteBalanceTemperature(wbIndex);
+  }
 
   // Image + IR-cut
   setIrCut(m_controller->irCutEnabled(kind));
@@ -731,9 +857,9 @@ QString CameraSettingsPanel::formatExposureValue(int sliderIndex) const {
 
 QString CameraSettingsPanel::formatGainValue(int sliderIndex) const {
   const auto &values = (m_cameraMode == CameraMode::Tele)
-                           ? (m_teleGainValuesDyn.isEmpty() ? s_teleGainValues
+                           ? (m_teleGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                           : m_teleGainValuesDyn)
-                           : (m_wideGainValuesDyn.isEmpty() ? s_wideGainValues
+                           : (m_wideGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                           : m_wideGainValuesDyn);
 
   if (sliderIndex < 0 || sliderIndex >= values.size())
@@ -834,9 +960,7 @@ void CameraSettingsPanel::onBurstFinished(DwarfCameraController::CameraKind kind
   m_burstRunning = success ? running : m_burstRunning;
   m_burstButton->setEnabled(!m_clientMode);
   m_burstButton->setText(m_burstRunning ? tr("Stop Burst") : tr("Burst"));
-  m_burstButton->setStyleSheet(
-      m_burstRunning ? QStringLiteral("background-color: #e67e22; color: white;")
-                     : QString());
+  Ui::setVariant(m_burstButton, m_burstRunning ? "warning" : "");
 
   if (success) {
     m_captureStatusLabel->setText(
@@ -860,9 +984,7 @@ void CameraSettingsPanel::onTimelapseFinished(
   m_timelapseButton->setEnabled(!m_clientMode);
   m_timelapseButton->setText(m_timelapseRunning ? tr("Stop Timelapse")
                                                 : tr("Timelapse"));
-  m_timelapseButton->setStyleSheet(
-      m_timelapseRunning ? QStringLiteral("background-color: #8e44ad; color: white;")
-                         : QString());
+  Ui::setVariant(m_timelapseButton, m_timelapseRunning ? "warning" : "");
 
   if (success) {
     m_captureStatusLabel->setText(
@@ -892,10 +1014,9 @@ void CameraSettingsPanel::onPhotoCaptureFinished(
     m_captureStatusLabel->setText(tr("Processing..."));
   } else {
     m_captureStatusLabel->setText(tr("Photo failed (code %1)").arg(code));
-    m_photoButton->setStyleSheet(
-        "background-color: #e74c3c; color: white; font-weight: bold; border-radius: 4px;");
+    Ui::setVariant(m_photoButton, "danger");
     QTimer::singleShot(1200, this,
-                       [this]() { m_photoButton->setStyleSheet(""); });
+                       [this]() { Ui::setVariant(m_photoButton, ""); });
   }
 }
 
@@ -925,7 +1046,7 @@ void CameraSettingsPanel::onRecordFinished(DwarfCameraController::CameraKind kin
       // Firmware says "not recording" -> force UI to non-recording state
       m_isRecording = false;
       m_recButton->setText(tr("⏺ REC"));
-      m_recButton->setStyleSheet("");
+      Ui::setVariant(m_recButton, "");
       if (m_recordTimer)
         m_recordTimer->stop();
       if (m_recordTimerLabel)
@@ -937,7 +1058,7 @@ void CameraSettingsPanel::onRecordFinished(DwarfCameraController::CameraKind kin
       // START failed -> not recording
       m_isRecording = false;
       m_recButton->setText(tr("⏺ REC"));
-      m_recButton->setStyleSheet("");
+      Ui::setVariant(m_recButton, "");
       if (m_recordTimer)
         m_recordTimer->stop();
       if (m_recordTimerLabel)
@@ -946,7 +1067,7 @@ void CameraSettingsPanel::onRecordFinished(DwarfCameraController::CameraKind kin
       // STOP failed -> assume still recording
       m_isRecording = true;
       m_recButton->setText(tr("⏹ STOP"));
-      m_recButton->setStyleSheet("background-color: #e74c3c; color: white;");
+      Ui::setVariant(m_recButton, "danger");
       if (m_recordTimerLabel)
         m_recordTimerLabel->setVisible(true);
       if (m_recordTimer && !m_recordTimer->isActive())
@@ -962,7 +1083,7 @@ void CameraSettingsPanel::onRecordFinished(DwarfCameraController::CameraKind kin
   if (m_isRecording) {
     m_captureStatusLabel->setText(tr("Recording..."));
     m_recButton->setText(tr("⏹ STOP"));
-    m_recButton->setStyleSheet("background-color: #e74c3c; color: white;");
+    Ui::setVariant(m_recButton, "danger");
 
     m_recordElapsed.restart();
     m_recordTimerLabel->setText(tr("00:00"));
@@ -972,7 +1093,7 @@ void CameraSettingsPanel::onRecordFinished(DwarfCameraController::CameraKind kin
   } else {
     m_captureStatusLabel->setText(tr("Video saved"));
     m_recButton->setText(tr("⏺ REC"));
-    m_recButton->setStyleSheet("");
+    Ui::setVariant(m_recButton, "");
 
     if (m_recordTimer)
       m_recordTimer->stop();
@@ -1081,21 +1202,9 @@ void CameraSettingsPanel::onExposureSliderChanged(int sliderIndex) {
   m_controller->setExposureIndex(kind, apiIndex);
 }
 
-void CameraSettingsPanel::onGainModeChanged(int index) {
-  if (!m_controller)
-    return;
-
-  auto kind = (m_cameraMode == CameraMode::Tele)
-                  ? DwarfCameraController::CameraKind::Tele
-                  : DwarfCameraController::CameraKind::Wide;
-  m_controller->setGainMode(kind, index);
-
-  // Enable/disable manual controls
-  bool manual = (index == 1);
-  m_gainSlider->setEnabled(manual);
-
-  // Also refresh from camera after changing gain mode
-  m_controller->fetchAllParams(kind);
+void CameraSettingsPanel::onGainModeChanged(int) {
+  // The device only offers manual gain
+  setGainMode(1);
 }
 
 void CameraSettingsPanel::onGainSliderChanged(int sliderIndex) {
@@ -1106,9 +1215,9 @@ void CameraSettingsPanel::onGainSliderChanged(int sliderIndex) {
 
   // Convert slider index to API index
   const auto &values = (m_cameraMode == CameraMode::Tele)
-                           ? (m_teleGainValuesDyn.isEmpty() ? s_teleGainValues
+                           ? (m_teleGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                            : m_teleGainValuesDyn)
-                           : (m_wideGainValuesDyn.isEmpty() ? s_wideGainValues
+                           : (m_wideGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                            : m_wideGainValuesDyn);
   if (sliderIndex < 0 || sliderIndex >= values.size())
     return;
@@ -1224,7 +1333,8 @@ void CameraSettingsPanel::onWbTemperatureChanged(int value) {
   auto kind = (m_cameraMode == CameraMode::Tele)
                   ? DwarfCameraController::CameraKind::Tele
                   : DwarfCameraController::CameraKind::Wide;
-  m_controller->setWhiteBalanceByTemperature(kind, value);
+  if (value >= 0 && value < s_wbTemperatureValues.size())
+    m_controller->setWhiteBalanceByTemperature(kind, s_wbTemperatureValues[value]);
 }
 
 // === Setters for external state updates ===
@@ -1264,18 +1374,20 @@ void CameraSettingsPanel::setExposureIndex(int apiIndex) {
 }
 
 void CameraSettingsPanel::setGainMode(int mode) {
+  // The device only offers manual gain
+  mode = 1;
   m_gainModeCombo->blockSignals(true);
   m_gainModeCombo->setCurrentIndex(mode);
   m_gainModeCombo->blockSignals(false);
-  m_gainSlider->setEnabled(mode == 1);
+  m_gainSlider->setEnabled(mode == 1 && !m_clientMode);
 }
 
 void CameraSettingsPanel::setGainIndex(int apiIndex) {
   // Convert API index to slider index
   const auto &values = (m_cameraMode == CameraMode::Tele)
-                           ? (m_teleGainValuesDyn.isEmpty() ? s_teleGainValues
+                           ? (m_teleGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                            : m_teleGainValuesDyn)
-                           : (m_wideGainValuesDyn.isEmpty() ? s_wideGainValues
+                           : (m_wideGainValuesDyn.isEmpty() ? s_cameraGainValues
                                                            : m_wideGainValuesDyn);
   int sliderIndex = 0;
   for (int i = 0; i < values.size(); ++i) {

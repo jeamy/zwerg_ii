@@ -2,8 +2,13 @@
 
 #include "DwarfWebSocketClient.h"
 #include "camera.pb.h"
+#include <QHash>
+#include <QNetworkAccessManager>
 #include <QObject>
+#include <QPair>
 #include <QString>
+#include <QTimer>
+#include <QVector>
 
 #include <memory>
 
@@ -28,14 +33,16 @@ public:
   void startRecord(CameraKind kind);
   void stopRecord(CameraKind kind);
 
-  // Parameter setters (will internally send ReqSetAllParams)
+  // Parameter setters (module 15, IDs are read from the device for the current
+  // shooting mode; see docs/APP_PROTOCOL_CAMERA_PARAMS.md).
+  // Exposure index and gain are the device values, white balance is in Kelvin,
+  // image values are raw (-100..100, hue -180..180, sharpness 0..100).
   void setExposureMode(CameraKind kind, int mode);
   void setExposureIndex(CameraKind kind, int index);
-  void setGainMode(CameraKind kind, int mode);
   void setGainIndex(CameraKind kind, int index);
   void setIrCut(CameraKind kind, int value);
   void setWhiteBalanceMode(CameraKind kind, int mode);
-  void setWhiteBalanceByTemperature(CameraKind kind, int ctIndex);
+  void setWhiteBalanceByTemperature(CameraKind kind, int kelvin);
   void setBrightness(CameraKind kind, int value);
   void setContrast(CameraKind kind, int value);
   void setHue(CameraKind kind, int value);
@@ -45,25 +52,30 @@ public:
   // Current parameter getters (used by UI to sync state)
   int exposureMode(CameraKind kind) const;
   int exposureIndex(CameraKind kind) const;
-  int gainMode(CameraKind kind) const;
   int gainIndex(CameraKind kind) const;
   int whiteBalanceMode(CameraKind kind) const;
-  int whiteBalanceTemperatureIndex(CameraKind kind) const;
+  int whiteBalanceTemperature(CameraKind kind) const;
+
+  // Selectable values as (device value, label); empty until read from device
+  QVector<QPair<int, QString>> exposureOptions(CameraKind kind) const;
+  QVector<QPair<int, int>> gainOptions(CameraKind kind) const;
 
   // Additional getters for UI + persistence (UI scale where applicable)
   bool irCutEnabled(CameraKind kind) const;
-  int brightness(CameraKind kind) const;   // 0-100
-  int contrast(CameraKind kind) const;     // 0-100
-  int saturation(CameraKind kind) const;   // 0-100
-  int hue(CameraKind kind) const;          // 0-100
-  int sharpness(CameraKind kind) const;    // 0-100
+  int brightness(CameraKind kind) const;
+  int contrast(CameraKind kind) const;
+  int saturation(CameraKind kind) const;
+  int hue(CameraKind kind) const;
+  int sharpness(CameraKind kind) const;
 
-  // Fetch all parameters from device (async, emits allParamsReceived when done)
+  // Read shooting mode and parameters of both cameras from the device (async,
+  // emits allParamsReceived per camera). Calls are coalesced.
   void fetchAllParams(CameraKind kind);
 
   // Handle incoming camera messages from WebSocket
   void handleCameraMessage(quint32 moduleId, quint32 cmd, const QByteArray &data);
   void handleNotification(quint32 cmd, const QByteArray &data);
+  void handleShootingMessage(quint32 cmd, const QByteArray &data);
 
 signals:
   void errorOccurred(const QString &message);
@@ -82,8 +94,29 @@ signals:
 private:
   DwarfWebSocketClient *m_client;
 
-  dwarf::ReqSetAllParams m_teleParams;
-  dwarf::ReqSetAllParams m_wideParams;
+  struct Param {
+    quint64 id = 0; // 0: not offered by the current shooting mode
+    int mode = 0;   // 0: auto, 1: manual
+    int value = 0;
+  };
+  struct CameraParams {
+    QHash<QString, Param> params; // keyed by the device's parameter name
+    QVector<QPair<int, QString>> exposureOptions;
+    QVector<QPair<int, int>> gainOptions;
+  };
+
+  CameraParams m_cameras[2]; // indexed by CameraKind
+  int m_modeId = 0;          // shooting mode reported by the device
+  QNetworkAccessManager m_network;
+  QTimer m_refreshTimer;
+
+  void requestShootingMode();
+  void loadParams(int modeId);
+  void applyParams(const QByteArray &json);
+  void handleParamNotification(const QByteArray &data);
+  Param param(CameraKind kind, const QString &name) const;
+  void setParam(CameraKind kind, const QString &name, quint32 cmd, int mode,
+                int value);
 
   bool m_teleCameraOpenRequested = false;
   bool m_wideCameraOpenRequested = false;
@@ -94,15 +127,8 @@ private:
   int m_wideLastRtspEncodeType = 0;
 
   bool m_teleRecordModeOpenAttempted = false;
-  bool m_module15ImageParamsInitialized = false;
 
-  void sendSetAllParams(CameraKind kind);
-  void sendSingleInt32(CameraKind kind, quint32 cmd, int value);
-  void ensureModule15ImageParamsInitialized();
-  void sendModule15Cmd16703(quint64 selector);
-  void sendModule15Cmd16703(quint64 selector, int value);
   quint32 moduleIdFor(CameraKind kind) const;
-  quint32 cmdSetAllParamsFor(CameraKind kind) const;
   quint32 cmdOpenCameraFor(CameraKind kind) const;
   quint32 cmdCloseCameraFor(CameraKind kind) const;
   quint32 cmdPhotoFor(CameraKind kind) const;
@@ -112,15 +138,4 @@ private:
   quint32 cmdStopTimelapseFor(CameraKind kind) const;
   quint32 cmdStartRecordFor(CameraKind kind) const;
   quint32 cmdStopRecordFor(CameraKind kind) const;
-  // Individual parameter commands
-  quint32 cmdSetExpModeFor(CameraKind kind) const;
-  quint32 cmdSetExpFor(CameraKind kind) const;
-  quint32 cmdSetGainModeFor(CameraKind kind) const;
-  quint32 cmdSetGainFor(CameraKind kind) const;
-  quint32 cmdSetBrightnessFor(CameraKind kind) const;
-  quint32 cmdSetContrastFor(CameraKind kind) const;
-  quint32 cmdSetSaturationFor(CameraKind kind) const;
-  quint32 cmdSetHueFor(CameraKind kind) const;
-  quint32 cmdSetSharpnessFor(CameraKind kind) const;
-  quint32 cmdSetIrCutFor(CameraKind kind) const;
 };

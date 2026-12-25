@@ -1,3 +1,4 @@
+#include "UiBehaviour.h"
 #include "MediaLightbox.h"
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -18,7 +19,7 @@ MediaLightbox::MediaLightbox(QWidget *parent)
   // Image display
   m_imageLabel->setAlignment(Qt::AlignCenter);
   m_imageLabel->setMinimumSize(500, 350);
-  m_imageLabel->setStyleSheet("QLabel { background-color: #1a1a1a; }");
+  m_imageLabel->setObjectName("lightboxImage");
 
   // Info label
   m_infoLabel->setWordWrap(true);
@@ -36,8 +37,7 @@ MediaLightbox::MediaLightbox(QWidget *parent)
   navLayout->addWidget(m_nextButton);
 
   // Action buttons
-  m_deleteButton->setStyleSheet(
-      "QPushButton { color: #e74c3c; } QPushButton:hover { background-color: #e74c3c; color: white; }");
+  Ui::setVariant(m_deleteButton, "danger");
   QHBoxLayout *buttonLayout = new QHBoxLayout;
   buttonLayout->addWidget(m_deleteButton);
   buttonLayout->addStretch();

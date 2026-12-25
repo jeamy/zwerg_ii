@@ -1,5 +1,9 @@
 <RCC>
     <qresource prefix="/icons">
+        <file alias="icons/chevron-down.svg">resources/icons/chevron-down.svg</file>
+        <file alias="icons/chevron-up.svg">resources/icons/chevron-up.svg</file>
+        <file alias="icons/check.svg">resources/icons/check.svg</file>
+        <file alias="icons/overlay_tracking.svg">resources/icons/overlay_tracking.svg</file>
         <file alias="icons/scan.svg">resources/icons/scan.svg</file>
         <file alias="icons/camera.svg">resources/icons/camera.svg</file>
         <file alias="icons/astro.svg">resources/icons/astro.svg</file>
@@ -9,5 +13,13 @@
         <file alias="icons/help.svg">resources/icons/help.svg</file>
         <file alias="icons/overlay_motor.svg">resources/icons/overlay_motor.svg</file>
         <file alias="icons/overlay_params.svg">resources/icons/overlay_params.svg</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="Geist-Regular.ttf">resources/fonts/Geist-Regular.ttf</file>
+        <file alias="Geist-Medium.ttf">resources/fonts/Geist-Medium.ttf</file>
+        <file alias="Geist-SemiBold.ttf">resources/fonts/Geist-SemiBold.ttf</file>
+        <file alias="Geist-Bold.ttf">resources/fonts/Geist-Bold.ttf</file>
+        <file alias="GeistMono-Regular.ttf">resources/fonts/GeistMono-Regular.ttf</file>
+        <file alias="GeistMono-Medium.ttf">resources/fonts/GeistMono-Medium.ttf</file>
     </qresource>
 </RCC>

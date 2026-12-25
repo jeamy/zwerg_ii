@@ -17,6 +17,7 @@ public:
   void disconnect();
   bool isConnected() const;
   bool isClientMode() const { return m_clientMode; }
+  QString ip() const { return m_ip; }
 
   // Send command to DWARF II
   void sendCommand(uint32_t moduleId, uint32_t cmd,

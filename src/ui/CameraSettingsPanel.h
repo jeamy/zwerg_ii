@@ -1,6 +1,7 @@
 #pragma once
 
 #include "net/DwarfCameraController.h"
+#include <QElapsedTimer>
 #include <QWidget>
 #include <QElapsedTimer>
  #include <QJsonDocument>
@@ -166,6 +167,13 @@ private:
   // Image parameters group
   QGroupBox *m_imageGroup;
   QCheckBox *m_irCutCheckBox;
+
+  // Input handling
+  void setupInputHandling();
+  void scheduleSync();
+  bool eventFilter(QObject *watched, QEvent *event) override;
+  QTimer *m_syncTimer = nullptr;
+  QElapsedTimer m_lastUserInput;
   QSlider *m_brightnessSlider;
   QLabel *m_brightnessValueLabel;
   QSlider *m_contrastSlider;

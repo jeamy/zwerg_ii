@@ -1,3 +1,6 @@
+#include <QLocale>
+#include <QScrollArea>
+#include "ui/UiBehaviour.h"
 #include "MainWindow.h"
 #include "AppConfig.h"
 #include "net/DwarfAstroController.h"
@@ -39,7 +42,6 @@
 #include <QListView>
 #include <QMessageBox>
 #include <QPixmap>
-#include <QGraphicsDropShadowEffect>
 #include <QSignalBlocker>
 #include <QPainter>
 #include <QPen>
@@ -107,7 +109,7 @@ protected:
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, false);
 
-    QPen pen(QColor(39, 174, 96));
+    QPen pen(QColor(174, 216, 60));
     pen.setWidth(1);
     p.setPen(pen);
 
@@ -123,7 +125,7 @@ protected:
     }
 
     if (m_dragging) {
-      QPen dragPen(QColor(39, 174, 96, 180));
+      QPen dragPen(QColor(174, 216, 60, 180));
       dragPen.setStyle(Qt::DashLine);
       p.setPen(dragPen);
       p.drawRect(m_dragRect.normalized());
@@ -346,13 +348,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_astroController, &DwarfAstroController::batteryChanged, this, [this](int percent) {
         if (m_batteryLabel) {
             m_batteryLabel->setText(QString("%1%").arg(percent));
-            m_batteryLabel->setStyleSheet("");
+            Ui::setState(m_batteryLabel, "");
         }
     });
     connect(m_astroController, &DwarfAstroController::sdCardInfoReceived, this, [this](float total, float free) {
         if (m_sdSpaceLabel) {
             m_sdSpaceLabel->setText(tr("%1 GB / %2 GB free").arg(QString::number(free, 'f', 1)).arg(QString::number(total, 'f', 1)));
-            m_sdSpaceLabel->setStyleSheet("");
+            Ui::setState(m_sdSpaceLabel, "");
         }
     });
   }
@@ -364,6 +366,8 @@ MainWindow::MainWindow(QWidget *parent)
             &MainWindow::onRecordFinished);
     connect(m_dispatcher, &DwarfMessageDispatcher::notifyMessage,
             m_cameraController, &DwarfCameraController::handleNotification);
+    connect(m_dispatcher, &DwarfMessageDispatcher::panoramaUiMessage,
+            m_cameraController, &DwarfCameraController::handleShootingMessage);
   }
 
   if (m_motorController) {
@@ -716,6 +720,10 @@ void MainWindow::updateStatusStyle(const char *statusKey) {
   m_statusLabel->style()->unpolish(m_statusLabel);
   m_statusLabel->style()->polish(m_statusLabel);
   m_statusLabel->update();
+  if (m_topStatusLabel) {
+    m_topStatusLabel->setText(m_statusLabel->text());
+    Ui::setStyleProperty(m_topStatusLabel, "status", statusKey);
+  }
 }
 
 void MainWindow::updateCameraStreamViews() {
@@ -867,6 +875,8 @@ void MainWindow::updateSidebarForConnectionState(bool connected) {
       m_motorOverlayToggleButton->setVisible(false);
     if (m_paramsOverlayToggleButton)
       m_paramsOverlayToggleButton->setVisible(false);
+    if (m_trackingOverlayToggleButton)
+      m_trackingOverlayToggleButton->setVisible(false);
   }
 
   // Stream viewport should not be shown while disconnected.
@@ -963,17 +973,39 @@ void MainWindow::setupUi() {
 
   QWidget *centralWidget = new QWidget(this);
   setCentralWidget(centralWidget);
-  QHBoxLayout *mainLayout = new QHBoxLayout(centralWidget);
+  // Top bar, then: navigation rail | page | video | inspector
+  auto *rootLayout = new QVBoxLayout(centralWidget);
+  rootLayout->setContentsMargins(0, 0, 0, 0);
+  rootLayout->setSpacing(0);
+
+  auto *topBar = new QWidget(centralWidget);
+  topBar->setObjectName("topBar");
+  topBar->setFixedHeight(34);
+  auto *topLayout = new QHBoxLayout(topBar);
+  topLayout->setContentsMargins(12, 0, 6, 0);
+  topLayout->setSpacing(4);
+  auto *appTitle = new QLabel(QStringLiteral("zwergII"), topBar);
+  appTitle->setObjectName("appTitle");
+  topLayout->addWidget(appTitle);
+  m_topStatusLabel = new QLabel(tr("Disconnected"), topBar);
+  m_topStatusLabel->setObjectName("topStatus");
+  topLayout->addWidget(m_topStatusLabel);
+  topLayout->addStretch(1);
+  rootLayout->addWidget(topBar);
+
+  auto *body = new QWidget(centralWidget);
+  auto *mainLayout = new QHBoxLayout(body);
   mainLayout->setContentsMargins(0, 0, 0, 0);
   mainLayout->setSpacing(0);
+  rootLayout->addWidget(body, 1);
 
   // SIDEBAR
   m_sidebar = new QWidget(centralWidget);
   m_sidebar->setObjectName("sidebar");
-  m_sidebar->setFixedWidth(70);
+  m_sidebar->setFixedWidth(58);
   QVBoxLayout *sidebarLayout = new QVBoxLayout(m_sidebar);
-  sidebarLayout->setContentsMargins(5, 10, 5, 10);
-  sidebarLayout->setSpacing(15);
+  sidebarLayout->setContentsMargins(0, 6, 0, 6);
+  sidebarLayout->setSpacing(2);
 
   m_sidebarGroup = new QButtonGroup(this);
   auto addSidebarBtn = [&](const QString &iconPath, const QString &label, int index) {
@@ -982,8 +1014,8 @@ void MainWindow::setupUi() {
     btn->setText(label);
     btn->setIcon(QIcon(iconPath));
     btn->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
-    btn->setFixedSize(65, 75);
-    btn->setIconSize(QSize(32, 32));
+    btn->setFixedSize(58, 52);
+    btn->setIconSize(QSize(22, 22));
     m_sidebarGroup->addButton(btn, index);
     sidebarLayout->addWidget(btn);
     connect(btn, &QToolButton::clicked, this, [this, index]() {
@@ -1045,21 +1077,23 @@ void MainWindow::setupUi() {
   helpBtn->setToolTip(tr("Help / Hilfe"));
   helpBtn->setText(tr("HELP"));
   helpBtn->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
-  helpBtn->setFixedSize(65, 75);
-  helpBtn->setIconSize(QSize(32, 32));
+  helpBtn->setFixedSize(58, 52);
+  helpBtn->setIconSize(QSize(22, 22));
   sidebarLayout->insertWidget(0, helpBtn);
   connect(helpBtn, &QToolButton::clicked, this, &MainWindow::onHelpClicked);
 
+  // Panel toggles live in the top bar
   auto addOverlayToggleBtn = [&](const QString &iconPath, const QString &toolTip) {
-    QToolButton *btn = new QToolButton(m_sidebar);
+    QToolButton *btn = new QToolButton(topBar);
+    btn->setObjectName("panelToggle");
     btn->setCheckable(true);
     btn->setChecked(true);
     btn->setIcon(QIcon(iconPath));
     btn->setToolTip(toolTip);
     btn->setToolButtonStyle(Qt::ToolButtonIconOnly);
-    btn->setFixedSize(65, 75);
-    btn->setIconSize(QSize(32, 32));
-    sidebarLayout->addWidget(btn);
+    btn->setFixedSize(32, 30);
+    btn->setIconSize(QSize(18, 18));
+    topLayout->addWidget(btn);
     return btn;
   };
 
@@ -1067,6 +1101,13 @@ void MainWindow::setupUi() {
       ":/icons/icons/overlay_motor.svg", tr("Toggle Motor Control"));
   m_paramsOverlayToggleButton = addOverlayToggleBtn(
       ":/icons/icons/overlay_params.svg", tr("Toggle Parameters"));
+  m_trackingOverlayToggleButton = addOverlayToggleBtn(
+      ":/icons/icons/overlay_tracking.svg", tr("Toggle Tracking"));
+  connect(m_trackingOverlayToggleButton, &QToolButton::toggled, this,
+          [this](bool checked) {
+            m_trackingOverlayUserVisible = checked;
+            updateOverlayVisibility();
+          });
 
   connect(m_motorOverlayToggleButton, &QToolButton::toggled, this,
           [this](bool checked) {
@@ -1080,6 +1121,7 @@ void MainWindow::setupUi() {
           });
 
   sidebarLayout->addStretch();
+  sidebarLayout->insertWidget(0, helpBtn);
   mainLayout->addWidget(m_sidebar);
 
   // CENTRAL VIEWPORT (Camera Stream)
@@ -1125,8 +1167,6 @@ void MainWindow::setupUi() {
   m_pipContainer = new DraggablePiP(m_mainVideoWidget);
   m_pipContainer->setFixedSize(240, 135);
   m_pipContainer->move(10, 50);
-  m_pipContainer->setStyleSheet(
-      "DraggablePiP { border: 2px solid #27ae60; background: black; }");
   m_pipVideoWidget = new DwarfMjpegView(m_pipContainer);
   QVBoxLayout *pipLayout = new QVBoxLayout(m_pipContainer);
   pipLayout->setContentsMargins(0, 0, 0, 0);
@@ -1147,9 +1187,8 @@ void MainWindow::setupUi() {
 
   m_trackingControlOverlay = new QGroupBox(tr("Tracking"), centralWidget);
   m_trackingControlOverlay->setObjectName("trackingControlOverlay");
-  m_trackingControlOverlay->setFixedSize(290, 250);
-  auto *trackingLayout = new QVBoxLayout(m_trackingControlOverlay);
-  trackingLayout->setContentsMargins(10, 8, 10, 10);
+    auto *trackingLayout = new QVBoxLayout(m_trackingControlOverlay);
+  trackingLayout->setContentsMargins(0, 8, 0, 4);
   trackingLayout->setSpacing(8);
 
   auto *trackingRow1 = new QWidget(m_trackingControlOverlay);
@@ -1219,9 +1258,7 @@ void MainWindow::setupUi() {
   m_motorOverlay = new MotorControlPanel(centralWidget);
   m_motorOverlay->setMotorController(m_motorController);
   m_motorOverlay->setFocusController(m_focusController);
-  m_motorOverlay->setFixedSize(290, 430);
-  m_motorOverlay->setCursor(Qt::OpenHandCursor);  // Show it's draggable
-  m_motorOverlay->setMouseTracking(true);
+  m_motorOverlay->setFixedWidth(294);
   connect(m_motorOverlay, &MotorControlPanel::linkageModeChanged, this,
           [this](bool enabled) {
             m_dualCameraLinkageMode = enabled;
@@ -1237,32 +1274,28 @@ void MainWindow::setupUi() {
   // Parameters Overlay (draggable, top layer)
   m_paramsOverlay = new ParametersOverlayPanel(centralWidget);
   m_paramsOverlay->setCameraController(m_cameraController);
-  m_paramsOverlay->setFixedSize(340, 520);
-  m_paramsOverlay->setCursor(Qt::OpenHandCursor);
-  m_paramsOverlay->setMouseTracking(true);
+  m_paramsOverlay->setFixedWidth(294);
   m_paramsOverlay->raise();
   m_paramsOverlay->show();
 
-  mainLayout->addWidget(m_mainStreamView, 1);
-
   // CONTENT PANELS
   m_contentStack = new QStackedWidget(this);
-  m_contentStack->setFixedWidth(350);
+  m_contentStack->setFixedWidth(320);
+  m_contentStack->setObjectName("contentStack");
 
   // 0: Connect/Scan Panel
   QWidget *connectTab = new QWidget();
   QVBoxLayout *cl = new QVBoxLayout(connectTab);
-  m_statusLabel = new QLabel("Disconnected");
-  m_statusLabel->setStyleSheet(
-      "font-size: 18px; font-weight: bold; color: #e74c3c; padding: 10px;");
+  m_statusLabel = new QLabel(tr("Disconnected"));
+  m_statusLabel->setObjectName("connectionStatus");
   cl->addWidget(m_statusLabel);
 
   m_ipInput = new QLineEdit();
-  m_ipInput->setPlaceholderText("DWARF II IP");
+  m_ipInput->setPlaceholderText(tr("DWARF II IP"));
   m_ipInput->setText(QStringLiteral("192.168.8.223"));
 
   m_subnetInput = new QLineEdit();
-  m_subnetInput->setPlaceholderText("Subnet (e.g. 192.168.1)");
+  m_subnetInput->setPlaceholderText(tr("Subnet (e.g. 192.168.1)"));
   m_subnetInput->setText(QStringLiteral("192.168.8"));
   connect(m_subnetInput, &QLineEdit::textChanged, this,
           &MainWindow::onSubnetTextChanged);
@@ -1432,7 +1465,7 @@ void MainWindow::setupUi() {
   }
 
   auto *panoStatus = new QLabel(tr("Idle"), m_panoTab);
-  panoStatus->setStyleSheet("color: gray;");
+  Ui::setState(panoStatus, "muted");
   pl->addWidget(panoStatus);
   m_panoStatusLabel = panoStatus;
 
@@ -1442,11 +1475,9 @@ void MainWindow::setupUi() {
   btnLayout->setSpacing(10);
 
   auto *panoStart = new QPushButton(tr("Start Panorama"), btnRow);
-  panoStart->setStyleSheet(
-      "background: #27ae60; color: white; padding: 10px; border-radius: 5px;");
+  Ui::setVariant(panoStart, "primary");
   auto *panoStop = new QPushButton(tr("Stop"), btnRow);
-  panoStop->setStyleSheet(
-      "background: #c0392b; color: white; padding: 10px; border-radius: 5px;");
+  Ui::setVariant(panoStop, "danger");
   panoStop->setEnabled(false);
 
   m_panoStartButton = panoStart;
@@ -1460,11 +1491,11 @@ void MainWindow::setupUi() {
   connect(panoStart, &QPushButton::clicked, this, [this, panoStatus, panoStart, panoStop]() {
     if (!m_panoramaController) {
       panoStatus->setText(tr("Panorama controller not available"));
-      panoStatus->setStyleSheet("color: red;");
+      Ui::setState(panoStatus, "error");
       return;
     }
     panoStatus->setText(tr("Starting..."));
-    panoStatus->setStyleSheet("color: blue;");
+    Ui::setState(panoStatus, "info");
     panoStart->setEnabled(false);
     panoStop->setEnabled(true);
 
@@ -1490,7 +1521,7 @@ void MainWindow::setupUi() {
     m_panoStartPendingRows = rows;
     m_panoStartPendingCols = cols;
     panoStatus->setText(tr("Stopping previous pano..."));
-    panoStatus->setStyleSheet("color: blue;");
+    Ui::setState(panoStatus, "info");
     m_panoramaController->stopPanorama();
 
     // Poll album to detect when the panorama is actually written (auto-complete).
@@ -1508,7 +1539,7 @@ void MainWindow::setupUi() {
       return;
     qWarning() << "[MainWindow] Panorama STOP clicked";
     panoStatus->setText(tr("Stopping..."));
-    panoStatus->setStyleSheet("color: blue;");
+    Ui::setState(panoStatus, "info");
     m_panoramaController->stopPanorama();
     // Don't assume stop succeeded. Keep start disabled until we receive an ACK.
     panoStop->setEnabled(false);
@@ -1522,14 +1553,14 @@ void MainWindow::setupUi() {
               m_panoRunRows = rows;
               m_panoRunCols = cols;
               panoStatus->setText(QObject::tr("Starting (%1 x %2)...").arg(rows).arg(cols));
-              panoStatus->setStyleSheet("color: orange;");
+              Ui::setState(panoStatus, "warn");
               panoStart->setEnabled(false);
               panoStop->setEnabled(true);
             });
     connect(m_panoramaController, &DwarfPanoramaController::panoramaProgress, this,
             [this, panoStatus, panoStop, panoStart](int completed, int total) {
               panoStatus->setText(QObject::tr("Running (%1/%2 photos)").arg(completed).arg(total));
-              panoStatus->setStyleSheet("color: green;");
+              Ui::setState(panoStatus, "ok");
 
               if (panoStop && !panoStop->isEnabled()) {
                 qWarning() << "[MainWindow] Enabling panorama STOP due to progress";
@@ -1548,7 +1579,7 @@ void MainWindow::setupUi() {
                 m_panoStartPending = false;
 
                 panoStatus->setText(QObject::tr("Starting (%1 x %2)...").arg(rows).arg(cols));
-                panoStatus->setStyleSheet("color: orange;");
+                Ui::setState(panoStatus, "warn");
                 panoStart->setEnabled(false);
                 panoStop->setEnabled(true);
 
@@ -1572,20 +1603,20 @@ void MainWindow::setupUi() {
                   }
                   m_panoramaController->startPanoramaGrid(rows, cols);
                   panoStatus->setText(QObject::tr("Running (%1 x %2)...").arg(rows).arg(cols));
-                  panoStatus->setStyleSheet("color: green;");
+                  Ui::setState(panoStatus, "ok");
                 });
                 return;
               }
 
               panoStatus->setText(QObject::tr("Stopped"));
-              panoStatus->setStyleSheet("color: gray;");
+              Ui::setState(panoStatus, "muted");
               panoStart->setEnabled(true);
               panoStop->setEnabled(false);
             });
     connect(m_panoramaController, &DwarfPanoramaController::panoramaFailed, this,
             [panoStatus, panoStop, panoStart](const QString &error) {
               panoStatus->setText(QObject::tr("Failed: %1").arg(error));
-              panoStatus->setStyleSheet("color: red;");
+              Ui::setState(panoStatus, "error");
               panoStart->setEnabled(true);
               panoStop->setEnabled(false);
             });
@@ -1673,11 +1704,11 @@ void MainWindow::setupUi() {
   m_mediaAstroList->setObjectName("galleryMediaList");
   m_mediaPanoList = new QListWidget();
   m_mediaPanoList->setObjectName("galleryMediaList");
-  m_mediaTabs->addTab(m_mediaPhotoList, "Photos");
-  m_mediaTabs->addTab(m_mediaVideoList, "Videos");
-  m_mediaTabs->addTab(m_mediaBurstList, "Burst");
-  m_mediaTabs->addTab(m_mediaAstroList, "Astro");
-  m_mediaTabs->addTab(m_mediaPanoList, "Panorama");
+  m_mediaTabs->addTab(m_mediaPhotoList, tr("Photos"));
+  m_mediaTabs->addTab(m_mediaVideoList, tr("Videos"));
+  m_mediaTabs->addTab(m_mediaBurstList, tr("Burst"));
+  m_mediaTabs->addTab(m_mediaAstroList, tr("Astro"));
+  m_mediaTabs->addTab(m_mediaPanoList, tr("Panorama"));
   gl->addWidget(m_mediaTabs);
   m_contentStack->addWidget(m_galleryTab);
 
@@ -1696,7 +1727,8 @@ void MainWindow::setupUi() {
   langCombo->addItem("Deutsch", "de");
   {
       AppConfig *cfg = AppConfig::instance();
-      QString currentLang = cfg->getValue("ui", "language", "en").toString();
+      QString currentLang = cfg->getValue("ui", "language", QLocale::system().name().left(2))
+              .toString();
       int idx = langCombo->findData(currentLang);
       if (idx != -1)
         langCombo->setCurrentIndex(idx);
@@ -1736,7 +1768,7 @@ void MainWindow::setupUi() {
       row->addWidget(new QLabel(label));
       QLabel *val = new QLabel(tr("Not connected"));
       val->setAlignment(Qt::AlignRight);
-      val->setStyleSheet("color: rgba(255, 255, 255, 0.4);");
+      Ui::setState(val, "muted");
       row->addWidget(val);
       sgl->addLayout(row);
       return val;
@@ -1748,7 +1780,7 @@ void MainWindow::setupUi() {
   
   QLabel *infoNote = new QLabel(tr("Note: Battery and SD card info are updated when the device sends notifications."));
   infoNote->setWordWrap(true);
-  infoNote->setStyleSheet("color: rgba(255, 255, 255, 0.5); font-size: 10px; margin-top: 5px;");
+  Ui::setState(infoNote, "muted");
   sgl->addWidget(infoNote);
   
   sl->addWidget(sysGroup);
@@ -1806,8 +1838,7 @@ void MainWindow::setupUi() {
 
   m_deviceHttpStatusLabel = new QLabel(tr("Not connected"), m_deviceHttpGroup);
   m_deviceHttpStatusLabel->setWordWrap(true);
-  m_deviceHttpStatusLabel->setStyleSheet(
-      "color: rgba(255, 255, 255, 0.65);");
+  Ui::setState(m_deviceHttpStatusLabel, "muted");
   deviceHttpLayout->addWidget(m_deviceHttpStatusLabel);
 
   m_deviceHttpGroup->setEnabled(false);
@@ -1869,17 +1900,47 @@ void MainWindow::setupUi() {
   m_systemControlStatusLabel =
       new QLabel(tr("Not connected"), m_systemControlGroup);
   m_systemControlStatusLabel->setWordWrap(true);
-  m_systemControlStatusLabel->setStyleSheet(
-      "color: rgba(255, 255, 255, 0.65);");
+  Ui::setState(m_systemControlStatusLabel, "muted");
   ctrlLayout->addWidget(m_systemControlStatusLabel);
 
   m_systemControlGroup->setEnabled(false);
   sl->addWidget(m_systemControlGroup);
 
   sl->addStretch();
-  m_contentStack->addWidget(settingsTab);
+  // Scrolls, so the long settings list does not dictate the window height
+  auto *settingsScroll = new QScrollArea(m_contentStack);
+  settingsScroll->setWidgetResizable(true);
+  settingsScroll->setFrameShape(QFrame::NoFrame);
+  settingsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+  settingsScroll->setWidget(settingsTab);
+  m_contentStack->addWidget(settingsScroll);
 
-  mainLayout->addWidget(m_contentStack, 1);
+  // Inspector: motor, focus and camera parameters
+  auto *inspectorContent = new QWidget;
+  auto *inspectorLayout = new QVBoxLayout(inspectorContent);
+  inspectorLayout->setContentsMargins(6, 0, 6, 6);
+  inspectorLayout->setSpacing(4);
+  inspectorLayout->addWidget(m_motorOverlay);
+  inspectorLayout->addWidget(m_paramsOverlay);
+  inspectorLayout->addStretch(1);
+  m_inspector = new QScrollArea(body);
+  m_inspector->setObjectName("inspector");
+  m_inspector->setWidgetResizable(true);
+  m_inspector->setFrameShape(QFrame::NoFrame);
+  m_inspector->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+  m_inspector->setFixedWidth(310);
+  m_inspector->setWidget(inspectorContent);
+
+  // Tracking belongs to the camera page, above its trailing stretch
+  if (auto *cameraLayout =
+          qobject_cast<QVBoxLayout *>(m_cameraSettingsPanel->layout())) {
+    cameraLayout->insertWidget(cameraLayout->count() - 1,
+                               m_trackingControlOverlay);
+  }
+
+  mainLayout->addWidget(m_contentStack);
+  mainLayout->addWidget(m_mainStreamView, 1);
+  mainLayout->addWidget(m_inspector);
 
   m_sidebarGroup->button(0)->setChecked(true);
   m_contentStack->setCurrentIndex(0);
@@ -1887,33 +1948,6 @@ void MainWindow::setupUi() {
   updateSidebarForConnectionState(false);
 
   updateOverlayVisibility();
-
-  auto applyGlow = [](QWidget *w) {
-    if (!w)
-      return;
-    if (w->graphicsEffect())
-      return;
-    auto *glow = new QGraphicsDropShadowEffect(w);
-    glow->setBlurRadius(28);
-    glow->setOffset(0, 0);
-    glow->setColor(QColor(39, 174, 96, 120));
-    w->setGraphicsEffect(glow);
-  };
-
-  for (QWidget *w : {static_cast<QWidget *>(m_sidebar),
-                    static_cast<QWidget *>(m_contentStack),
-                    static_cast<QWidget *>(connectTab),
-                    static_cast<QWidget *>(m_cameraSettingsPanel),
-                    static_cast<QWidget *>(m_astroPanel),
-                    static_cast<QWidget *>(m_panoTab),
-                    static_cast<QWidget *>(m_galleryTab),
-                    static_cast<QWidget *>(settingsTab)}) {
-    applyGlow(w);
-  }
-
-  for (QGroupBox *gb : m_contentStack->findChildren<QGroupBox *>()) {
-    applyGlow(gb);
-  }
 
   // Re-connect signals
   connect(m_mainVideoWidget, &DwarfMjpegView::pointClicked, this,
@@ -2241,6 +2275,8 @@ void MainWindow::updateOverlayVisibility() {
     m_motorOverlayToggleButton->setVisible(showOverlayToggles);
   if (m_paramsOverlayToggleButton)
     m_paramsOverlayToggleButton->setVisible(showOverlayToggles);
+  if (m_trackingOverlayToggleButton)
+    m_trackingOverlayToggleButton->setVisible(showOverlayToggles && camSelected);
 
   const bool motorVisible = connected && allowOverlays && !blockedByFullscreenOverlay && m_motorOverlayUserVisible;
   const bool paramsVisible = connected && allowOverlays && !blockedByFullscreenOverlay && m_paramsOverlayUserVisible;
@@ -2254,7 +2290,14 @@ void MainWindow::updateOverlayVisibility() {
   if (m_trackingOverlay)
     m_trackingOverlay->setVisible(trackingVisible);
   if (m_trackingControlOverlay)
-    m_trackingControlOverlay->setVisible(trackingVisible);
+    m_trackingControlOverlay->setVisible(trackingVisible &&
+                                         m_trackingOverlayUserVisible);
+
+  if (m_inspector) {
+    // On narrow windows the star map needs the room
+    const bool mapNeedsRoom = m_starMapOverlayEnabled && width() < 1600;
+    m_inspector->setVisible((motorVisible || paramsVisible) && !mapNeedsRoom);
+  }
 
   // Panorama grid overlay is only relevant in PANO tab and when connected.
   if (m_panoGridOverlay) {
@@ -2433,11 +2476,11 @@ void MainWindow::onDisconnectClicked() {
   // Reset system info labels
   if (m_batteryLabel) {
     m_batteryLabel->setText(tr("Not connected"));
-    m_batteryLabel->setStyleSheet("color: rgba(255, 255, 255, 0.4);");
+    Ui::setState(m_batteryLabel, "muted");
   }
   if (m_sdSpaceLabel) {
     m_sdSpaceLabel->setText(tr("Not connected"));
-    m_sdSpaceLabel->setStyleSheet("color: rgba(255, 255, 255, 0.4);");
+    Ui::setState(m_sdSpaceLabel, "muted");
   }
 
   if (m_cameraController)
@@ -2572,9 +2615,8 @@ void MainWindow::onWebSocketConnected() {
 
   // Switch to CAM tab automatically after connection
   if (m_sidebarGroup && m_sidebarGroup->button(1)) {
-    m_sidebarGroup->button(1)->setChecked(true);
-    if (m_contentStack)
-      m_contentStack->setCurrentIndex(1);
+    // Same path as a click: also closes overlays and shows the panels
+    m_sidebarGroup->button(1)->click();
   }
 
   // Load default parameter configuration (params_config.json)
@@ -2994,7 +3036,7 @@ void MainWindow::onMediaListReceived(const QJsonDocument &document) {
           m_panoStatusLabel->setText(QObject::tr("Completed (%1 x %2)")
                                          .arg(m_panoRunRows)
                                          .arg(m_panoRunCols));
-          m_panoStatusLabel->setStyleSheet("color: gray;");
+          Ui::setState(m_panoStatusLabel, "muted");
         }
         if (m_panoStartButton)
           m_panoStartButton->setEnabled(true);
@@ -3592,64 +3634,14 @@ void MainWindow::updateOverlayPositions() {
       m_pipContainer->raise();
   }
 
-  if (m_mainVideoWidget && m_motorOverlay && m_mainStreamView) {
-    // Calculate position relative to central widget (including sidebar offset)
-    QPoint videoPos = m_mainStreamView->mapTo(centralWidget(), QPoint(0, 0));
-    int videoWidth = m_mainVideoWidget->width();
-    
-    // Position motor overlay on right side of the video area
-    int overlayX = videoPos.x() + videoWidth - m_motorOverlay->width() - 20;
-    int overlayY = videoPos.y() + 20;
-    
-    // Ensure it doesn't go off screen left
-    if (overlayX < 0) overlayX = 20;
-    
-    m_motorOverlay->move(overlayX, overlayY);
-    m_motorOverlay->raise();
-  }
-
-  if (m_mainVideoWidget && m_paramsOverlay && m_mainStreamView) {
-    const QPoint videoPos = m_mainStreamView->mapTo(centralWidget(), QPoint(0, 0));
-    const int videoWidth = m_mainVideoWidget->width();
-    const int videoHeight = m_mainVideoWidget->height();
-
-    // Default: under motor overlay (right-aligned)
-    int overlayX = videoPos.x() + videoWidth - m_paramsOverlay->width() - 20;
-    int overlayY = videoPos.y() + 20;
-    if (m_motorOverlay) {
-      overlayX = m_motorOverlay->x();
-      overlayY = m_motorOverlay->y() + m_motorOverlay->height() + 12;
-    }
-
-    // Bounds inside the stream area
-    const int minX = videoPos.x() + 20;
-    const int minY = videoPos.y() + 20;
-    const int maxX = videoPos.x() + videoWidth - m_paramsOverlay->width() - 20;
-    const int maxY = videoPos.y() + videoHeight - m_paramsOverlay->height() - 20;
-
-    // qBound asserts if (max < min), which can happen when the overlay is
-    // larger than the available stream area (e.g. small window).
-    if (maxX < minX)
-      overlayX = minX;
-    else
-      overlayX = qBound(minX, overlayX, maxX);
-
-    if (maxY < minY)
-      overlayY = minY;
-    else
-      overlayY = qBound(minY, overlayY, maxY);
-
-    m_paramsOverlay->move(overlayX, overlayY);
-    m_paramsOverlay->raise();
-  }
-
-  if (m_mainVideoWidget && m_trackingControlOverlay && m_mainStreamView) {
-    const QPoint videoPos = m_mainStreamView->mapTo(centralWidget(), QPoint(0, 0));
-    const int overlayX = videoPos.x() + 20;
-    const int overlayY = videoPos.y() + 20;
-    m_trackingControlOverlay->move(overlayX, overlayY);
-    if (m_trackingControlOverlay->isVisible())
-      m_trackingControlOverlay->raise();
+  // After a window resize the PiP view must not be left outside
+  if (m_mainVideoWidget && m_mainVideoWidget->isVisible() && m_pipContainer) {
+    const QSize area = m_mainVideoWidget->size();
+    m_pipContainer->move(
+        qBound(0, m_pipContainer->x(),
+               qMax(0, area.width() - m_pipContainer->width())),
+        qBound(0, m_pipContainer->y(),
+               qMax(0, area.height() - m_pipContainer->height())));
   }
 
   if (m_starMapOverlayContainer && m_mainStreamView) {
@@ -3685,6 +3677,7 @@ void MainWindow::updateOverlayPositions() {
 
 void MainWindow::onStarMapOverlayRequested(bool enabled) {
   m_starMapOverlayEnabled = enabled;
+  updateOverlayVisibility();
 
   updateOverlayVisibility();
 
@@ -3927,6 +3920,14 @@ void MainWindow::loadSettings() {
     m_paramsOverlayUserVisible = v;
   }
 
+  if (m_trackingOverlayToggleButton) {
+    const bool v =
+        cfg->getValue("display", "tracking_overlay_visible", true).toBool();
+    const QSignalBlocker blocker(m_trackingOverlayToggleButton);
+    m_trackingOverlayToggleButton->setChecked(v);
+    m_trackingOverlayUserVisible = v;
+  }
+
   m_starMapOverlayEnabled = cfg->getValue("display", "starmap_overlay_enabled", false).toBool();
   m_galleryOverlayEnabled = cfg->getValue("display", "gallery_overlay_enabled", false).toBool();
 
@@ -4012,6 +4013,8 @@ void MainWindow::saveSettings() {
 
   cfg->setValue("display", "motor_overlay_visible", m_motorOverlayUserVisible);
   cfg->setValue("display", "params_overlay_visible", m_paramsOverlayUserVisible);
+  cfg->setValue("display", "tracking_overlay_visible",
+                m_trackingOverlayUserVisible);
   cfg->setValue("display", "starmap_overlay_enabled", m_starMapOverlayEnabled);
   cfg->setValue("display", "gallery_overlay_enabled", m_galleryOverlayEnabled);
 

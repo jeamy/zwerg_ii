@@ -189,8 +189,12 @@ private:
   ParametersOverlayPanel *m_paramsOverlay = nullptr;
   bool m_motorOverlayUserVisible = true;
   bool m_paramsOverlayUserVisible = true;
+  bool m_trackingOverlayUserVisible = true;
+  QLabel *m_topStatusLabel = nullptr;
+  class QScrollArea *m_inspector = nullptr;
   QToolButton *m_motorOverlayToggleButton = nullptr;
   QToolButton *m_paramsOverlayToggleButton = nullptr;
+  QToolButton *m_trackingOverlayToggleButton = nullptr;
   QWidget *m_starMapOverlayContainer = nullptr;
   StarMapWidget *m_starMapOverlayWidget = nullptr;
   bool m_starMapOverlayEnabled = false;

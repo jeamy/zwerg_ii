@@ -23,13 +23,9 @@ public:
   void applyDefaultParamsConfig(const QJsonDocument &document);
 
 protected:
-  void mousePressEvent(QMouseEvent *event) override;
-  void mouseMoveEvent(QMouseEvent *event) override;
-  void mouseReleaseEvent(QMouseEvent *event) override;
 
 private:
   void setupUi();
 
   CameraSettingsPanel *m_panel = nullptr;
-  QPoint m_dragOffset;
 };

@@ -38,8 +38,8 @@ void HelpWindow::updateContent() {
     if (lang == "de") {
         html = R"(
             <style>
-                h1 { color: #27ae60; border-bottom: 1px solid #333; padding-bottom: 5px; }
-                h3 { color: #2ecc71; margin-top: 20px; }
+                h1 { color: #e8eaed; border-bottom: 1px solid #333; padding-bottom: 5px; }
+                h3 { color: #aed83c; margin-top: 20px; }
                 b { color: #eee; }
                 ul { margin-left: 20px; }
                 li { margin-bottom: 8px; }
@@ -136,8 +136,8 @@ void HelpWindow::updateContent() {
     } else {
         html = R"(
             <style>
-                h1 { color: #27ae60; border-bottom: 1px solid #333; padding-bottom: 5px; }
-                h3 { color: #2ecc71; margin-top: 20px; }
+                h1 { color: #e8eaed; border-bottom: 1px solid #333; padding-bottom: 5px; }
+                h3 { color: #aed83c; margin-top: 20px; }
                 b { color: #eee; }
                 ul { margin-left: 20px; }
                 li { margin-bottom: 8px; }

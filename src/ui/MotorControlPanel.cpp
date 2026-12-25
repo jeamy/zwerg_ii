@@ -8,7 +8,6 @@
 #include <QHBoxLayout>
 #include <QGridLayout>
 #include <QGroupBox>
-#include <QGraphicsDropShadowEffect>
 #include <QLabel>
 #include <QCursor>
 #include <QMouseEvent>
@@ -84,11 +83,6 @@ void MotorControlPanel::setupUi() {
     motorLayout->setContentsMargins(10, 0, 10, 10);
     motorLayout->setSpacing(8);
 
-    auto *groupGlow = new QGraphicsDropShadowEffect(m_motorGroup);
-    groupGlow->setBlurRadius(32);
-    groupGlow->setOffset(0, 0);
-    groupGlow->setColor(QColor(39, 174, 96, 140));
-    m_motorGroup->setGraphicsEffect(groupGlow);
 
     QWidget *slewArea = new QWidget(m_motorGroup);
     slewArea->setObjectName("motorSlewArea");
@@ -112,11 +106,6 @@ void MotorControlPanel::setupUi() {
         btn->setFocusPolicy(Qt::NoFocus);
         btn->setCursor(Qt::PointingHandCursor);
         btn->setFixedSize(34, 34);
-        auto *glow = new QGraphicsDropShadowEffect(btn);
-        glow->setBlurRadius(40);
-        glow->setOffset(0, 0);
-        glow->setColor(QColor(39, 174, 96, 190));
-        btn->setGraphicsEffect(glow);
         return btn;
     };
 
@@ -140,11 +129,6 @@ void MotorControlPanel::setupUi() {
     slewText->setAlignment(Qt::AlignCenter);
     slewText->setAttribute(Qt::WA_TransparentForMouseEvents);
 
-    auto *slewGlow = new QGraphicsDropShadowEffect(slewText);
-    slewGlow->setBlurRadius(30);
-    slewGlow->setOffset(0, 0);
-    slewGlow->setColor(QColor(39, 174, 96, 160));
-    slewText->setGraphicsEffect(slewGlow);
 
     centerStack->addWidget(m_joystick);
     centerStack->addWidget(slewText);
@@ -174,6 +158,7 @@ void MotorControlPanel::setupUi() {
     m_speedSlider->setValue(1); // Default: 1.0 deg/s
     m_speedLabel = new QLabel("1.0 deg/s", this);
     m_speedLabel->setObjectName("motorSpeedValueLabel");
+    m_speedLabel->setProperty("role", "value");
     m_speedLabel->setMinimumWidth(80);
     m_speedLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
 
@@ -195,11 +180,6 @@ void MotorControlPanel::setupUi() {
     m_focusGroup = new QGroupBox(tr("Focus"), this);
     m_focusGroup->setObjectName("motorFocusGroup");
 
-    auto *focusGlow = new QGraphicsDropShadowEffect(m_focusGroup);
-    focusGlow->setBlurRadius(32);
-    focusGlow->setOffset(0, 0);
-    focusGlow->setColor(QColor(39, 174, 96, 140));
-    m_focusGroup->setGraphicsEffect(focusGlow);
 
     auto *focusLayout = new QVBoxLayout(m_focusGroup);
     focusLayout->setContentsMargins(10, 8, 10, 10);
@@ -413,11 +393,7 @@ void MotorControlPanel::onSpeedChanged(int value) {
 }
 
 void MotorControlPanel::onLinkageToggled(bool checked) {
-    if (m_linkageButton) {
-        m_linkageButton->setStyleSheet(
-            checked ? QStringLiteral("background-color: #2980b9; color: white;")
-                    : QString());
-    }
+    // The checked look comes from the theme
     emit linkageModeChanged(checked);
 }
 
@@ -451,62 +427,4 @@ void MotorControlPanel::sendPendingJoystick() {
     const double length = std::min(1.0, std::max(0.0, m_pendingJoystickStrength * scale));
     const double speedParam = speedIndexToJoystickSpeedParam(idx);
     m_controller->startJoystick(m_pendingJoystickAngle, length, speedParam);
-}
-
-void MotorControlPanel::mousePressEvent(QMouseEvent *event) {
-    if (m_joystick) {
-        const QPoint localToJoystick = m_joystick->mapFrom(this, event->pos());
-        if (m_joystick->rect().contains(localToJoystick)) {
-            QWidget::mousePressEvent(event);
-            return;
-        }
-    }
-
-    const QPoint localPos = event->pos();
-    const QWidget *child = childAt(localPos);
-    const QGroupBox *gb = nullptr;
-    for (const QWidget *w = child; w; w = w->parentWidget()) {
-        gb = qobject_cast<const QGroupBox *>(w);
-        if (gb)
-            break;
-        if (w == this)
-            break;
-    }
-
-    bool allowDrag = false;
-    if (gb) {
-        QStyleOptionGroupBox opt;
-        opt.initFrom(gb);
-        opt.text = gb->title();
-        opt.subControls = QStyle::SC_GroupBoxLabel;
-        const QRect labelRect =
-            style()->subControlRect(QStyle::CC_GroupBox, &opt, QStyle::SC_GroupBoxLabel, gb);
-        const QPoint gbPos = gb->mapFrom(this, localPos);
-        allowDrag = labelRect.adjusted(-6, -6, 6, 6).contains(gbPos);
-    }
-
-    if (allowDrag) {
-        m_dragOffset = QCursor::pos() - pos();
-    }
-    QWidget::mousePressEvent(event);
-}
-
-void MotorControlPanel::mouseMoveEvent(QMouseEvent *event) {
-    if (m_joystick) {
-        const QPoint localToJoystick = m_joystick->mapFrom(this, event->pos());
-        if (m_joystick->rect().contains(localToJoystick)) {
-            QWidget::mouseMoveEvent(event);
-            return;
-        }
-    }
-
-    if ((event->buttons() & Qt::LeftButton) && !m_dragOffset.isNull()) {
-        move(QCursor::pos() - m_dragOffset);
-    }
-    QWidget::mouseMoveEvent(event);
-}
-
-void MotorControlPanel::mouseReleaseEvent(QMouseEvent *event) {
-    m_dragOffset = QPoint();
-    QWidget::mouseReleaseEvent(event);
 }

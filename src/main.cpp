@@ -1,6 +1,9 @@
+#include "ui/UiBehaviour.h"
 #include "MainWindow.h"
 #include "AppConfig.h"
 #include <QApplication>
+#include <QFont>
+#include <QFontDatabase>
 #include <QCoreApplication>
 #include <QFile>
 #include <QLocale>
@@ -43,6 +46,19 @@ int main(int argc, char *argv[]) {
     }
   }
 
+  // Geist / Geist Mono (SIL OFL, resources/fonts/OFL.txt)
+  for (const char *name : {"Geist-Regular", "Geist-Medium", "Geist-SemiBold",
+                           "Geist-Bold", "GeistMono-Regular",
+                           "GeistMono-Medium"}) {
+    QFontDatabase::addApplicationFont(
+        QStringLiteral(":/fonts/%1.ttf").arg(QLatin1String(name)));
+  }
+  QFont uiFont(QStringLiteral("Geist"));
+  uiFont.setPixelSize(12);
+  app.setFont(uiFont);
+
+  app.installEventFilter(new Ui::SliderClickFilter(&app));
+
   // Load global application style sheet
   QFile styleFile(QCoreApplication::applicationDirPath() + "/styles/app.qss");
   if (styleFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -51,20 +67,23 @@ int main(int argc, char *argv[]) {
   }
 
   // Apply Dark Theme
+  // Same colours as styles/app.qss, for everything the style sheet leaves alone
+  const QColor base(0x10, 0x10, 0x10), panel(0x1a, 0x1a, 0x1a),
+      control(0x2a, 0x2a, 0x2a), text(0xe8, 0xea, 0xed), accent(0x5c, 0x8e, 0xa0);
   QPalette darkPalette;
-  darkPalette.setColor(QPalette::Window, QColor(53, 53, 53));
-  darkPalette.setColor(QPalette::WindowText, Qt::white);
-  darkPalette.setColor(QPalette::Base, QColor(25, 25, 25));
-  darkPalette.setColor(QPalette::AlternateBase, QColor(53, 53, 53));
-  darkPalette.setColor(QPalette::ToolTipBase, Qt::white);
-  darkPalette.setColor(QPalette::ToolTipText, Qt::white);
-  darkPalette.setColor(QPalette::Text, Qt::white);
-  darkPalette.setColor(QPalette::Button, QColor(53, 53, 53));
-  darkPalette.setColor(QPalette::ButtonText, Qt::white);
+  darkPalette.setColor(QPalette::Window, base);
+  darkPalette.setColor(QPalette::WindowText, text);
+  darkPalette.setColor(QPalette::Base, panel);
+  darkPalette.setColor(QPalette::AlternateBase, control);
+  darkPalette.setColor(QPalette::ToolTipBase, control);
+  darkPalette.setColor(QPalette::ToolTipText, text);
+  darkPalette.setColor(QPalette::Text, text);
+  darkPalette.setColor(QPalette::Button, control);
+  darkPalette.setColor(QPalette::ButtonText, text);
   darkPalette.setColor(QPalette::BrightText, Qt::red);
-  darkPalette.setColor(QPalette::Link, QColor(42, 130, 218));
-  darkPalette.setColor(QPalette::Highlight, QColor(42, 130, 218));
-  darkPalette.setColor(QPalette::HighlightedText, Qt::black);
+  darkPalette.setColor(QPalette::Link, QColor(0x3b, 0x82, 0xf6));
+  darkPalette.setColor(QPalette::Highlight, accent);
+  darkPalette.setColor(QPalette::HighlightedText, Qt::white);
 
   app.setPalette(darkPalette);
   app.setStyle("Fusion");

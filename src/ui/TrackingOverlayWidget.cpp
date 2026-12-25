@@ -41,11 +41,11 @@ void TrackingOverlayWidget::paintEvent(QPaintEvent *event) {
     const QRect viewRect = imageRectToViewRect(box.rect);
     if (!viewRect.isValid())
       continue;
-    painter.setPen(QPen(QColor(46, 204, 113), 2));
+    painter.setPen(QPen(QColor(174, 216, 60), 2));
     painter.drawRect(viewRect);
     if (box.id >= 0) {
       painter.fillRect(QRect(viewRect.topLeft(), QSize(34, 18)),
-                       QColor(46, 204, 113, 180));
+                       QColor(174, 216, 60, 180));
       painter.setPen(Qt::black);
       painter.drawText(QRect(viewRect.topLeft(), QSize(34, 18)),
                        Qt::AlignCenter, QString::number(box.id));

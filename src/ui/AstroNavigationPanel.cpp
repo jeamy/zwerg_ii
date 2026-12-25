@@ -1,3 +1,4 @@
+#include "UiBehaviour.h"
 #include "AstroNavigationPanel.h"
 #include "../AppConfig.h"
 #include "StarMapWidget.h"
@@ -56,7 +57,7 @@ AstroNavigationPanel::AstroNavigationPanel(QWidget *parent)
         if (m_cancelCalibrationButton)
             m_cancelCalibrationButton->setEnabled(false);
         m_calibrationStatusLabel->setText(tr("Timed out"));
-        m_calibrationStatusLabel->setStyleSheet("color: orange;");
+        Ui::setState(m_calibrationStatusLabel, "warn");
     });
 
     setupUI();
@@ -155,25 +156,32 @@ void AstroNavigationPanel::setupStarMapTab() {
     rightPanelLayout->addWidget(visibleGroup, 1);
 
     topRowLayout->addWidget(m_starMap, 1);
-    topRowLayout->addWidget(rightPanel);
+    // The column scrolls, so it does not dictate the window height
+    auto *rightScroll = new QScrollArea(m_starMapContent);
+    rightScroll->setWidgetResizable(true);
+    rightScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rightScroll->setFrameShape(QFrame::NoFrame);
+    rightScroll->setFixedWidth(332);
+    rightScroll->setWidget(rightPanel);
+    topRowLayout->addWidget(rightScroll);
     
     // Info panel below map
     auto *infoGroup = new QGroupBox(tr("Selected Object"), m_starMapContent);
     auto *infoLayout = new QGridLayout(infoGroup);
     
     m_selectedObjectLabel = new QLabel(tr("No object selected"), infoGroup);
-    m_selectedObjectLabel->setStyleSheet("font-weight: bold; font-size: 14px;");
+    m_selectedObjectLabel->setObjectName("selectedObjectLabel");
     
     m_objectInfoLabel = new QLabel(infoGroup);
     m_objectInfoLabel->setWordWrap(true);
     
     m_gotoButton = new QPushButton(tr("GOTO"), infoGroup);
     m_gotoButton->setEnabled(false);
-    m_gotoButton->setStyleSheet("QPushButton { background-color: #27ae60; color: white; font-weight: bold; padding: 10px; }");
+    Ui::setVariant(m_gotoButton, "primary");
     
     m_stopGotoButton = new QPushButton(tr("Stop"), infoGroup);
     m_stopGotoButton->setEnabled(false);
-    m_stopGotoButton->setStyleSheet("QPushButton { background-color: #c0392b; color: white; font-weight: bold; padding: 10px; }");
+    Ui::setVariant(m_stopGotoButton, "danger");
     
     infoLayout->addWidget(m_selectedObjectLabel, 0, 0, 1, 2);
     infoLayout->addWidget(m_objectInfoLabel, 1, 0, 1, 2);
@@ -204,7 +212,7 @@ void AstroNavigationPanel::setupStarMapTab() {
     m_cancelCalibrationButton->setEnabled(false);
 
     m_calibrationStatusLabel = new QLabel(tr("Not calibrated"), calibrationGroup);
-    m_calibrationStatusLabel->setStyleSheet("color: gray;");
+    Ui::setState(m_calibrationStatusLabel, "muted");
     
     calibrationLayout->addWidget(m_calibrateButton);
     calibrationLayout->addWidget(m_cancelCalibrationButton);
@@ -215,14 +223,14 @@ void AstroNavigationPanel::setupStarMapTab() {
     auto *specialTrackingLayout = new QHBoxLayout(specialTrackingGroup);
 
     m_trackSunButton = new QPushButton(tr("Track Sun"), specialTrackingGroup);
-    m_trackSunButton->setStyleSheet("QPushButton { background-color: #f39c12; color: white; font-weight: bold; }");
+    Ui::setVariant(m_trackSunButton, "warning");
     
     m_trackMoonButton = new QPushButton(tr("Track Moon"), specialTrackingGroup);
-    m_trackMoonButton->setStyleSheet("QPushButton { background-color: #7f8c8d; color: white; font-weight: bold; }");
+    Ui::setVariant(m_trackMoonButton, "");
 
     m_stopSpecialTrackingButton = new QPushButton(tr("Stop Tracking"), specialTrackingGroup);
     m_stopSpecialTrackingButton->setEnabled(false);
-    m_stopSpecialTrackingButton->setStyleSheet("QPushButton { background-color: #c0392b; color: white; font-weight: bold; }");
+    Ui::setVariant(m_stopSpecialTrackingButton, "danger");
 
     specialTrackingLayout->addWidget(m_trackSunButton);
     specialTrackingLayout->addWidget(m_trackMoonButton);
@@ -381,6 +389,7 @@ void AstroNavigationPanel::setupStackingTab() {
     }
     m_astroExposureSlider->setValue(defaultExposureUiIndex); // Default: 5s
     m_astroExposureValueLabel = new QLabel(formatExposureValue(defaultExposureUiIndex), settingsGroup);
+    m_astroExposureValueLabel->setProperty("role", "value");
     m_astroExposureValueLabel->setMinimumWidth(60);
     m_astroExposureValueLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     settingsLayout->addWidget(m_astroExposureSlider, 2, 1);
@@ -408,6 +417,7 @@ void AstroNavigationPanel::setupStackingTab() {
         defaultGainUiIndex = minGainUiIndex;
     m_astroGainSlider->setValue(defaultGainUiIndex); // Default: 60
     m_astroGainValueLabel = new QLabel(formatGainValue(defaultGainUiIndex), settingsGroup);
+    m_astroGainValueLabel->setProperty("role", "value");
     m_astroGainValueLabel->setMinimumWidth(40);
     m_astroGainValueLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     settingsLayout->addWidget(m_astroGainSlider, 3, 1);
@@ -425,10 +435,10 @@ void AstroNavigationPanel::setupStackingTab() {
     auto *buttonLayout = new QHBoxLayout();
     
     m_startStackingButton = new QPushButton(tr("Start Stacking"), settingsGroup);
-    m_startStackingButton->setStyleSheet("QPushButton { background-color: #27ae60; color: white; font-weight: bold; padding: 12px; }");
+    Ui::setVariant(m_startStackingButton, "primary");
     
     m_stopStackingButton = new QPushButton(tr("Stop"), settingsGroup);
-    m_stopStackingButton->setStyleSheet("QPushButton { background-color: #c0392b; color: white; font-weight: bold; padding: 12px; }");
+    Ui::setVariant(m_stopStackingButton, "danger");
     m_stopStackingButton->setEnabled(false);
     
     buttonLayout->addWidget(m_startStackingButton);
@@ -442,15 +452,16 @@ void AstroNavigationPanel::setupStackingTab() {
     // Dark frames
     m_useDarkFramesCheck = new QCheckBox(tr("Use Dark Frames"), calibrationGroup);
     m_useDarkFramesCheck->setChecked(true);
-    calibrationLayout->addWidget(m_useDarkFramesCheck, 0, 0);
+    calibrationLayout->addWidget(m_useDarkFramesCheck, 0, 0, 1, 3);
+    calibrationLayout->addWidget(new QLabel(tr("Dark Frames:")), 1, 0);
 
     m_darkFramesSpin = new QSpinBox(calibrationGroup);
     m_darkFramesSpin->setRange(0, 100);
     m_darkFramesSpin->setValue(20);
-    calibrationLayout->addWidget(m_darkFramesSpin, 0, 1);
+    calibrationLayout->addWidget(m_darkFramesSpin, 1, 1);
     
     m_captureDarksButton = new QPushButton(tr("Capture Darks"), calibrationGroup);
-    calibrationLayout->addWidget(m_captureDarksButton, 0, 2);
+    calibrationLayout->addWidget(m_captureDarksButton, 1, 2);
 
     // Connect checkbox to spinbox and capture button
     connect(m_useDarkFramesCheck, &QCheckBox::toggled, this, [this](bool checked) {
@@ -459,34 +470,34 @@ void AstroNavigationPanel::setupStackingTab() {
     });
     
     // Flat frames
-    calibrationLayout->addWidget(new QLabel(tr("Flat Frames:")), 1, 0);
+    calibrationLayout->addWidget(new QLabel(tr("Flat Frames:")), 2, 0);
     m_flatFramesSpin = new QSpinBox(calibrationGroup);
     m_flatFramesSpin->setRange(0, 100);
     m_flatFramesSpin->setValue(20);
-    calibrationLayout->addWidget(m_flatFramesSpin, 1, 1);
+    calibrationLayout->addWidget(m_flatFramesSpin, 2, 1);
     m_captureFlatsButton = new QPushButton(tr("Capture Flats"), calibrationGroup);
-    calibrationLayout->addWidget(m_captureFlatsButton, 1, 2);
+    calibrationLayout->addWidget(m_captureFlatsButton, 2, 2);
     m_flatFramesSpin->setEnabled(false);
     m_captureFlatsButton->setEnabled(false);
     m_captureFlatsButton->setToolTip(
         tr("Flat-frame capture is not exposed by the current DWARF-II API client."));
     
     // Bias frames
-    calibrationLayout->addWidget(new QLabel(tr("Bias Frames:")), 2, 0);
+    calibrationLayout->addWidget(new QLabel(tr("Bias Frames:")), 3, 0);
     m_biasFramesSpin = new QSpinBox(calibrationGroup);
     m_biasFramesSpin->setRange(0, 100);
     m_biasFramesSpin->setValue(20);
-    calibrationLayout->addWidget(m_biasFramesSpin, 2, 1);
+    calibrationLayout->addWidget(m_biasFramesSpin, 3, 1);
     m_captureBiasButton = new QPushButton(tr("Capture Bias"), calibrationGroup);
-    calibrationLayout->addWidget(m_captureBiasButton, 2, 2);
+    calibrationLayout->addWidget(m_captureBiasButton, 3, 2);
     m_biasFramesSpin->setEnabled(false);
     m_captureBiasButton->setEnabled(false);
     m_captureBiasButton->setToolTip(
         tr("Bias-frame capture is not exposed by the current DWARF-II API client."));
     
     m_calibrationFramesStatusLabel = new QLabel(tr("No calibration frames captured"), calibrationGroup);
-    m_calibrationFramesStatusLabel->setStyleSheet("color: gray; font-style: italic;");
-    calibrationLayout->addWidget(m_calibrationFramesStatusLabel, 3, 0, 1, 3);
+    Ui::setState(m_calibrationFramesStatusLabel, "muted");
+    calibrationLayout->addWidget(m_calibrationFramesStatusLabel, 4, 0, 1, 3);
     
     // Progress group
     auto *progressGroup = new QGroupBox(tr("Progress"), tab);
@@ -567,8 +578,7 @@ void AstroNavigationPanel::updateStackingSourceUi() {
     if (wide && m_calibrationFramesStatusLabel && !m_isCapturingDarkFrames) {
         m_calibrationFramesStatusLabel->setText(
             tr("Wide stacking is available; dark-frame capture remains Tele-only"));
-        m_calibrationFramesStatusLabel->setStyleSheet(
-            "color: gray; font-style: italic;");
+        Ui::setState(m_calibrationFramesStatusLabel, "muted");
     }
 }
 
@@ -609,7 +619,7 @@ void AstroNavigationPanel::setupSettingsTab() {
     locationLayout->addWidget(m_autoLocationButton, 0, 0, 1, 2);
     
     m_locationStatusLabel = new QLabel(tr("Location not set"), locationGroup);
-    m_locationStatusLabel->setStyleSheet("color: gray; font-style: italic;");
+    Ui::setState(m_locationStatusLabel, "muted");
     locationLayout->addWidget(m_locationStatusLabel, 1, 0, 1, 2);
     
     // Latitude
@@ -644,7 +654,7 @@ void AstroNavigationPanel::setupSettingsTab() {
     connect(applyLocationButton, &QPushButton::clicked, this, [this]() {
         m_starMap->setLocation(m_latitudeSpin->value(), m_longitudeSpin->value());
         m_locationStatusLabel->setText(tr("Location applied"));
-        m_locationStatusLabel->setStyleSheet("color: green;");
+        Ui::setState(m_locationStatusLabel, "ok");
     });
     locationLayout->addWidget(applyLocationButton, 5, 0, 1, 2);
     
@@ -661,7 +671,7 @@ void AstroNavigationPanel::setupSettingsTab() {
     eqLayout->addWidget(m_eqStopButton, 0, 1);
 
     m_eqStatusLabel = new QLabel(tr("Idle"), eqGroup);
-    m_eqStatusLabel->setStyleSheet("color: gray;");
+    Ui::setState(m_eqStatusLabel, "muted");
     eqLayout->addWidget(m_eqStatusLabel, 1, 0, 1, 2);
 
     eqLayout->addWidget(new QLabel(tr("Azimuth error:")), 2, 0);
@@ -688,7 +698,7 @@ void AstroNavigationPanel::setupSettingsTab() {
     lx200Layout->addWidget(m_lx200PortSpin, 1, 1);
     
     m_lx200StatusLabel = new QLabel(tr("Server stopped"), lx200Group);
-    m_lx200StatusLabel->setStyleSheet("color: gray;");
+    Ui::setState(m_lx200StatusLabel, "muted");
     lx200Layout->addWidget(m_lx200StatusLabel, 2, 0, 1, 2);
     
     connect(m_lx200EnableCheck, &QCheckBox::toggled, this, &AstroNavigationPanel::onLx200EnableToggled);
@@ -830,10 +840,10 @@ void AstroNavigationPanel::connectSignals() {
     connect(m_lx200Server, &Lx200Server::runningChanged, this, [this](bool running) {
         if (running) {
             m_lx200StatusLabel->setText(tr("Listening on port %1").arg(m_lx200Server->listeningPort()));
-            m_lx200StatusLabel->setStyleSheet("color: green;");
+            Ui::setState(m_lx200StatusLabel, "ok");
         } else {
             m_lx200StatusLabel->setText(tr("Server stopped"));
-            m_lx200StatusLabel->setStyleSheet("color: gray;");
+            Ui::setState(m_lx200StatusLabel, "muted");
         }
         m_lx200PortSpin->setEnabled(!running);
     });
@@ -858,7 +868,7 @@ void AstroNavigationPanel::connectSignals() {
     
     connect(m_lx200Server, &Lx200Server::errorOccurred, this, [this](const QString &error) {
         m_lx200StatusLabel->setText(tr("Error: %1").arg(error));
-        m_lx200StatusLabel->setStyleSheet("color: red;");
+        Ui::setState(m_lx200StatusLabel, "error");
         m_lx200EnableCheck->setChecked(false);
     });
     
@@ -1154,7 +1164,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             if (m_cancelCalibrationButton)
                 m_cancelCalibrationButton->setEnabled(true);
             m_calibrationStatusLabel->setText(tr("Plate solving..."));
-            m_calibrationStatusLabel->setStyleSheet("color: blue;");
+            Ui::setState(m_calibrationStatusLabel, "info");
         });
         connect(m_astroController, &DwarfAstroController::calibrationProgress, this, [this](int step, int total) {
             if (m_calibrationTimeoutTimer)
@@ -1167,7 +1177,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                 msg = tr("Taking photo %1...").arg(step);
             }
             m_calibrationStatusLabel->setText(msg);
-            m_calibrationStatusLabel->setStyleSheet("color: blue;");
+            Ui::setState(m_calibrationStatusLabel, "info");
         });
         connect(m_astroController, &DwarfAstroController::calibrationCompleted, this, [this](bool success) {
             if (m_calibrationTimeoutTimer)
@@ -1178,10 +1188,10 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                 m_cancelCalibrationButton->setEnabled(false);
             if (success) {
                 m_calibrationStatusLabel->setText(tr("Calibrated successfully"));
-                m_calibrationStatusLabel->setStyleSheet("color: green;");
+                Ui::setState(m_calibrationStatusLabel, "ok");
             } else {
                 m_calibrationStatusLabel->setText(tr("Calibration failed"));
-                m_calibrationStatusLabel->setStyleSheet("color: red;");
+                Ui::setState(m_calibrationStatusLabel, "error");
             }
 
             if (success && m_hasPendingGoto && m_pendingGotoWaitingCalibration) {
@@ -1196,7 +1206,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             // Error -11501: Astro mode not ready. Auto-retry after a delay.
             if (code == -11501) {
                 m_calibrationStatusLabel->setText(tr("Astro mode initializing... retrying..."));
-                m_calibrationStatusLabel->setStyleSheet("color: orange;");
+                Ui::setState(m_calibrationStatusLabel, "warn");
                 
                 // Retry after 2 seconds
                 QTimer::singleShot(2000, this, [this]() {
@@ -1210,7 +1220,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             if (m_cancelCalibrationButton)
                 m_cancelCalibrationButton->setEnabled(false);
             m_calibrationStatusLabel->setText(tr("Failed: %1").arg(error));
-            m_calibrationStatusLabel->setStyleSheet("color: red;");
+            Ui::setState(m_calibrationStatusLabel, "error");
 
             if (m_hasPendingGoto && m_pendingGotoWaitingCalibration) {
                 m_pendingGotoWaitingCalibration = false;
@@ -1290,8 +1300,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                     if (total > 0) {
                         m_calibrationFramesStatusLabel->setText(
                             tr("Capturing darks: %1 / %2").arg(current).arg(total));
-                        m_calibrationFramesStatusLabel->setStyleSheet(
-                            "color: #3498db; font-style: italic;");
+                        Ui::setState(m_calibrationFramesStatusLabel, "info");
                     }
 
                     if (total > 0 && current >= total) {
@@ -1303,8 +1312,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                         }
                         m_calibrationFramesStatusLabel->setText(
                             tr("Dark-frame capture finished (%1 frames)").arg(total));
-                        m_calibrationFramesStatusLabel->setStyleSheet(
-                            "color: green; font-style: italic;");
+                        Ui::setState(m_calibrationFramesStatusLabel, "ok");
                         if (m_astroController)
                             m_astroController->getDarkFrameList();
                     }
@@ -1317,15 +1325,13 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                     if (frames.isEmpty()) {
                         m_calibrationFramesStatusLabel->setText(
                             tr("No dark-frame profiles stored"));
-                        m_calibrationFramesStatusLabel->setStyleSheet(
-                            "color: gray; font-style: italic;");
+                        Ui::setState(m_calibrationFramesStatusLabel, "muted");
                         return;
                     }
 
                     m_calibrationFramesStatusLabel->setText(
                         tr("Dark-frame profiles available: %1").arg(frames.size()));
-                    m_calibrationFramesStatusLabel->setStyleSheet(
-                        "color: gray; font-style: italic;");
+                    Ui::setState(m_calibrationFramesStatusLabel, "muted");
                 });
 
         connect(m_astroController, &DwarfAstroController::eqSolvingResult, this,
@@ -1338,7 +1344,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
                             tr("%1 deg").arg(altError, 0, 'f', 3));
                     if (m_eqStatusLabel) {
                         m_eqStatusLabel->setText(tr("EQ solution updated"));
-                        m_eqStatusLabel->setStyleSheet("color: green;");
+                        Ui::setState(m_eqStatusLabel, "ok");
                     }
                 });
 
@@ -1350,7 +1356,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             
             QString target = (index == 0) ? tr("Sun") : tr("Moon");
             m_calibrationStatusLabel->setText(tr("Tracking %1...").arg(target));
-            m_calibrationStatusLabel->setStyleSheet("color: green; font-weight: bold;");
+            Ui::setState(m_calibrationStatusLabel, "ok");
         });
         connect(m_astroController, &DwarfAstroController::specialTrackingStopped, this, [this]() {
             m_trackSunButton->setEnabled(true);
@@ -1358,7 +1364,7 @@ void AstroNavigationPanel::setAstroController(DwarfAstroController *controller) 
             m_stopSpecialTrackingButton->setEnabled(false);
             
             m_calibrationStatusLabel->setText(tr("Tracking stopped"));
-            m_calibrationStatusLabel->setStyleSheet("color: gray;");
+            Ui::setState(m_calibrationStatusLabel, "muted");
         });
 
         m_astroController->getDarkFrameList();
@@ -1384,8 +1390,7 @@ void AstroNavigationPanel::startDarkFrameCapture() {
         if (m_calibrationFramesStatusLabel) {
             m_calibrationFramesStatusLabel->setText(
                 tr("Set the dark-frame count above zero"));
-            m_calibrationFramesStatusLabel->setStyleSheet(
-                "color: orange; font-style: italic;");
+            Ui::setState(m_calibrationFramesStatusLabel, "warn");
         }
         return;
     }
@@ -1402,22 +1407,24 @@ void AstroNavigationPanel::startDarkFrameCapture() {
         (gainUiIndex >= 0 && gainUiIndex < gain.size())
             ? gain.at(gainUiIndex).first
             : 0;
+    const int gainValue =
+        (gainUiIndex >= 0 && gainUiIndex < gain.size())
+            ? gain.at(gainUiIndex).second
+            : 0;
 
     m_isCapturingDarkFrames = true;
     m_requestedDarkFrameCount = requestedCount;
     m_captureDarksButton->setText(tr("Stop Capture"));
     if (m_calibrationFramesStatusLabel) {
         m_calibrationFramesStatusLabel->setText(tr("Preparing dark capture..."));
-        m_calibrationFramesStatusLabel->setStyleSheet(
-            "color: #3498db; font-style: italic;");
+        Ui::setState(m_calibrationFramesStatusLabel, "info");
     }
 
     m_cameraController->setExposureMode(DwarfCameraController::CameraKind::Tele, 1);
     m_cameraController->setExposureIndex(DwarfCameraController::CameraKind::Tele,
                                          exposureIndex);
-    m_cameraController->setGainMode(DwarfCameraController::CameraKind::Tele, 1);
     m_cameraController->setGainIndex(DwarfCameraController::CameraKind::Tele,
-                                     gainIndex);
+                                     gainValue);
 
     QTimer::singleShot(300, this, [this, exposureIndex, gainIndex, requestedCount]() {
         if (!m_isCapturingDarkFrames || !m_astroController)
@@ -1456,8 +1463,7 @@ void AstroNavigationPanel::stopDarkFrameCapture() {
     }
     if (m_calibrationFramesStatusLabel) {
         m_calibrationFramesStatusLabel->setText(tr("Dark capture stopped"));
-        m_calibrationFramesStatusLabel->setStyleSheet(
-            "color: gray; font-style: italic;");
+        Ui::setState(m_calibrationFramesStatusLabel, "muted");
     }
     if (m_astroController) {
         m_astroController->stopCaptureDarkFrame();
@@ -1476,7 +1482,7 @@ void AstroNavigationPanel::startEqSolving() {
         m_eqStopButton->setEnabled(true);
     if (m_eqStatusLabel) {
         m_eqStatusLabel->setText(tr("Starting EQ solve..."));
-        m_eqStatusLabel->setStyleSheet("color: #3498db;");
+        Ui::setState(m_eqStatusLabel, "info");
     }
 
     m_astroController->goLive();
@@ -1495,7 +1501,7 @@ void AstroNavigationPanel::stopEqSolving() {
         m_eqStopButton->setEnabled(false);
     if (m_eqStatusLabel) {
         m_eqStatusLabel->setText(tr("EQ solve stopped"));
-        m_eqStatusLabel->setStyleSheet("color: gray;");
+        Ui::setState(m_eqStatusLabel, "muted");
     }
     if (m_astroController)
         m_astroController->stopEqSolving();
@@ -1580,7 +1586,7 @@ void AstroNavigationPanel::onCalibrateClicked() {
     if (m_cancelCalibrationButton)
         m_cancelCalibrationButton->setEnabled(true);
     m_calibrationStatusLabel->setText(tr("Starting..."));
-    m_calibrationStatusLabel->setStyleSheet("color: blue;");
+    Ui::setState(m_calibrationStatusLabel, "info");
     
     // Increase delay to ensure Astro mode (goLive) is fully initialized.
     // Error -11501 suggests the device needs more time to transition.
@@ -1612,7 +1618,7 @@ void AstroNavigationPanel::onCancelCalibrationClicked() {
     if (m_cancelCalibrationButton)
         m_cancelCalibrationButton->setEnabled(false);
     m_calibrationStatusLabel->setText(tr("Stopping..."));
-    m_calibrationStatusLabel->setStyleSheet("color: gray;");
+    Ui::setState(m_calibrationStatusLabel, "muted");
 }
 
 void AstroNavigationPanel::gotoObject(const CelestialObject &obj) {
@@ -1813,6 +1819,10 @@ void AstroNavigationPanel::onStartStackingClicked() {
     const int gainIndex = (gainUiIndex >= 0 && gainUiIndex < gain.size())
         ? gain.at(gainUiIndex).first
         : 0;
+    const int gainValue =
+        (gainUiIndex >= 0 && gainUiIndex < gain.size())
+            ? gain.at(gainUiIndex).second
+            : 0;
     
     // STEP 1: Set camera parameters BEFORE starting stacking
     // The DWARF II requires exposure/gain to be set via camera API first
@@ -1822,8 +1832,7 @@ void AstroNavigationPanel::onStartStackingClicked() {
         wideStacking ? tr("Preparing wide camera...") : tr("Preparing camera..."));
     m_cameraController->setExposureMode(stackCamera, 1);  // Manual mode
     m_cameraController->setExposureIndex(stackCamera, exposureIndex);
-    m_cameraController->setGainMode(stackCamera, 1);  // Manual mode
-    m_cameraController->setGainIndex(stackCamera, gainIndex);
+    m_cameraController->setGainIndex(stackCamera, gainValue);
     
     emit stackingStarted(m_totalFrames, exposureIndex);
     
@@ -2028,7 +2037,7 @@ void AstroNavigationPanel::onShowLabelsToggled(bool checked) {
 void AstroNavigationPanel::onAutoLocationClicked() {
     m_autoLocationButton->setEnabled(false);
     m_locationStatusLabel->setText(tr("Detecting location..."));
-    m_locationStatusLabel->setStyleSheet("color: blue;");
+    Ui::setState(m_locationStatusLabel, "info");
     
     // Use ip-api.com for GeoIP location (free, no API key required)
     auto *manager = new QNetworkAccessManager(this);
@@ -2038,7 +2047,7 @@ void AstroNavigationPanel::onAutoLocationClicked() {
         
         if (reply->error() != QNetworkReply::NoError) {
             m_locationStatusLabel->setText(tr("Failed: %1").arg(reply->errorString()));
-            m_locationStatusLabel->setStyleSheet("color: red;");
+            Ui::setState(m_locationStatusLabel, "error");
             reply->deleteLater();
             return;
         }
@@ -2049,7 +2058,7 @@ void AstroNavigationPanel::onAutoLocationClicked() {
         QJsonDocument doc = QJsonDocument::fromJson(data);
         if (!doc.isObject()) {
             m_locationStatusLabel->setText(tr("Invalid response"));
-            m_locationStatusLabel->setStyleSheet("color: red;");
+            Ui::setState(m_locationStatusLabel, "error");
             return;
         }
         
@@ -2068,7 +2077,7 @@ void AstroNavigationPanel::onLocationReceived(const QJsonObject &location) {
     if (status != "success") {
         QString message = location["message"].toString();
         m_locationStatusLabel->setText(tr("Failed: %1").arg(message));
-        m_locationStatusLabel->setStyleSheet("color: red;");
+        Ui::setState(m_locationStatusLabel, "error");
         return;
     }
     
@@ -2087,7 +2096,7 @@ void AstroNavigationPanel::onLocationReceived(const QJsonObject &location) {
     // Update status
     QString locationStr = city.isEmpty() ? country : QString("%1, %2").arg(city, country);
     m_locationStatusLabel->setText(tr("Detected: %1").arg(locationStr));
-    m_locationStatusLabel->setStyleSheet("color: green;");
+    Ui::setState(m_locationStatusLabel, "ok");
     
     qDebug() << "Auto-detected location:" << lat << lon << "-" << locationStr;
 }
@@ -2142,7 +2151,7 @@ void AstroNavigationPanel::onLx200PortChanged(int port) {
     // If server is running, user needs to restart it
     if (m_lx200Server->isRunning()) {
         m_lx200StatusLabel->setText(tr("Restart server to apply new port"));
-        m_lx200StatusLabel->setStyleSheet("color: orange;");
+        Ui::setState(m_lx200StatusLabel, "warn");
     }
 }
 

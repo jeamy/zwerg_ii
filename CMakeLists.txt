@@ -110,6 +110,7 @@ set(SOURCES
     src/ui/AstroNavigationPanel.h
     src/ui/ImageSettingsWidget.cpp
     src/ui/ImageSettingsWidget.h
+    src/ui/UiBehaviour.h
     src/ui/VirtualJoystick.cpp
     src/ui/VirtualJoystick.h
     src/ui/MotorControlPanel.cpp
