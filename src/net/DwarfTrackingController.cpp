@@ -29,6 +29,8 @@ constexpr quint32 SENTRY_STATE = 15231;
 constexpr quint32 SENTRY_TRACK_RESULT = 15232;
 constexpr quint32 MULTI_TRACK_RESULT = 15238;
 constexpr quint32 UFO_STATE = 15240;
+constexpr quint32 WIDE_MULTI_TRACK_RESULT = 15251;
+constexpr quint32 WIDE_TRACK_RESULT = 15252;
 }
 
 DwarfTrackingController::DwarfTrackingController(QObject *parent)
@@ -114,19 +116,18 @@ void DwarfTrackingController::handleNotification(quint32 cmd,
                                                  const QByteArray &data) {
   switch (cmd) {
   case TrackNotify::TRACK_RESULT:
-  case TrackNotify::SENTRY_TRACK_RESULT: {
+  case TrackNotify::SENTRY_TRACK_RESULT:
+  case TrackNotify::WIDE_TRACK_RESULT: {
     dwarf::ResNotifyTrackResult res;
     if (!ProtobufHelper::parse(data, res))
       return;
     m_currentTrackRect = QRect(res.x(), res.y(), res.w(), res.h());
-    m_currentTrackId = (cmd == TrackNotify::TRACK_RESULT ||
-                        cmd == TrackNotify::SENTRY_TRACK_RESULT)
-                           ? -1
-                           : res.id();
+    m_currentTrackId = -1;
     emit trackResultChanged();
     break;
   }
-  case TrackNotify::MULTI_TRACK_RESULT: {
+  case TrackNotify::MULTI_TRACK_RESULT:
+  case TrackNotify::WIDE_MULTI_TRACK_RESULT: {
     dwarf::ResNotifyMultiTrackResult res;
     if (!ProtobufHelper::parse(data, res))
       return;
