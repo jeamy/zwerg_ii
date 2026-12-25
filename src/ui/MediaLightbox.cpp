@@ -1,5 +1,9 @@
 #include "UiBehaviour.h"
 #include "MediaLightbox.h"
+#include "../net/DwarfFtpDownloader.h"
+#include <QImageReader>
+#include <QResizeEvent>
+#include <QTimer>
 #include <QFileInfo>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -19,6 +23,8 @@ MediaLightbox::MediaLightbox(QWidget *parent)
   // Image display
   m_imageLabel->setAlignment(Qt::AlignCenter);
   m_imageLabel->setMinimumSize(500, 350);
+  // The picture follows the window, not the other way round
+  m_imageLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
   m_imageLabel->setObjectName("lightboxImage");
 
   // Info label
@@ -76,15 +82,9 @@ void MediaLightbox::setMedia(const QJsonObject &mediaInfo,
                              const QPixmap &thumbnail) {
   m_mediaInfo = mediaInfo;
 
-  // Scale thumbnail to fit dialog
-  if (!thumbnail.isNull()) {
-    QPixmap scaled = thumbnail.scaled(m_imageLabel->size() - QSize(20, 20),
-                                      Qt::KeepAspectRatio,
-                                      Qt::SmoothTransformation);
-    m_imageLabel->setPixmap(scaled);
-  } else {
-    m_imageLabel->setPixmap(QPixmap());
-  }
+  m_pixmap = thumbnail;
+  m_fullShown = false;
+  renderImage();
 
   // Build info text
   QString filePath = mediaInfo.value("filePath").toString();
@@ -123,9 +123,86 @@ void MediaLightbox::setMedia(const QJsonObject &mediaInfo,
   if (!camStr.isEmpty())
     info += QStringLiteral(" | %1: %2").arg(tr("Camera"), camStr);
 
+  m_info = info;
   m_infoLabel->setText(info);
 
   setWindowTitle(fileName);
+
+  const QString suffix = QFileInfo(filePath).suffix().toLower();
+  const bool isImage = suffix == QLatin1String("jpg") ||
+                       suffix == QLatin1String("jpeg") ||
+                       suffix == QLatin1String("png");
+  m_fullPath = isImage ? filePath : QString();
+  loadFullImage();
+}
+
+void MediaLightbox::loadFullImage() {
+  if (m_ip.isEmpty() || m_fullPath.isEmpty() || m_fullShown)
+    return;
+  if (!m_downloader) {
+    // Own connection, so the gallery's thumbnail queue does not delay it
+    m_downloader = new DwarfFtpDownloader(this);
+    connect(m_downloader, &DwarfFtpDownloader::downloadError, this, [this]() {
+      m_infoLabel->setText(m_info + QStringLiteral(" | ") +
+                           tr("Full image could not be loaded"));
+    });
+  }
+  m_infoLabel->setText(m_info + QStringLiteral(" | ") +
+                       tr("Loading full image..."));
+  // One at a time: while paging quickly, only the current item is fetched next
+  if (m_downloader->isBusy())
+    return;
+
+  const QString path = m_fullPath;
+  m_downloader->downloadThumbnail(
+      m_ip, path, [this, path](const QByteArray &data) {
+        if (path != m_fullPath) {
+          QTimer::singleShot(100, this, [this]() { loadFullImage(); });
+          return;
+        }
+        QImageReader::setAllocationLimit(1024); // MB, for large panoramas
+        QPixmap full;
+        if (!full.loadFromData(data)) {
+          m_infoLabel->setText(m_info + QStringLiteral(" | ") +
+                               tr("Full image could not be loaded"));
+          return;
+        }
+        m_pixmap = full;
+        m_fullShown = true;
+        m_infoLabel->setText(m_info + QStringLiteral(" | %1 × %2")
+                                          .arg(full.width())
+                                          .arg(full.height()));
+        renderImage();
+      });
+}
+
+void MediaLightbox::renderImage() {
+  if (m_pixmap.isNull()) {
+    m_imageLabel->setPixmap(QPixmap());
+    return;
+  }
+  const qreal ratio = devicePixelRatioF();
+  QSize target = (m_imageLabel->size() - QSize(20, 20)) * ratio;
+  // Never enlarge the full image beyond its own pixels
+  if (m_fullShown)
+    target = target.boundedTo(m_pixmap.size());
+  QPixmap scaled = m_pixmap.scaled(target, Qt::KeepAspectRatio,
+                                   Qt::SmoothTransformation);
+  scaled.setDevicePixelRatio(ratio);
+  m_imageLabel->setPixmap(scaled);
+}
+
+void MediaLightbox::resizeEvent(QResizeEvent *event) {
+  QDialog::resizeEvent(event);
+  renderImage();
+}
+
+void MediaLightbox::showEvent(QShowEvent *event) {
+  QDialog::showEvent(event);
+  // Open large: most of the main window
+  if (const QWidget *main = parentWidget())
+    resize(main->window()->size() * 0.85);
+  renderImage();
 }
 
 void MediaLightbox::setMediaList(const QVector<QJsonObject> &list,

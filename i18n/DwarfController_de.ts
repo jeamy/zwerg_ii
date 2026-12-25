@@ -1492,12 +1492,12 @@ brew install libmtp</translation>
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../src/ui/HelpWindow.cpp" line="6" />
+        <location filename="../src/ui/HelpWindow.cpp" line="8" />
         <source>zwergII - Help / Hilfe</source>
         <translation>zwergII – Hilfe</translation>
     </message>
     <message>
-        <location filename="../src/ui/HelpWindow.cpp" line="15" />
+        <location filename="../src/ui/HelpWindow.cpp" line="17" />
         <source>Language / Sprache:</source>
         <translation>Sprache / Language:</translation>
     </message>
@@ -2288,7 +2288,7 @@ brew install libmtp</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2873" />
-        <location filename="../src/MainWindow.cpp" line="3757" />
+        <location filename="../src/MainWindow.cpp" line="3758" />
         <source>Error: %1</source>
         <translation>Fehler: %1</translation>
     </message>
@@ -2339,35 +2339,35 @@ brew install libmtp</translation>
         <translation>Dual-Kamera-Kopplung bei %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3556" />
+        <location filename="../src/MainWindow.cpp" line="3557" />
         <source>Deleting %1...</source>
         <translation>Lösche %1 …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3566" />
+        <location filename="../src/MainWindow.cpp" line="3567" />
         <source>Deleted %1 via HTTP</source>
         <translation>%1 über HTTP gelöscht</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3584" />
+        <location filename="../src/MainWindow.cpp" line="3585" />
         <source>HTTP delete not supported, trying USB/MTP...</source>
         <translation>Löschen per HTTP nicht unterstützt, versuche USB/MTP …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3592" />
+        <location filename="../src/MainWindow.cpp" line="3593" />
         <source>MTP not supported on this platform</source>
         <translation>MTP wird auf dieser Plattform nicht unterstützt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3593" />
-        <location filename="../src/MainWindow.cpp" line="3633" />
-        <location filename="../src/MainWindow.cpp" line="3644" />
-        <location filename="../src/MainWindow.cpp" line="3654" />
+        <location filename="../src/MainWindow.cpp" line="3594" />
+        <location filename="../src/MainWindow.cpp" line="3634" />
+        <location filename="../src/MainWindow.cpp" line="3645" />
+        <location filename="../src/MainWindow.cpp" line="3655" />
         <source>Delete Failed</source>
         <translation>Löschen fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3594" />
+        <location filename="../src/MainWindow.cpp" line="3595" />
         <source>Neither HTTP nor MTP delete is supported.
 
 Please delete files using the official DWARF app.</source>
@@ -2376,36 +2376,36 @@ Please delete files using the official DWARF app.</source>
 Bitte Dateien mit der offiziellen DWARF-App löschen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3602" />
+        <location filename="../src/MainWindow.cpp" line="3603" />
         <source>MTP tools not installed</source>
         <translation>MTP-Werkzeuge nicht installiert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3606" />
+        <location filename="../src/MainWindow.cpp" line="3607" />
         <source>Install MTP tools with:
 sudo apt-get install mtp-tools</source>
         <translation>MTP-Werkzeuge installieren mit:
 sudo apt-get install mtp-tools</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3608" />
+        <location filename="../src/MainWindow.cpp" line="3609" />
         <source>Install MTP tools with:
 brew install libmtp</source>
         <translation>MTP-Werkzeuge installieren mit:
 brew install libmtp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3610" />
+        <location filename="../src/MainWindow.cpp" line="3611" />
         <source>Connect DWARF II via USB and try again.</source>
         <translation>DWARF II per USB verbinden und erneut versuchen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3613" />
+        <location filename="../src/MainWindow.cpp" line="3614" />
         <source>MTP Tools Required</source>
         <translation>MTP-Werkzeuge erforderlich</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3614" />
+        <location filename="../src/MainWindow.cpp" line="3615" />
         <source>MTP delete requires USB connection and tools.
 
 %1</source>
@@ -2414,17 +2414,17 @@ brew install libmtp</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3624" />
+        <location filename="../src/MainWindow.cpp" line="3625" />
         <source>Deleted %1 via MTP</source>
         <translation>%1 über MTP gelöscht</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3632" />
+        <location filename="../src/MainWindow.cpp" line="3633" />
         <source>MTP delete failed: %1</source>
         <translation>Löschen per MTP fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3634" />
+        <location filename="../src/MainWindow.cpp" line="3635" />
         <source>Could not delete '%1' via MTP:
 %2
 
@@ -2435,49 +2435,49 @@ Make sure DWARF II is connected via USB.</source>
 Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3643" />
+        <location filename="../src/MainWindow.cpp" line="3644" />
         <source>HTTP delete failed: %1</source>
         <translation>Löschen per HTTP fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3645" />
+        <location filename="../src/MainWindow.cpp" line="3646" />
         <source>Could not delete '%1' via HTTP:
 %2</source>
         <translation>„%1“ konnte nicht per HTTP gelöscht werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3655" />
+        <location filename="../src/MainWindow.cpp" line="3656" />
         <source>Not connected to DWARF II.</source>
         <translation>Nicht mit der DWARF II verbunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3682" />
+        <location filename="../src/MainWindow.cpp" line="3683" />
         <source>No file path available</source>
         <translation>Kein Dateipfad vorhanden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3688" />
+        <location filename="../src/MainWindow.cpp" line="3689" />
         <source>No DWARF IP configured</source>
         <translation>Keine DWARF-IP konfiguriert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3693" />
+        <location filename="../src/MainWindow.cpp" line="3694" />
         <source>No download folder configured</source>
         <translation>Kein Download-Ordner konfiguriert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3736" />
+        <location filename="../src/MainWindow.cpp" line="3737" />
         <source>Downloading %1...</source>
         <translation>Lade %1 herunter...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3742" />
+        <location filename="../src/MainWindow.cpp" line="3743" />
         <source>Downloaded %1</source>
         <translation>%1 heruntergeladen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3747" />
+        <location filename="../src/MainWindow.cpp" line="3748" />
         <source>Download failed: %1 - %2</source>
         <translation>Download fehlgeschlagen: %1 - %2</translation>
     </message>
@@ -2497,12 +2497,12 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
         <translation>%1 °/s</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3550" />
+        <location filename="../src/MainWindow.cpp" line="3551" />
         <source>Delete Media</source>
         <translation>Medium löschen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3551" />
+        <location filename="../src/MainWindow.cpp" line="3552" />
         <source>Are you sure you want to delete '%1' from the DWARF II?</source>
         <translation>Möchten Sie '%1' wirklich vom DWARF II löschen?</translation>
     </message>
@@ -2510,27 +2510,27 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
 <context>
     <name>MediaLightbox</name>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="10" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="14" />
         <source>◀ Prev</source>
         <translation>◀ Zurück</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="11" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="15" />
         <source>Next ▶</source>
         <translation>Weiter ▶</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="12" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="16" />
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="14" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="18" />
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="16" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="20" />
         <source>Media Preview</source>
         <translation>Medienvorschau</translation>
     </message>
@@ -2585,12 +2585,23 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="191" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="147" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="167" />
+        <source>Full image could not be loaded</source>
+        <translation>Volles Bild konnte nicht geladen werden</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="151" />
+        <source>Loading full image...</source>
+        <translation>Volles Bild wird geladen …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="268" />
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/MediaLightbox.cpp" line="13" />
+        <location filename="../src/ui/MediaLightbox.cpp" line="17" />
         <source>🗑 Delete</source>
         <translation>🗑 Löschen</translation>
     </message>

@@ -3522,6 +3522,7 @@ void MainWindow::onMediaItemClicked(QListWidgetItem *item) {
   }
 
   MediaLightbox *lightbox = new MediaLightbox(this);
+  lightbox->setDeviceIp(m_ipInput ? m_ipInput->text().trimmed() : QString());
   lightbox->setMediaList(mediaList, currentIndex, thumbnails);
   m_currentLightbox = lightbox;
 
