@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QObject>
 
 class DwarfWebSocketClient;
@@ -62,4 +63,5 @@ private:
     bool m_gridSequenceInFlight = false;
     bool m_startCommandPending = false;
     bool m_stopCommandPending = false;
+    QElapsedTimer m_sinceFinished;
 };

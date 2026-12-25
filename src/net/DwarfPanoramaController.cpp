@@ -202,8 +202,16 @@ void DwarfPanoramaController::stopPanorama() {
 }
 
 void DwarfPanoramaController::handleNotificationProgress(int total_count, int completed_count) {
-    if (!pano_running && !m_isRunning && !m_startCommandPending)
-        return;
+    if (!pano_running && !m_isRunning && !m_startCommandPending) {
+        // A run started before this connection (or before a restart of the
+        // app): adopt it, so it can be watched and stopped. Late notifications
+        // right after a run ended are ignored.
+        const bool justEnded = m_sinceFinished.isValid() && m_sinceFinished.elapsed() < 10000;
+        if (justEnded || total_count <= 0 || completed_count >= total_count)
+            return;
+        m_isRunning = true;
+        pano_running = true;
+    }
 
     if (!m_isRunning && completed_count > 0)
         m_isRunning = true;
@@ -259,6 +267,7 @@ void DwarfPanoramaController::handlePanoramaMessage(quint32 cmd, const QByteArra
             m_isRunning = false;
             pano_running = false;
             m_lastProgressCompleted = 0;
+            m_sinceFinished.start();
             qWarning() << "[PanoramaController] Received STOP response - panorama stopped";
             emit panoramaStopped();
             break;
@@ -313,6 +322,7 @@ void DwarfPanoramaController::finishPanoramaRun(bool completed) {
     m_stopCommandPending = false;
     pano_running = false;
     m_isRunning = false;
+    m_sinceFinished.start();
     m_justCompleted = completed;
     m_lastProgressCompleted = 0;
 
