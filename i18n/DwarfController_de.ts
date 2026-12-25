@@ -1,412 +1,2698 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="de_DE" sourcelanguage="en_US">
-  <context>
-    <name>MainWindow</name>
+<context>
+    <name>AstroNavigationPanel</name>
     <message>
-      <source>DWARF II Controller</source>
-      <translation>DWARF II Steuerung</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="56" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="206" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1186" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1219" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1617" />
+        <source>Calibrate</source>
+        <translation>Kalibrieren</translation>
     </message>
     <message>
-      <source>Scan Subnet:</source>
-      <translation>Subnetz scannen:</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="59" />
+        <source>Timed out</source>
+        <translation>Zeitüberschreitung</translation>
     </message>
     <message>
-      <source>e.g. 192.168.1</source>
-      <translation>z. B. 192.168.1</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="97" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="293" />
+        <source>Object Search</source>
+        <translation>Objektsuche</translation>
     </message>
     <message>
-      <source>Scan</source>
-      <translation>Scannen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="101" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="297" />
+        <source>Search for stars, galaxies, nebulae...</source>
+        <translation>Sterne, Galaxien, Nebel suchen …</translation>
     </message>
     <message>
-      <source>Cancel</source>
-      <translation>Abbrechen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="114" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="310" />
+        <source>Visible Tonight</source>
+        <translation>Heute Nacht sichtbar</translation>
     </message>
     <message>
-      <source>DWARF II IP:</source>
-      <translation>DWARF II IP-Adresse:</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="126" />
+        <source>RA (hh:mm:ss or deg)</source>
+        <translation>RA (hh:mm:ss oder Grad)</translation>
     </message>
     <message>
-      <source>Enter IP address</source>
-      <translation>IP-Adresse eingeben</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="130" />
+        <source>Dec (dd:mm:ss or deg)</source>
+        <translation>Dec (dd:mm:ss oder Grad)</translation>
     </message>
     <message>
-      <source>Connect</source>
-      <translation>Verbinden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="133" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="178" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1132" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1149" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1565" />
+        <source>GOTO</source>
+        <translation>GOTO</translation>
     </message>
     <message>
-      <source>Disconnect</source>
-      <translation>Trennen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="141" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="315" />
+        <source>Refresh List</source>
+        <translation>Liste aktualisieren</translation>
     </message>
     <message>
-      <source>Disconnected</source>
-      <translation>Getrennt</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="169" />
+        <source>Selected Object</source>
+        <translation>Ausgewähltes Objekt</translation>
     </message>
     <message>
-      <source>Connected</source>
-      <translation>Verbunden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="172" />
+        <source>No object selected</source>
+        <translation>Kein Objekt ausgewählt</translation>
     </message>
     <message>
-      <source>Live Stream Area</source>
-      <translation>Live-Stream-Bereich</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="182" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="211" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="440" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="668" />
+        <source>Stop</source>
+        <translation>Stopp</translation>
     </message>
     <message>
-      <source>Scanning %1.0/24...</source>
-      <translation>Scanne %1.0/24…</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="203" />
+        <source>Calibration</source>
+        <translation>Kalibrierung</translation>
     </message>
     <message>
-      <source>Scan Cancelled</source>
-      <translation>Scan abgebrochen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="207" />
+        <source>Manually start plate solving calibration.
+This is automatically done during GOTO,
+but can be triggered separately if needed.</source>
+        <translation>Plate-Solving-Kalibrierung manuell starten.
+Beim GOTO geschieht das automatisch,
+kann aber bei Bedarf auch einzeln ausgelöst werden.</translation>
     </message>
     <message>
-      <source>Scanning %1.0/24... %2%</source>
-      <translation>Scanne %1.0/24… %2 %</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="214" />
+        <source>Not calibrated</source>
+        <translation>Nicht kalibriert</translation>
     </message>
     <message>
-      <source>No devices found</source>
-      <translation>Keine Geräte gefunden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="222" />
+        <source>Solar System Tracking</source>
+        <translation>Sonnensystem-Nachführung</translation>
     </message>
     <message>
-      <source>Found %1 devices</source>
-      <translation>%1 Geräte gefunden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="225" />
+        <source>Track Sun</source>
+        <translation>Sonne folgen</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Fehler</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="228" />
+        <source>Track Moon</source>
+        <translation>Mond folgen</translation>
     </message>
     <message>
-      <source>Connection Error</source>
-      <translation>Verbindungsfehler</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="231" />
+        <source>Stop Tracking</source>
+        <translation>Beenden</translation>
     </message>
     <message>
-      <source>Please enter an IP address</source>
-      <translation>Bitte eine IP-Adresse eingeben</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="256" />
+        <source>Star Map</source>
+        <translation>Sternkarte</translation>
     </message>
     <message>
-      <source>Connecting...</source>
-      <translation>Verbindung wird aufgebaut…</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="324" />
+        <source>Search</source>
+        <translation>Suche</translation>
     </message>
     <message>
-      <source>Connecting to %1</source>
-      <translation>Verbinde mit %1</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="363" />
+        <source>Capture Settings</source>
+        <translation>Aufnahme-Einstellungen</translation>
     </message>
     <message>
-      <source>Connected to DWARF II</source>
-      <translation>Mit DWARF II verbunden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="366" />
+        <source>Source:</source>
+        <translation>Quelle:</translation>
     </message>
     <message>
-      <source>Disconnected from DWARF II</source>
-      <translation>Verbindung zu DWARF II getrennt</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="368" />
+        <source>Tele</source>
+        <translation>Tele</translation>
     </message>
     <message>
-      <source>Cancelled</source>
-      <translation>Abgebrochen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="369" />
+        <source>Wide</source>
+        <translation>Weitwinkel</translation>
     </message>
     <message>
-      <source>Connection cancelled</source>
-      <translation>Verbindung abgebrochen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="373" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="515" />
+        <source>Frames:</source>
+        <translation>Bilder:</translation>
     </message>
     <message>
-      <source>Error: %1</source>
-      <translation>Fehler: %1</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="380" />
+        <source>Exposure:</source>
+        <translation>Belichtung:</translation>
     </message>
     <message>
-      <source>Camera controls (TODO)</source>
-      <translation>Kamerasteuerung (TODO)</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="399" />
+        <source>Gain:</source>
+        <translation>Gain:</translation>
     </message>
     <message>
-      <source>Astro &amp; Navigation (TODO)</source>
-      <translation>Astro &amp; Navigation (TODO)</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="437" />
+        <source>Start Stacking</source>
+        <translation>Stacking starten</translation>
     </message>
     <message>
-      <source>Motor &amp; Focus controls (TODO)</source>
-      <translation>Motor- &amp; Fokus-Steuerung (TODO)</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="449" />
+        <source>Calibration Frames</source>
+        <translation>Kalibrierbilder</translation>
     </message>
     <message>
-      <source>Camera &amp; Capture</source>
-      <translation>Kamera &amp; Aufnahme</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="453" />
+        <source>Use Dark Frames</source>
+        <translation>Darkframes verwenden</translation>
     </message>
     <message>
-      <source>Astro &amp; Navigation</source>
-      <translation>Astro &amp; Navigation</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="456" />
+        <source>Dark Frames:</source>
+        <translation>Darkframes:</translation>
     </message>
     <message>
-      <source>Motor &amp; Focus</source>
-      <translation>Motor &amp; Fokus</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="463" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1309" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1460" />
+        <source>Capture Darks</source>
+        <translation>Darks aufnehmen</translation>
     </message>
     <message>
-      <source>System &amp; Media</source>
-      <translation>System &amp; Medien</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="473" />
+        <source>Flat Frames:</source>
+        <translation>Flatframes:</translation>
     </message>
     <message>
-      <source>Control Deck</source>
-      <translation>Control Deck</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="478" />
+        <source>Capture Flats</source>
+        <translation>Flats aufnehmen</translation>
     </message>
     <message>
-      <source>Ready</source>
-      <translation>Bereit</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="483" />
+        <source>Flat-frame capture is not exposed by the current DWARF-II API client.</source>
+        <translation>Die Flat-Aufnahme wird vom aktuellen DWARF-II-API-Client nicht angeboten.</translation>
     </message>
     <message>
-      <source>Open gallery</source>
-      <translation>Galerie öffnen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="486" />
+        <source>Bias Frames:</source>
+        <translation>Biasframes:</translation>
     </message>
     <message>
-      <source>Photo</source>
-      <translation>Foto</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="491" />
+        <source>Capture Bias</source>
+        <translation>Bias aufnehmen</translation>
     </message>
     <message>
-      <source>Video</source>
-      <translation>Video</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="496" />
+        <source>Bias-frame capture is not exposed by the current DWARF-II API client.</source>
+        <translation>Die Bias-Aufnahme wird vom aktuellen DWARF-II-API-Client nicht angeboten.</translation>
     </message>
     <message>
-      <source>Burst</source>
-      <translation>Serienaufnahme</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="498" />
+        <source>No calibration frames captured</source>
+        <translation>Keine Kalibrierbilder aufgenommen</translation>
     </message>
     <message>
-      <source>Astro</source>
-      <translation>Astro</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="503" />
+        <source>Progress</source>
+        <translation>Fortschritt</translation>
     </message>
     <message>
-      <source>Panorama</source>
-      <translation>Panorama</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="511" />
+        <source>Status:</source>
+        <translation>Status:</translation>
     </message>
     <message>
-      <source>Media gallery</source>
-      <translation>Mediengalerie</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="512" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="673" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1242" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2016" />
+        <source>Idle</source>
+        <translation>Bereit</translation>
     </message>
     <message>
-      <source>Download folder:</source>
-      <translation>Download-Ordner:</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="519" />
+        <source>Elapsed:</source>
+        <translation>Laufzeit:</translation>
     </message>
     <message>
-      <source>Change...</source>
-      <translation>Ändern...</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="523" />
+        <source>Rejected:</source>
+        <translation>Verworfen:</translation>
     </message>
     <message>
-      <source>Select download folder</source>
-      <translation>Download-Ordner auswählen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="532" />
+        <source>Stacking</source>
+        <translation>Stacking</translation>
     </message>
     <message>
-      <source>No media found</source>
-      <translation>Keine Medien gefunden</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="580" />
+        <source>Wide stacking is available; dark-frame capture remains Tele-only</source>
+        <translation>Weitwinkel-Stacking ist verfügbar; Darkframes gibt es nur für Tele</translation>
     </message>
     <message>
-      <source>Downloading %1...</source>
-      <translation>Lade %1 herunter...</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="590" />
+        <source>Display Settings</source>
+        <translation>Anzeige</translation>
     </message>
     <message>
-      <source>Downloaded %1</source>
-      <translation>%1 heruntergeladen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="593" />
+        <source>Magnitude Limit:</source>
+        <translation>Grenzhelligkeit:</translation>
     </message>
     <message>
-      <source>Download failed: %1 - %2</source>
-      <translation>Download fehlgeschlagen: %1 - %2</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="600" />
+        <source>Show Constellations</source>
+        <translation>Sternbilder anzeigen</translation>
     </message>
     <message>
-      <source>Stream source:</source>
-      <translation>Stream-Quelle:</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="604" />
+        <source>Show Coordinate Grid</source>
+        <translation>Koordinatengitter anzeigen</translation>
     </message>
     <message>
-      <source>Live Stream (TELE)</source>
-      <translation>Live-Stream (TELE)</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="608" />
+        <source>Show Labels</source>
+        <translation>Beschriftungen anzeigen</translation>
     </message>
     <message>
-      <source>Live Stream (WIDE)</source>
-      <translation>Live-Stream (WIDE)</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="613" />
+        <source>Observer Location</source>
+        <translation>Beobachtungsort</translation>
     </message>
     <message>
-      <source>%1 deg/s</source>
-      <translation>%1 °/s</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="617" />
+        <source>Auto-Detect Location</source>
+        <translation>Ort automatisch bestimmen</translation>
     </message>
-  </context>
-  <context>
-    <name>MediaLightbox</name>
     <message>
-      <source>◀ Prev</source>
-      <translation>◀ Zurück</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="621" />
+        <source>Location not set</source>
+        <translation>Ort nicht gesetzt</translation>
     </message>
     <message>
-      <source>Next ▶</source>
-      <translation>Weiter ▶</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="626" />
+        <source>Latitude:</source>
+        <translation>Breite:</translation>
     </message>
     <message>
-      <source>Download</source>
-      <translation>Herunterladen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="635" />
+        <source>Longitude:</source>
+        <translation>Länge:</translation>
     </message>
     <message>
-      <source>Close</source>
-      <translation>Schließen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="644" />
+        <source>Altitude:</source>
+        <translation>Höhe:</translation>
     </message>
     <message>
-      <source>Media Preview</source>
-      <translation>Medienvorschau</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="653" />
+        <source>Apply Location</source>
+        <translation>Ort übernehmen</translation>
     </message>
     <message>
-      <source>Photo</source>
-      <translation>Foto</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="656" />
+        <source>Location applied</source>
+        <translation>Ort übernommen</translation>
     </message>
     <message>
-      <source>Video</source>
-      <translation>Video</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="664" />
+        <source>EQ Alignment</source>
+        <translation>EQ-Ausrichtung</translation>
     </message>
     <message>
-      <source>Burst</source>
-      <translation>Serienaufnahme</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="667" />
+        <source>Start EQ Solve</source>
+        <translation>EQ-Messung starten</translation>
     </message>
     <message>
-      <source>Astro</source>
-      <translation>Astro</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="677" />
+        <source>Azimuth error:</source>
+        <translation>Azimutfehler:</translation>
     </message>
     <message>
-      <source>Panorama</source>
-      <translation>Panorama</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="681" />
+        <source>Altitude error:</source>
+        <translation>Höhenfehler:</translation>
     </message>
     <message>
-      <source>Unknown</source>
-      <translation>Unbekannt</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="686" />
+        <source>LX200 Server</source>
+        <translation>LX200-Server</translation>
     </message>
     <message>
-      <source>Tele</source>
-      <translation>Tele</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="689" />
+        <source>Enable LX200 Server</source>
+        <translation>LX200-Server aktivieren</translation>
     </message>
     <message>
-      <source>Wide</source>
-      <translation>Weitwinkel</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="690" />
+        <source>Start a local TCP server for external apps like SkySafari or Stellarium</source>
+        <translation>Lokalen TCP-Server für externe Apps wie SkySafari oder Stellarium starten</translation>
     </message>
     <message>
-      <source>Type</source>
-      <translation>Typ</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="693" />
+        <source>Port:</source>
+        <translation>Port:</translation>
     </message>
     <message>
-      <source>Camera</source>
-      <translation>Kamera</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="697" />
+        <source>TCP port for LX200 connections (default: 4030)</source>
+        <translation>TCP-Port für LX200-Verbindungen (Standard: 4030)</translation>
     </message>
     <message>
-      <source>%1 / %2</source>
-      <translation>%1 / %2</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="700" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="845" />
+        <source>Server stopped</source>
+        <translation>Server gestoppt</translation>
     </message>
     <message>
-      <source>🗑 Delete</source>
-      <translation>🗑 Löschen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="713" />
+        <source>Settings</source>
+        <translation>Einstellungen</translation>
     </message>
-  </context>
-  <context>
-    <name>MainWindow</name>
     <message>
-      <source>Delete Media</source>
-      <translation>Medium löschen</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="842" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="864" />
+        <source>Listening on port %1</source>
+        <translation>Lauscht auf Port %1</translation>
     </message>
     <message>
-      <source>Are you sure you want to delete '%1' from the DWARF II?</source>
-      <translation>Möchten Sie '%1' wirklich vom DWARF II löschen?</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="854" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="862" />
+        <source>Port %1 - %2 client(s)</source>
+        <translation>Port %1 – %2 Client(s)</translation>
     </message>
     <message>
-      <source>Delete not yet implemented</source>
-      <translation>Löschen noch nicht implementiert</translation>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="870" />
+        <source>Error: %1</source>
+        <translation>Fehler: %1</translation>
     </message>
-  </context>
-  <context>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1042" />
+        <source>Invalid coordinates</source>
+        <translation>Ungültige Koordinaten</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1043" />
+        <source>Please enter valid coordinates.
+RA: hh:mm:ss or degrees
+Dec: dd:mm:ss or degrees</source>
+        <translation>Bitte gültige Koordinaten eingeben.
+RA: hh:mm:ss oder Grad
+Dec: dd:mm:ss oder Grad</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1091" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1698" />
+        <source>Star catalog not found. Search disabled.</source>
+        <translation>Sternkatalog nicht gefunden. Suche deaktiviert.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1115" />
+        <source>Going to %1...</source>
+        <translation>GOTO zu %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1122" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1163" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1585" />
+        <source>Calibrating...</source>
+        <translation>Kalibriere …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1123" />
+        <source>Slewing...</source>
+        <translation>Schwenke …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1124" />
+        <source>Centering...</source>
+        <translation>Zentriere …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1125" />
+        <source>Tracking...</source>
+        <translation>Führe nach …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1126" />
+        <source>Step %1...</source>
+        <translation>Schritt %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1143" />
+        <source>Retrying...</source>
+        <translation>Neuer Versuch …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1155" />
+        <source>GOTO Failed</source>
+        <translation>GOTO fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1166" />
+        <source>Plate solving...</source>
+        <translation>Plate-Solving …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1175" />
+        <source>Taking photo %1 of %2...</source>
+        <translation>Foto %1 von %2 wird aufgenommen …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1177" />
+        <source>Taking photo %1...</source>
+        <translation>Foto %1 wird aufgenommen …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1190" />
+        <source>Calibrated successfully</source>
+        <translation>Erfolgreich kalibriert</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1193" />
+        <source>Calibration failed</source>
+        <translation>Kalibrierung fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1208" />
+        <source>Astro mode initializing... retrying...</source>
+        <translation>Astro-Modus wird gestartet … neuer Versuch …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1222" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1282" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2049" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2079" />
+        <source>Failed: %1</source>
+        <translation>Fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1252" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1984" />
+        <source>Capturing...</source>
+        <translation>Nehme auf …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1265" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1986" />
+        <source>Stacking...</source>
+        <translation>Stacke …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1292" />
+        <source>Stacking Failed</source>
+        <translation>Stacking fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1302" />
+        <source>Capturing darks: %1 / %2</source>
+        <translation>Darks aufnehmen: %1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1314" />
+        <source>Dark-frame capture finished (%1 frames)</source>
+        <translation>Darkframe-Aufnahme beendet (%1 Bilder)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1327" />
+        <source>No dark-frame profiles stored</source>
+        <translation>Keine Darkframe-Profile gespeichert</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1333" />
+        <source>Dark-frame profiles available: %1</source>
+        <translation>Vorhandene Darkframe-Profile: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1341" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1344" />
+        <source>%1 deg</source>
+        <translation>%1°</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1346" />
+        <source>EQ solution updated</source>
+        <translation>EQ-Lösung aktualisiert</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1357" />
+        <source>Sun</source>
+        <translation>Sonne</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1357" />
+        <source>Moon</source>
+        <translation>Mond</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1358" />
+        <source>Tracking %1...</source>
+        <translation>Folge %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1366" />
+        <source>Tracking stopped</source>
+        <translation>Nachführung beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1392" />
+        <source>Set the dark-frame count above zero</source>
+        <translation>Anzahl der Darkframes größer als null setzen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1417" />
+        <source>Stop Capture</source>
+        <translation>Aufnahme stoppen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1419" />
+        <source>Preparing dark capture...</source>
+        <translation>Dark-Aufnahme wird vorbereitet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1435" />
+        <source>Activating Astro mode for dark capture...</source>
+        <translation>Astro-Modus für Darks wird aktiviert …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1446" />
+        <source>Starting dark capture...</source>
+        <translation>Dark-Aufnahme wird gestartet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1465" />
+        <source>Dark capture stopped</source>
+        <translation>Dark-Aufnahme abgebrochen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1484" />
+        <source>Starting EQ solve...</source>
+        <translation>EQ-Messung wird gestartet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1503" />
+        <source>EQ solve stopped</source>
+        <translation>EQ-Messung gestoppt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1588" />
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1805" />
+        <source>Starting...</source>
+        <translation>Starte …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1620" />
+        <source>Stopping...</source>
+        <translation>Stoppe …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1708" />
+        <source>Found %1 objects</source>
+        <translation>%1 Objekte gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1832" />
+        <source>Preparing wide camera...</source>
+        <translation>Weitwinkelkamera wird vorbereitet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1832" />
+        <source>Preparing camera...</source>
+        <translation>Kamera wird vorbereitet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1843" />
+        <source>Activating Astro mode...</source>
+        <translation>Astro-Modus wird aktiviert …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1851" />
+        <source>Starting stacking...</source>
+        <translation>Stacking wird gestartet …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1874" />
+        <source>Stopped</source>
+        <translation>Gestoppt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1916" />
+        <source>Complete!</source>
+        <translation>Fertig!</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1921" />
+        <source>Capturing frame %1...</source>
+        <translation>Bild %1 wird aufgenommen …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1923" />
+        <source>Stacking frame %1...</source>
+        <translation>Bild %1 wird gestackt …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="1988" />
+        <source>Active</source>
+        <translation>Aktiv</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2039" />
+        <source>Detecting location...</source>
+        <translation>Ort wird bestimmt …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2060" />
+        <source>Invalid response</source>
+        <translation>Ungültige Antwort</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2098" />
+        <source>Detected: %1</source>
+        <translation>Erkannt: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AstroNavigationPanel.cpp" line="2153" />
+        <source>Restart server to apply new port</source>
+        <translation>Server neu starten, um den neuen Port zu verwenden</translation>
+    </message>
+</context>
+<context>
     <name>CameraSettingsPanel</name>
     <message>
-      <source>TELE</source>
-      <translation>TELE</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="235" />
+        <source>TELE</source>
+        <translation>TELE</translation>
     </message>
     <message>
-      <source>WIDE</source>
-      <translation>WIDE</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="236" />
+        <source>WIDE</source>
+        <translation>WIDE</translation>
     </message>
     <message>
-      <source>📷 PHOTO</source>
-      <translation>📷 FOTO</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="262" />
+        <source>📷 PHOTO</source>
+        <translation>📷 FOTO</translation>
     </message>
     <message>
-      <source>⏺ REC</source>
-      <translation>⏺ AUFN</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="263" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1048" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1060" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1095" />
+        <source>⏺ REC</source>
+        <translation>⏺ AUFN</translation>
     </message>
     <message>
-      <source>⏹ STOP</source>
-      <translation>⏹ STOP</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="887" />
+        <source>Taking photo...</source>
+        <translation>Foto wird aufgenommen …</translation>
     </message>
     <message>
-      <source>Exposure</source>
-      <translation>Belichtung</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="903" />
+        <source>Stopping burst...</source>
+        <translation>Serie wird gestoppt …</translation>
     </message>
     <message>
-      <source>Mode:</source>
-      <translation>Modus:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="906" />
+        <source>Starting burst...</source>
+        <translation>Serie wird gestartet …</translation>
     </message>
     <message>
-      <source>Auto</source>
-      <translation>Auto</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="922" />
+        <source>Stopping timelapse...</source>
+        <translation>Zeitraffer wird gestoppt …</translation>
     </message>
     <message>
-      <source>Manual</source>
-      <translation>Manuell</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="925" />
+        <source>Starting timelapse...</source>
+        <translation>Zeitraffer wird gestartet …</translation>
     </message>
     <message>
-      <source>Shutter:</source>
-      <translation>Verschluss:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="942" />
+        <source>Stopping video...</source>
+        <translation>Video wird gestoppt …</translation>
     </message>
     <message>
-      <source>Gain Mode:</source>
-      <translation>Gain-Modus:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="945" />
+        <source>Starting video...</source>
+        <translation>Video wird gestartet …</translation>
     </message>
     <message>
-      <source>Gain:</source>
-      <translation>Gain:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="962" />
+        <source>Stop Burst</source>
+        <translation>Serie stoppen</translation>
     </message>
     <message>
-      <source>Image</source>
-      <translation>Bild</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="967" />
+        <source>Burst running...</source>
+        <translation>Serie läuft …</translation>
     </message>
     <message>
-      <source>IR-Cut (Day mode)</source>
-      <translation>IR-Cut (Tagmodus)</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="967" />
+        <source>Burst stopped</source>
+        <translation>Serie gestoppt</translation>
     </message>
     <message>
-      <source>Resolution:</source>
-      <translation>Auflösung:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="969" />
+        <source>Burst failed (code %1)</source>
+        <translation>Serie fehlgeschlagen (Code %1)</translation>
     </message>
     <message>
-      <source>4K (No Binning)</source>
-      <translation>4K (kein Binning)</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="985" />
+        <source>Stop Timelapse</source>
+        <translation>Zeitraffer stoppen</translation>
     </message>
     <message>
-      <source>2K (2x2 Binning)</source>
-      <translation>2K (2x2 Binning)</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="991" />
+        <source>Timelapse running...</source>
+        <translation>Zeitraffer läuft …</translation>
     </message>
     <message>
-      <source>Brightness:</source>
-      <translation>Helligkeit:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="991" />
+        <source>Timelapse stopped</source>
+        <translation>Zeitraffer gestoppt</translation>
     </message>
     <message>
-      <source>Contrast:</source>
-      <translation>Kontrast:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="993" />
+        <source>Timelapse failed (code %1)</source>
+        <translation>Zeitraffer fehlgeschlagen (Code %1)</translation>
     </message>
     <message>
-      <source>Saturation:</source>
-      <translation>Sättigung:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1014" />
+        <source>Processing...</source>
+        <translation>Verarbeite …</translation>
     </message>
     <message>
-      <source>Sharpness:</source>
-      <translation>Schärfe:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1016" />
+        <source>Photo failed (code %1)</source>
+        <translation>Foto fehlgeschlagen (Code %1)</translation>
     </message>
     <message>
-      <source>Hue:</source>
-      <translation>Farbton:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1033" />
+        <source>Video failed (code %1)</source>
+        <translation>Video fehlgeschlagen (Code %1)</translation>
     </message>
     <message>
-      <source>White Balance</source>
-      <translation>Weißabgleich</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1035" />
+        <source>Video start failed (code %1)</source>
+        <translation>Videostart fehlgeschlagen (Code %1)</translation>
     </message>
     <message>
-      <source>Color Temp:</source>
-      <translation>Farbtemperatur:</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1037" />
+        <source>Video stop failed: not recording (code %1)</source>
+        <translation>Videostopp fehlgeschlagen: keine Aufnahme aktiv (Code %1)</translation>
     </message>
     <message>
-      <source>Video recording only available on TELE camera</source>
-      <translation>Videoaufnahme nur mit TELE-Kamera verfügbar</translation>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1069" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1085" />
+        <source>⏹ STOP</source>
+        <translation>⏹ STOP</translation>
     </message>
-  </context>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1084" />
+        <source>Recording...</source>
+        <translation>Aufnahme läuft …</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1094" />
+        <source>Video saved</source>
+        <translation>Video gespeichert</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1127" />
+        <source>Burst %1/%2</source>
+        <translation>Serie %1/%2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1139" />
+        <source>Timelapse %1s interval, out %2s, total %3s</source>
+        <translation>Zeitraffer: Intervall %1 s, Ausgabe %2 s, gesamt %3 s</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="331" />
+        <source>Exposure</source>
+        <translation>Belichtung</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="264" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="1089" />
+        <source>00:00</source>
+        <translation>00:00</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="304" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="962" />
+        <source>Burst</source>
+        <translation>Serie</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="305" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="986" />
+        <source>Timelapse</source>
+        <translation>Zeitraffer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="337" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="499" />
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="339" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="357" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="501" />
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="340" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="358" />
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="502" />
+        <source>Manual</source>
+        <translation>Manuell</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="345" />
+        <source>Shutter:</source>
+        <translation>Verschluss:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="355" />
+        <source>Gain Mode:</source>
+        <translation>Gain-Modus:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="366" />
+        <source>Gain:</source>
+        <translation>Gain:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="397" />
+        <source>Image</source>
+        <translation>Bild</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="403" />
+        <source>IR filter: Pass (off = IR-Cut)</source>
+        <translation>IR-Filter: Pass (aus = IR-Cut)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="407" />
+        <source>Brightness:</source>
+        <translation>Helligkeit:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="419" />
+        <source>Contrast:</source>
+        <translation>Kontrast:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="431" />
+        <source>Saturation:</source>
+        <translation>Sättigung:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="443" />
+        <source>Sharpness:</source>
+        <translation>Schärfe:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="455" />
+        <source>Hue:</source>
+        <translation>Farbton:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="494" />
+        <source>White Balance</source>
+        <translation>Weißabgleich</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="506" />
+        <source>Color Temp:</source>
+        <translation>Farbtemperatur:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="707" />
+        <source>Client Mode: Control disabled</source>
+        <translation>Client-Modus: Steuerung deaktiviert</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/CameraSettingsPanel.cpp" line="724" />
+        <source>Video recording only available on TELE camera</source>
+        <translation>Videoaufnahme nur mit TELE-Kamera verfügbar</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfAstroController</name>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="339" />
+        <source>Camera is closed! Calibration requires an open camera.
+Please wait for the stream to start or restart the app.</source>
+        <translation>Kamera ist geschlossen! Für die Kalibrierung muss sie offen sein.
+Bitte auf das Livebild warten oder die App neu starten.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="342" />
+        <location filename="../src/net/DwarfAstroController.cpp" line="404" />
+        <location filename="../src/net/DwarfAstroController.cpp" line="468" />
+        <source>Astro mode not ready! Please ensure the 'Go Live' / Astro mode is active.
+Wait a few seconds and try again.</source>
+        <translation>Astro-Modus nicht bereit! Bitte sicherstellen, dass „Go Live“ / Astro-Modus aktiv ist.
+Einige Sekunden warten und erneut versuchen.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="396" />
+        <source>Camera is closed! GOTO requires an open camera for plate solving.
+
+Solution:
+- Ensure the camera streams are running (connect + start streaming).
+- Ensure Astro mode is active (Go Live) before starting GOTO.
+- Do not stop streaming/stacking during GOTO.
+Restart the app if needed.</source>
+        <translation>Kamera ist geschlossen! GOTO braucht für das Plate-Solving eine offene Kamera.
+
+Abhilfe:
+- Die Kamerastreams müssen laufen (verbinden + Streaming starten).
+- Vor dem GOTO den Astro-Modus aktivieren (Go Live).
+- Während des GOTO Streaming/Stacking nicht beenden.
+Bei Bedarf die App neu starten.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="459" />
+        <source>GOTO required! Please use GOTO to a target first, then start stacking.</source>
+        <translation>GOTO nötig! Bitte zuerst per GOTO auf ein Ziel fahren, dann das Stacking starten.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="462" />
+        <source>Parameters not suitable! Check exposure/gain settings.</source>
+        <translation>Parameter ungeeignet! Belichtung/Gain prüfen.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfAstroController.cpp" line="465" />
+        <source>Dark frame not found! Capture dark frames first.</source>
+        <translation>Kein Darkframe gefunden! Bitte zuerst Darkframes aufnehmen.</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfFocusController</name>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="37" />
+        <source>Cannot start auto focus</source>
+        <translation>Autofokus kann nicht gestartet werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="50" />
+        <source>Cannot focus near</source>
+        <translation>Nah-Fokussieren nicht möglich</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="63" />
+        <source>Cannot focus far</source>
+        <translation>Fern-Fokussieren nicht möglich</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="84" />
+        <source>Cannot start continuous near focus</source>
+        <translation>Dauerfokus nah kann nicht gestartet werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="91" />
+        <source>Cannot start continuous far focus</source>
+        <translation>Dauerfokus fern kann nicht gestartet werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="97" />
+        <source>Cannot stop continuous focus</source>
+        <translation>Dauerfokus kann nicht gestoppt werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="104" />
+        <source>Cannot start astro autofocus</source>
+        <translation>Astro-Autofokus kann nicht gestartet werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="110" />
+        <source>Cannot stop astro autofocus</source>
+        <translation>Astro-Autofokus kann nicht gestoppt werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="117" />
+        <source>Focus response parse failed for cmd %1</source>
+        <translation>Fokus-Antwort zu Befehl %1 nicht lesbar</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="123" />
+        <source>Focus command %1 failed (code %2)</source>
+        <translation>Fokus-Befehl %1 fehlgeschlagen (Code %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="129" />
+        <source>Auto focus started</source>
+        <translation>Autofokus gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="132" />
+        <source>Single-step focus sent</source>
+        <translation>Einzelschritt gesendet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="135" />
+        <source>Continuous focus started</source>
+        <translation>Dauerfokus gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="138" />
+        <source>Continuous focus stopped</source>
+        <translation>Dauerfokus gestoppt</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="141" />
+        <source>Astro autofocus started</source>
+        <translation>Astro-Autofokus gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="144" />
+        <source>Astro autofocus stopped</source>
+        <translation>Astro-Autofokus gestoppt</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFocusController.cpp" line="167" />
+        <source>Focus client not connected</source>
+        <translation>Fokus-Client nicht verbunden</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfFtpClient</name>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="127" />
+        <source>Connection timeout</source>
+        <translation>Zeitüberschreitung beim Verbinden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="184" />
+        <source>Unexpected welcome: %1</source>
+        <translation>Unerwartete Begrüßung: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="193" />
+        <source>USER failed: %1</source>
+        <translation>USER fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="202" />
+        <source>PASS failed: %1</source>
+        <translation>PASS fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="223" />
+        <source>TYPE failed: %1</source>
+        <translation>TYPE fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="233" />
+        <source>CWD failed: %1</source>
+        <translation>CWD fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="242" />
+        <source>File not found or cannot delete: %1</source>
+        <translation>Datei nicht gefunden oder nicht löschbar: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="244" />
+        <source>DELE failed: %1</source>
+        <translation>DELE fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="252" />
+        <source>PASV failed: %1</source>
+        <translation>PASV fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="268" />
+        <source>File not found: %1</source>
+        <translation>Datei nicht gefunden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="270" />
+        <source>RETR failed: %1</source>
+        <translation>RETR fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="292" />
+        <source>Failed to parse PASV response</source>
+        <translation>PASV-Antwort nicht lesbar</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfFtpClient.cpp" line="384" />
+        <source>Failed to write file: %1</source>
+        <translation>Datei konnte nicht geschrieben werden: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfHttpClient</name>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="91" />
+        <source>Invalid params config JSON</source>
+        <translation>Ungültiges JSON der Parameterkonfiguration</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="182" />
+        <source>Delete not supported by DWARF firmware. Please delete files using the DWARF app.</source>
+        <translation>Die DWARF-Firmware unterstützt das Löschen nicht. Bitte Dateien mit der DWARF-App löschen.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="185" />
+        <source>Unknown error</source>
+        <translation>Unbekannter Fehler</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="207" />
+        <source>Device name must not be empty</source>
+        <translation>Der Gerätename darf nicht leer sein</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="249" />
+        <source>Current password must not be empty</source>
+        <translation>Das aktuelle Passwort darf nicht leer sein</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="254" />
+        <source>New password must not be empty</source>
+        <translation>Das neue Passwort darf nicht leer sein</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="296" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="314" />
+        <source>Firmware file could not be opened</source>
+        <translation>Firmware-Datei konnte nicht geöffnet werden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfHttpClient.cpp" line="365" />
+        <source>Firmware uploaded successfully</source>
+        <translation>Firmware erfolgreich hochgeladen</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfMtpClient</name>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="41" />
+        <source>MTP tools not found (missing mtp-delfile). Install MTP command line tools:
+Debian/Ubuntu: sudo apt-get install mtp-tools
+Fedora/RHEL: sudo dnf install libmtp-examples
+Arch Linux: sudo pacman -S libmtp</source>
+        <translation>MTP-Werkzeuge nicht gefunden (mtp-delfile fehlt). Bitte installieren:
+Debian/Ubuntu: sudo apt-get install mtp-tools
+Fedora/RHEL: sudo dnf install libmtp-examples
+Arch Linux: sudo pacman -S libmtp</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="52" />
+        <location filename="../src/net/DwarfMtpClient.cpp" line="71" />
+        <source>MTP tools found: %1</source>
+        <translation>MTP-Werkzeuge gefunden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="62" />
+        <source>MTP tools not found. Install with:
+brew install libmtp</source>
+        <translation>MTP-Werkzeuge nicht gefunden. Installieren mit:
+brew install libmtp</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="157" />
+        <source>MTP not supported on this platform</source>
+        <translation>MTP wird auf dieser Plattform nicht unterstützt</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="162" />
+        <source>MTP tools not available</source>
+        <translation>MTP-Werkzeuge nicht verfügbar</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="175" />
+        <source>Platform not supported</source>
+        <translation>Plattform nicht unterstützt</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="226" />
+        <source>File not found on device</source>
+        <translation>Datei auf dem Gerät nicht gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="228" />
+        <source>DWARF II device not found. Connect via USB.</source>
+        <translation>DWARF II nicht gefunden. Bitte per USB verbinden.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="230" />
+        <location filename="../src/net/DwarfMtpClient.cpp" line="324" />
+        <source>Delete failed: %1</source>
+        <translation>Löschen fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="245" />
+        <source>Timeout - device not responding</source>
+        <translation>Zeitüberschreitung – Gerät antwortet nicht</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="269" />
+        <source>mtp-files tool not found</source>
+        <translation>Werkzeug mtp-files nicht gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="283" />
+        <source>Failed to list files: %1</source>
+        <translation>Dateiliste konnte nicht gelesen werden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="285" />
+        <source>DWARF II not connected via USB. Please connect device.</source>
+        <translation>DWARF II ist nicht per USB verbunden. Bitte Gerät anschließen.</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="303" />
+        <source>File not found on device: %1</source>
+        <translation>Datei auf dem Gerät nicht gefunden: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMtpClient.cpp" line="343" />
+        <source>Timeout during delete</source>
+        <translation>Zeitüberschreitung beim Löschen</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfSystemController</name>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="179" />
+        <source>System client not connected</source>
+        <translation>System-Client nicht verbunden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="207" />
+        <source>%1 failed (code %2)</source>
+        <translation>%1 fehlgeschlagen (Code %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="219" />
+        <source>Device time synced</source>
+        <translation>Gerätezeit synchronisiert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="223" />
+        <source>Timezone updated</source>
+        <translation>Zeitzone aktualisiert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="227" />
+        <source>MTP mode updated</source>
+        <translation>MTP-Modus aktualisiert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="231" />
+        <source>CPU mode updated</source>
+        <translation>CPU-Modus aktualisiert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="235" />
+        <source>RGB ring enabled</source>
+        <translation>RGB-Ring eingeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="239" />
+        <source>RGB ring disabled</source>
+        <translation>RGB-Ring ausgeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="243" />
+        <source>Power indicator enabled</source>
+        <translation>Betriebsanzeige eingeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="247" />
+        <source>Power indicator disabled</source>
+        <translation>Betriebsanzeige ausgeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="251" />
+        <source>Shutdown requested</source>
+        <translation>Ausschalten angefordert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="255" />
+        <source>Reboot requested</source>
+        <translation>Neustart angefordert</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="266" />
+        <source>Set time</source>
+        <translation>Zeit setzen</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="268" />
+        <source>Set timezone</source>
+        <translation>Zeitzone setzen</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="270" />
+        <source>Set MTP mode</source>
+        <translation>MTP-Modus setzen</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="272" />
+        <source>Set CPU mode</source>
+        <translation>CPU-Modus setzen</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="274" />
+        <source>Enable RGB ring</source>
+        <translation>RGB-Ring einschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="276" />
+        <source>Disable RGB ring</source>
+        <translation>RGB-Ring ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="278" />
+        <source>Enable power indicator</source>
+        <translation>Betriebsanzeige einschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="280" />
+        <source>Disable power indicator</source>
+        <translation>Betriebsanzeige ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="282" />
+        <source>Shutdown</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="284" />
+        <source>Reboot</source>
+        <translation>Neu starten</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfSystemController.cpp" line="286" />
+        <location filename="../src/net/DwarfSystemController.cpp" line="289" />
+        <source>System action</source>
+        <translation>Systemaktion</translation>
+    </message>
+</context>
+<context>
+    <name>DwarfTrackingController</name>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="168" />
+        <source>Tracking client not connected</source>
+        <translation>Tracking-Client nicht verbunden</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="178" />
+        <source>Tracking response parse failed for cmd %1</source>
+        <translation>Tracking-Antwort zu Befehl %1 nicht lesbar</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="183" />
+        <source>Tracking command %1 failed (code %2)</source>
+        <translation>Tracking-Befehl %1 fehlgeschlagen (Code %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="191" />
+        <source>Tracking started</source>
+        <translation>Tracking gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="196" />
+        <source>Tracking stopped</source>
+        <translation>Nachführung beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="200" />
+        <source>Sentry mode started</source>
+        <translation>Wächtermodus gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="206" />
+        <source>Sentry mode stopped</source>
+        <translation>Wächtermodus beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="211" />
+        <source>Multi-object tracking started</source>
+        <translation>Mehrobjekt-Tracking gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="214" />
+        <source>Tracking MOT target</source>
+        <translation>Verfolge MOT-Ziel</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="217" />
+        <source>UFO mode started</source>
+        <translation>UFO-Modus gestartet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="223" />
+        <source>UFO mode stopped</source>
+        <translation>UFO-Modus beendet</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="226" />
+        <source>Tracking wide MOT target</source>
+        <translation>Verfolge Weitwinkel-MOT-Ziel</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="229" />
+        <source>Tracking source switched</source>
+        <translation>Tracking-Quelle gewechselt</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfTrackingController.cpp" line="232" />
+        <source>UFO hand/auto mode updated</source>
+        <translation>UFO-Modus Hand/Auto geändert</translation>
+    </message>
+</context>
+<context>
+    <name>HelpWindow</name>
+    <message>
+        <location filename="../src/ui/HelpWindow.cpp" line="6" />
+        <source>zwergII - Help / Hilfe</source>
+        <translation>zwergII – Hilfe</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/HelpWindow.cpp" line="15" />
+        <source>Language / Sprache:</source>
+        <translation>Sprache / Language:</translation>
+    </message>
+</context>
+<context>
+    <name>ImageSettingsWidget</name>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="23" />
+        <source>Image Settings</source>
+        <translation>Bildeinstellungen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="27" />
+        <source>Brightness:</source>
+        <translation>Helligkeit:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="38" />
+        <source>Contrast:</source>
+        <translation>Kontrast:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="49" />
+        <source>Saturation:</source>
+        <translation>Sättigung:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="60" />
+        <source>Sharpness:</source>
+        <translation>Schärfe:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="71" />
+        <source>Hue:</source>
+        <translation>Farbton:</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="971" />
+        <source>DWARF II Controller</source>
+        <translation>DWARF II Steuerung</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1321" />
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1320" />
+        <location filename="../src/MainWindow.cpp" line="2470" />
+        <location filename="../src/MainWindow.cpp" line="2533" />
+        <location filename="../src/MainWindow.cpp" line="2686" />
+        <source>Connect</source>
+        <translation>Verbinden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2557" />
+        <source>Disconnect</source>
+        <translation>Trennen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="990" />
+        <location filename="../src/MainWindow.cpp" line="1289" />
+        <location filename="../src/MainWindow.cpp" line="2472" />
+        <location filename="../src/MainWindow.cpp" line="2474" />
+        <location filename="../src/MainWindow.cpp" line="2688" />
+        <source>Disconnected</source>
+        <translation>Getrennt</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2560" />
+        <location filename="../src/MainWindow.cpp" line="2572" />
+        <location filename="../src/MainWindow.cpp" line="2579" />
+        <source>Connected</source>
+        <translation>Verbunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2324" />
+        <source>Scanning %1.0/24...</source>
+        <translation>Scanne %1.0/24…</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2332" />
+        <source>Scan Cancelled</source>
+        <translation>Scan abgebrochen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2339" />
+        <source>Scanning %1.0/24... %2%</source>
+        <translation>Scanne %1.0/24… %2 %</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2385" />
+        <source>No devices found</source>
+        <translation>Keine Geräte gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2389" />
+        <source>Found %1 devices</source>
+        <translation>%1 Geräte gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2399" />
+        <location filename="../src/MainWindow.cpp" line="2711" />
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2709" />
+        <source>Connection Error</source>
+        <translation>Verbindungsfehler</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2399" />
+        <source>Please enter an IP address</source>
+        <translation>Bitte eine IP-Adresse eingeben</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="356" />
+        <source>%1 GB / %2 GB free</source>
+        <translation>%1 GB / %2 GB frei</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="462" />
+        <source>Shutdown in progress...</source>
+        <translation>Gerät wird ausgeschaltet …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="468" />
+        <source>Reboot in progress...</source>
+        <translation>Gerät wird neu gestartet …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="473" />
+        <source>Device powered off</source>
+        <translation>Gerät ausgeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="474" />
+        <source>DWARF II powered off</source>
+        <translation>DWARF II ausgeschaltet</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="590" />
+        <source>Device name updated to %1</source>
+        <translation>Gerätename geändert in %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="596" />
+        <source>Device password updated</source>
+        <translation>Gerätepasswort geändert</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="602" />
+        <source>Device name</source>
+        <translation>Gerätename</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="603" />
+        <source>Device password</source>
+        <translation>Gerätepasswort</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="604" />
+        <source>%1 update failed: %2</source>
+        <translation>%1 konnte nicht geändert werden: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="610" />
+        <source>Firmware upload accepted: %1</source>
+        <translation>Firmware-Upload angenommen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="611" />
+        <source>Firmware upload failed (%1): %2</source>
+        <translation>Firmware-Upload fehlgeschlagen (%1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="630" />
+        <location filename="../src/MainWindow.cpp" line="1795" />
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="635" />
+        <source>Enter new device name</source>
+        <translation>Neuen Gerätenamen eingeben</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="685" />
+        <source>Photo saved:</source>
+        <translation>Foto gespeichert:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="709" />
+        <source>Video saved:</source>
+        <translation>Video gespeichert:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1066" />
+        <source>SCAN</source>
+        <translation>SUCHE</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1067" />
+        <source>CAM</source>
+        <translation>KAMERA</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1068" />
+        <source>ASTRO</source>
+        <translation>ASTRO</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1069" />
+        <source>PANO</source>
+        <translation>PANO</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1070" />
+        <source>GAL</source>
+        <translation>GALERIE</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1071" />
+        <source>SET</source>
+        <translation>SETUP</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1077" />
+        <source>Help / Hilfe</source>
+        <translation>Hilfe</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1078" />
+        <source>HELP</source>
+        <translation>HILFE</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1101" />
+        <source>Toggle Motor Control</source>
+        <translation>Motorsteuerung ein/aus</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1103" />
+        <source>Toggle Parameters</source>
+        <translation>Parameter ein/aus</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1105" />
+        <source>Toggle Tracking</source>
+        <translation>Tracking ein/aus</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1183" />
+        <source>Starting tracking...</source>
+        <translation>Tracking wird gestartet …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1188" />
+        <source>Tracking</source>
+        <translation>Tracking</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1198" />
+        <source>Select Box</source>
+        <translation>Rahmen ziehen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1199" />
+        <location filename="../src/MainWindow.cpp" line="1479" />
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1208" />
+        <source>Sentry</source>
+        <translation>Wächter</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1209" />
+        <source>UFO</source>
+        <translation>UFO</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1219" />
+        <source>Source:</source>
+        <translation>Quelle:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1221" />
+        <source>Tele</source>
+        <translation>Tele</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1222" />
+        <source>Wide</source>
+        <translation>Weitwinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1229" />
+        <source>UFO mode:</source>
+        <translation>UFO-Modus:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1231" />
+        <source>Manual</source>
+        <translation>Manuell</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1232" />
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1240" />
+        <source>Start MOT</source>
+        <translation>MOT starten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1243" />
+        <source>Track ID</source>
+        <translation>ID folgen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1249" />
+        <location filename="../src/MainWindow.cpp" line="1467" />
+        <location filename="../src/MainWindow.cpp" line="2585" />
+        <source>Idle</source>
+        <translation>Bereit</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1266" />
+        <source>Dual-camera linkage: click on WIDE view</source>
+        <translation>Dual-Kamera-Kopplung: in das Weitwinkelbild klicken</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1267" />
+        <source>Dual-camera linkage disabled</source>
+        <translation>Dual-Kamera-Kopplung deaktiviert</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1294" />
+        <source>DWARF II IP</source>
+        <translation>IP-Adresse der DWARF II</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1298" />
+        <source>Subnet (e.g. 192.168.1)</source>
+        <translation>Subnetz (z. B. 192.168.1)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1307" />
+        <source>Scan Network</source>
+        <translation>Netzwerk absuchen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1308" />
+        <source>Cancel Scan</source>
+        <translation>Suche abbrechen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1334" />
+        <source>IP</source>
+        <translation>IP</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1342" />
+        <source>Network</source>
+        <translation>Netzwerk</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1351" />
+        <source>Client Mode (View Only)</source>
+        <translation>Client-Modus (nur ansehen)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1352" />
+        <source>In Client Mode, the app will only receive data and streams without sending control commands.</source>
+        <translation>Im Client-Modus empfängt die App nur Daten und Streams und sendet keine Steuerbefehle.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1360" />
+        <source>Devices Found:</source>
+        <translation>Gefundene Geräte:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1431" />
+        <source>Panorama Mode</source>
+        <translation>Panorama</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1440" />
+        <source>Rows:</source>
+        <translation>Zeilen:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1445" />
+        <source>Cols:</source>
+        <translation>Spalten:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1477" />
+        <source>Start Panorama</source>
+        <translation>Panorama starten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1493" />
+        <source>Panorama controller not available</source>
+        <translation>Panorama-Steuerung nicht verfügbar</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1497" />
+        <source>Starting...</source>
+        <translation>Starte …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1523" />
+        <source>Stopping previous pano...</source>
+        <translation>Voriges Panorama wird gestoppt …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1541" />
+        <source>Stopping...</source>
+        <translation>Stoppe …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1633" />
+        <source>Panorama saved:</source>
+        <translation>Panorama gespeichert:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1707" />
+        <source>Photos</source>
+        <translation>Fotos</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1708" />
+        <source>Videos</source>
+        <translation>Videos</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1709" />
+        <source>Burst</source>
+        <translation>Serien</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1710" />
+        <source>Astro</source>
+        <translation>Astro</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1711" />
+        <source>Panorama</source>
+        <translation>Panorama</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1718" />
+        <source>Application Settings</source>
+        <translation>Einstellungen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1724" />
+        <source>Language:</source>
+        <translation>Sprache:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1745" />
+        <source>Restart Required</source>
+        <translation>Neustart erforderlich</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1746" />
+        <source>Please restart the application to apply the language change.</source>
+        <translation>Bitte die Anwendung neu starten, damit die Sprache übernommen wird.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1750" />
+        <source>Storage</source>
+        <translation>Speicher</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1763" />
+        <source>System Information (DWARF II)</source>
+        <translation>Systeminformationen (DWARF II)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1769" />
+        <location filename="../src/MainWindow.cpp" line="1839" />
+        <location filename="../src/MainWindow.cpp" line="1901" />
+        <location filename="../src/MainWindow.cpp" line="2478" />
+        <location filename="../src/MainWindow.cpp" line="2482" />
+        <location filename="../src/MainWindow.cpp" line="2508" />
+        <location filename="../src/MainWindow.cpp" line="2512" />
+        <location filename="../src/MainWindow.cpp" line="2516" />
+        <location filename="../src/MainWindow.cpp" line="2697" />
+        <location filename="../src/MainWindow.cpp" line="2701" />
+        <location filename="../src/MainWindow.cpp" line="2705" />
+        <source>Not connected</source>
+        <translation>Nicht verbunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1777" />
+        <source>Battery:</source>
+        <translation>Akku:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1778" />
+        <location filename="../src/MainWindow.cpp" line="1829" />
+        <source>Firmware:</source>
+        <translation>Firmware:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1779" />
+        <source>SD Card:</source>
+        <translation>SD-Karte:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1781" />
+        <source>Note: Battery and SD card info are updated when the device sends notifications.</source>
+        <translation>Hinweis: Akku- und SD-Werte werden aktualisiert, wenn das Gerät Meldungen sendet.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1788" />
+        <source>Device HTTP Configuration</source>
+        <translation>Geräte-Konfiguration (HTTP)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1794" />
+        <source>Current name:</source>
+        <translation>Aktueller Name:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1803" />
+        <source>New name:</source>
+        <translation>Neuer Name:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1805" />
+        <source>Apply Name</source>
+        <translation>Name ändern</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1813" />
+        <source>Password:</source>
+        <translation>Passwort:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1816" />
+        <source>Current password</source>
+        <translation>Aktuell</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1819" />
+        <source>New password</source>
+        <translation>Neu</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1820" />
+        <source>Apply Password</source>
+        <translation>Passwort ändern</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1832" />
+        <source>Browse...</source>
+        <translation>Wählen …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1833" />
+        <source>Upload</source>
+        <translation>Hochladen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1847" />
+        <source>System Control</source>
+        <translation>Systemsteuerung</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1853" />
+        <source>Clock:</source>
+        <translation>Uhr:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1854" />
+        <source>Sync Time Now</source>
+        <translation>Jetzt synchronisieren</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1862" />
+        <source>Timezone:</source>
+        <translation>Zeitzone:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1865" />
+        <source>Apply</source>
+        <translation>Anwenden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1870" />
+        <source>Enable MTP mode</source>
+        <translation>MTP-Modus aktivieren</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1876" />
+        <source>CPU mode:</source>
+        <translation>CPU-Modus:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1878" />
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1879" />
+        <source>Performance</source>
+        <translation>Leistung</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1884" />
+        <source>RGB ring light</source>
+        <translation>RGB-Leuchtring</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1886" />
+        <source>Power indicator</source>
+        <translation>Betriebsanzeige</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1893" />
+        <source>Shutdown</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1894" />
+        <source>Reboot</source>
+        <translation>Neu starten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1973" />
+        <source>Enter a device name before applying</source>
+        <translation>Vor dem Anwenden einen Gerätenamen eingeben</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1979" />
+        <source>Updating device name...</source>
+        <translation>Gerätename wird geändert …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1992" />
+        <source>Enter current and new password before applying</source>
+        <translation>Vor dem Anwenden aktuelles und neues Passwort eingeben</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1998" />
+        <source>Updating device password...</source>
+        <translation>Gerätepasswort wird geändert …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2009" />
+        <source>Select firmware package</source>
+        <translation>Firmware-Paket wählen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2010" />
+        <source>Firmware packages (*.bin *.img *.zip *.tar *.gz);;All files (*)</source>
+        <translation>Firmware-Pakete (*.bin *.img *.zip *.tar *.gz);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2025" />
+        <source>Select a firmware package first</source>
+        <translation>Zuerst ein Firmware-Paket wählen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2029" />
+        <source>Upload firmware</source>
+        <translation>Firmware hochladen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2030" />
+        <source>Upload the selected firmware package to the connected DWARF II?</source>
+        <translation>Das gewählte Firmware-Paket auf die verbundene DWARF II hochladen?</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2037" />
+        <source>Uploading firmware package...</source>
+        <translation>Firmware-Paket wird hochgeladen …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2095" />
+        <source>Shutdown DWARF II</source>
+        <translation>DWARF II ausschalten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2096" />
+        <source>Power off the connected DWARF II now?</source>
+        <translation>Die verbundene DWARF II jetzt ausschalten?</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2107" />
+        <source>Reboot DWARF II</source>
+        <translation>DWARF II neu starten</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2108" />
+        <source>Reboot the connected DWARF II now?</source>
+        <translation>Die verbundene DWARF II jetzt neu starten?</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2122" />
+        <source>Draw a tracking box on the live view</source>
+        <translation>Einen Tracking-Rahmen im Livebild ziehen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2447" />
+        <source>Abort</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2449" />
+        <source>Connecting...</source>
+        <translation>Verbindung wird aufgebaut…</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2451" />
+        <source>Connecting to %1</source>
+        <translation>Verbinde mit %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2560" />
+        <source>Connected (View Only)</source>
+        <translation>Verbunden (nur ansehen)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2562" />
+        <source>Connected to DWARF II</source>
+        <translation>Mit DWARF II verbunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2562" />
+        <source>Connected to DWARF II (View Only)</source>
+        <translation>Mit DWARF II verbunden (nur ansehen)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2571" />
+        <location filename="../src/MainWindow.cpp" line="2578" />
+        <location filename="../src/MainWindow.cpp" line="2585" />
+        <source>View-only connection</source>
+        <translation>Verbindung nur zum Ansehen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2690" />
+        <source>Disconnected from DWARF II</source>
+        <translation>Verbindung zu DWARF II getrennt</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2535" />
+        <source>Cancelled</source>
+        <translation>Abgebrochen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2537" />
+        <source>Connection cancelled</source>
+        <translation>Verbindung abgebrochen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2713" />
+        <location filename="../src/MainWindow.cpp" line="3596" />
+        <source>Error: %1</source>
+        <translation>Fehler: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2247" />
+        <source>Ready</source>
+        <translation>Bereit</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1753" />
+        <source>Download folder:</source>
+        <translation>Download-Ordner:</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1756" />
+        <source>Change...</source>
+        <translation>Ändern...</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3308" />
+        <source>Select download folder</source>
+        <translation>Download-Ordner auswählen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3121" />
+        <source>No media found</source>
+        <translation>Keine Medien gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="2857" />
+        <source>Dual-camera linkage at %1, %2</source>
+        <translation>Dual-Kamera-Kopplung bei %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3395" />
+        <source>Deleting %1...</source>
+        <translation>Lösche %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3405" />
+        <source>Deleted %1 via HTTP</source>
+        <translation>%1 über HTTP gelöscht</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3423" />
+        <source>HTTP delete not supported, trying USB/MTP...</source>
+        <translation>Löschen per HTTP nicht unterstützt, versuche USB/MTP …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3431" />
+        <source>MTP not supported on this platform</source>
+        <translation>MTP wird auf dieser Plattform nicht unterstützt</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3432" />
+        <location filename="../src/MainWindow.cpp" line="3472" />
+        <location filename="../src/MainWindow.cpp" line="3483" />
+        <location filename="../src/MainWindow.cpp" line="3493" />
+        <source>Delete Failed</source>
+        <translation>Löschen fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3433" />
+        <source>Neither HTTP nor MTP delete is supported.
+
+Please delete files using the official DWARF app.</source>
+        <translation>Weder HTTP noch MTP unterstützen das Löschen.
+
+Bitte Dateien mit der offiziellen DWARF-App löschen.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3441" />
+        <source>MTP tools not installed</source>
+        <translation>MTP-Werkzeuge nicht installiert</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3445" />
+        <source>Install MTP tools with:
+sudo apt-get install mtp-tools</source>
+        <translation>MTP-Werkzeuge installieren mit:
+sudo apt-get install mtp-tools</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3447" />
+        <source>Install MTP tools with:
+brew install libmtp</source>
+        <translation>MTP-Werkzeuge installieren mit:
+brew install libmtp</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3449" />
+        <source>Connect DWARF II via USB and try again.</source>
+        <translation>DWARF II per USB verbinden und erneut versuchen.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3452" />
+        <source>MTP Tools Required</source>
+        <translation>MTP-Werkzeuge erforderlich</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3453" />
+        <source>MTP delete requires USB connection and tools.
+
+%1</source>
+        <translation>Löschen per MTP braucht eine USB-Verbindung und Werkzeuge.
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3463" />
+        <source>Deleted %1 via MTP</source>
+        <translation>%1 über MTP gelöscht</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3471" />
+        <source>MTP delete failed: %1</source>
+        <translation>Löschen per MTP fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3473" />
+        <source>Could not delete '%1' via MTP:
+%2
+
+Make sure DWARF II is connected via USB.</source>
+        <translation>„%1“ konnte nicht per MTP gelöscht werden:
+%2
+
+Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3482" />
+        <source>HTTP delete failed: %1</source>
+        <translation>Löschen per HTTP fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3484" />
+        <source>Could not delete '%1' via HTTP:
+%2</source>
+        <translation>„%1“ konnte nicht per HTTP gelöscht werden:
+%2</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3494" />
+        <source>Not connected to DWARF II.</source>
+        <translation>Nicht mit der DWARF II verbunden.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3521" />
+        <source>No file path available</source>
+        <translation>Kein Dateipfad vorhanden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3527" />
+        <source>No DWARF IP configured</source>
+        <translation>Keine DWARF-IP konfiguriert</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3532" />
+        <source>No download folder configured</source>
+        <translation>Kein Download-Ordner konfiguriert</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3575" />
+        <source>Downloading %1...</source>
+        <translation>Lade %1 herunter...</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3581" />
+        <source>Downloaded %1</source>
+        <translation>%1 heruntergeladen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3586" />
+        <source>Download failed: %1 - %2</source>
+        <translation>Download fehlgeschlagen: %1 - %2</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="736" />
+        <source>Live Stream (TELE)</source>
+        <translation>Live-Stream (TELE)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="739" />
+        <source>Live Stream (WIDE)</source>
+        <translation>Live-Stream (WIDE)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="931" />
+        <source>%1 deg/s</source>
+        <translation>%1 °/s</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3389" />
+        <source>Delete Media</source>
+        <translation>Medium löschen</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3390" />
+        <source>Are you sure you want to delete '%1' from the DWARF II?</source>
+        <translation>Möchten Sie '%1' wirklich vom DWARF II löschen?</translation>
+    </message>
+</context>
+<context>
+    <name>MediaLightbox</name>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="10" />
+        <source>◀ Prev</source>
+        <translation>◀ Zurück</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="11" />
+        <source>Next ▶</source>
+        <translation>Weiter ▶</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="12" />
+        <source>Download</source>
+        <translation>Herunterladen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="14" />
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="16" />
+        <source>Media Preview</source>
+        <translation>Medienvorschau</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="99" />
+        <source>Photo</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="102" />
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="105" />
+        <source>Burst</source>
+        <translation>Serienaufnahme</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="108" />
+        <source>Astro</source>
+        <translation>Astro</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="111" />
+        <source>Panorama</source>
+        <translation>Panorama</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="114" />
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="119" />
+        <source>Tele</source>
+        <translation>Tele</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="119" />
+        <source>Wide</source>
+        <translation>Weitwinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="122" />
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="124" />
+        <source>Camera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="191" />
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MediaLightbox.cpp" line="13" />
+        <source>🗑 Delete</source>
+        <translation>🗑 Löschen</translation>
+    </message>
+</context>
+<context>
+    <name>MotorControlPanel</name>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="80" />
+        <source>Motor Control</source>
+        <translation>Motorsteuerung</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="127" />
+        <source>SLEW</source>
+        <translation>SLEW</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="154" />
+        <source>Speed:</source>
+        <translation>Tempo:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="171" />
+        <source>Dual Link</source>
+        <translation>Kopplung</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="180" />
+        <source>Focus</source>
+        <translation>Fokus</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="193" />
+        <source>Far -</source>
+        <translation>Fern −</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="198" />
+        <source>AUTO</source>
+        <translation>AUTO</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="203" />
+        <source>Near +</source>
+        <translation>Nah +</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="218" />
+        <source>Hold Far</source>
+        <translation>Fern halten</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="220" />
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="222" />
+        <source>Hold Near</source>
+        <translation>Nah halten</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MotorControlPanel.cpp" line="224" />
+        <source>ASTRO AF</source>
+        <translation>ASTRO-AF</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1555" />
+        <location filename="../src/MainWindow.cpp" line="1581" />
+        <source>Starting (%1 x %2)...</source>
+        <translation>Starte (%1 × %2) …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1562" />
+        <source>Running (%1/%2 photos)</source>
+        <translation>Läuft (%1/%2 Fotos)</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1605" />
+        <source>Running (%1 x %2)...</source>
+        <translation>Läuft (%1 × %2) …</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1611" />
+        <source>Stopped</source>
+        <translation>Gestoppt</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="1618" />
+        <source>Failed: %1</source>
+        <translation>Fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3037" />
+        <source>Completed (%1 x %2)</source>
+        <translation>Fertig (%1 × %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMjpegStream.cpp" line="82" />
+        <source>MJPEG stream finished: %1</source>
+        <translation>MJPEG-Stream beendet: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMjpegStream.cpp" line="96" />
+        <source>MJPEG stream error: %1</source>
+        <translation>MJPEG-Stream-Fehler: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/net/DwarfMotorController.cpp" line="139" />
+        <source>Dual-camera linkage sent</source>
+        <translation>Dual-Kamera-Kopplung gesendet</translation>
+    </message>
+</context>
+<context>
+    <name>WhiteBalanceWidget</name>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="207" />
+        <source>White Balance</source>
+        <translation>Weißabgleich</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="211" />
+        <source>Mode:</source>
+        <translation>Modus:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="213" />
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="214" />
+        <source>Manual</source>
+        <translation>Manuell</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ImageSettingsWidget.cpp" line="218" />
+        <source>Temperature:</source>
+        <translation>Temperatur:</translation>
+    </message>
+</context>
 </TS>
