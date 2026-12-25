@@ -45,7 +45,9 @@ void DwarfMjpegStream::onReadyRead() {
 
   m_buffer.append(m_reply->readAll());
 
-  // Extract JPEG frames by SOI/EOI markers
+  // Extract JPEG frames by SOI/EOI markers. Only the newest complete frame is
+  // decoded: when the UI falls behind, older frames are dropped, not queued.
+  QByteArray latest;
   while (true) {
     int start = m_buffer.indexOf("\xFF\xD8"); // JPEG SOI
     if (start < 0) {
@@ -58,12 +60,13 @@ void DwarfMjpegStream::onReadyRead() {
     if (end < 0)
       break; // Wait for complete frame
 
-    int len = end - start + 2;
-    QByteArray frameData = m_buffer.mid(start, len);
+    latest = m_buffer.mid(start, end - start + 2);
     m_buffer.remove(0, end + 2);
+  }
 
+  if (!latest.isEmpty()) {
     QImage img;
-    if (img.loadFromData(frameData, "JPG")) {
+    if (img.loadFromData(latest, "JPG")) {
       m_currentFrame = img;
       emit frameUpdated();
     }

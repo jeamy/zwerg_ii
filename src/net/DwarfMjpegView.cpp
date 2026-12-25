@@ -36,13 +36,12 @@ void DwarfMjpegView::paintEvent(QPaintEvent *event) {
     return;
   }
 
-  QImage scaled =
-      m_image->scaled(size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-  QPoint topLeft((width() - scaled.width()) / 2,
-                 (height() - scaled.height()) / 2);
-  p.drawImage(topLeft, scaled);
-
-  m_lastImageRect = QRect(topLeft, scaled.size());
+  // Scale while drawing: a smooth-scaled copy of every frame blocks the UI
+  const QSize target = m_image->size().scaled(size(), Qt::KeepAspectRatio);
+  m_lastImageRect = QRect(QPoint((width() - target.width()) / 2,
+                                 (height() - target.height()) / 2),
+                          target);
+  p.drawImage(m_lastImageRect, *m_image);
 }
 
 void DwarfMjpegView::mouseDoubleClickEvent(QMouseEvent *event) {
