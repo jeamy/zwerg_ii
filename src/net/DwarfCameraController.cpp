@@ -45,7 +45,6 @@ inline quint64 int32Bits(int value) {
 constexpr quint32 kModuleShooting = 14;
 constexpr quint32 kModuleParams = 15;
 constexpr quint32 kCmdGetShootingMode = 16405;
-constexpr quint32 kCmdShootingModeChanged = 15261;
 constexpr quint32 kCmdSetExposure = 16700;
 constexpr quint32 kCmdSetGain = 16701;
 constexpr quint32 kCmdSetWhiteBalance = 16702;
@@ -476,10 +475,8 @@ void DwarfCameraController::applyParams(const QByteArray &json) {
 
 void DwarfCameraController::handleShootingMessage(quint32 cmd,
                                                   const QByteArray &data) {
-  if (cmd == kCmdShootingModeChanged) {
-    m_refreshTimer.start();
-    return;
-  }
+  // Don't react to 15261: the device sends it after every mode query, so
+  // querying again from here loops forever.
   if (cmd != kCmdGetShootingMode)
     return;
   // Field 1 (varint) of the response is the current shooting mode
