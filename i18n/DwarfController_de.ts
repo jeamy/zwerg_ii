@@ -1183,28 +1183,28 @@ Bei Bedarf die App neu starten.</translation>
         <translation>Unbekannter Fehler</translation>
     </message>
     <message>
-        <location filename="../src/net/DwarfHttpClient.cpp" line="207" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="242" />
         <source>Device name must not be empty</source>
         <translation>Der Gerätename darf nicht leer sein</translation>
     </message>
     <message>
-        <location filename="../src/net/DwarfHttpClient.cpp" line="249" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="284" />
         <source>Current password must not be empty</source>
         <translation>Das aktuelle Passwort darf nicht leer sein</translation>
     </message>
     <message>
-        <location filename="../src/net/DwarfHttpClient.cpp" line="254" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="289" />
         <source>New password must not be empty</source>
         <translation>Das neue Passwort darf nicht leer sein</translation>
     </message>
     <message>
-        <location filename="../src/net/DwarfHttpClient.cpp" line="296" />
-        <location filename="../src/net/DwarfHttpClient.cpp" line="314" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="331" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="349" />
         <source>Firmware file could not be opened</source>
         <translation>Firmware-Datei konnte nicht geöffnet werden</translation>
     </message>
     <message>
-        <location filename="../src/net/DwarfHttpClient.cpp" line="365" />
+        <location filename="../src/net/DwarfHttpClient.cpp" line="400" />
         <source>Firmware uploaded successfully</source>
         <translation>Firmware erfolgreich hochgeladen</translation>
     </message>
@@ -1538,83 +1538,83 @@ brew install libmtp</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="974" />
+        <location filename="../src/MainWindow.cpp" line="994" />
         <source>DWARF II Controller</source>
         <translation>DWARF II Steuerung</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1324" />
-        <location filename="../src/MainWindow.cpp" line="2521" />
+        <location filename="../src/MainWindow.cpp" line="1344" />
+        <location filename="../src/MainWindow.cpp" line="2541" />
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1323" />
-        <location filename="../src/MainWindow.cpp" line="2586" />
-        <location filename="../src/MainWindow.cpp" line="2649" />
-        <location filename="../src/MainWindow.cpp" line="2801" />
+        <location filename="../src/MainWindow.cpp" line="1343" />
+        <location filename="../src/MainWindow.cpp" line="2606" />
+        <location filename="../src/MainWindow.cpp" line="2669" />
+        <location filename="../src/MainWindow.cpp" line="2823" />
         <source>Connect</source>
         <translation>Verbinden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2673" />
+        <location filename="../src/MainWindow.cpp" line="2693" />
         <source>Disconnect</source>
         <translation>Trennen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="993" />
-        <location filename="../src/MainWindow.cpp" line="1292" />
-        <location filename="../src/MainWindow.cpp" line="2588" />
-        <location filename="../src/MainWindow.cpp" line="2590" />
-        <location filename="../src/MainWindow.cpp" line="2803" />
+        <location filename="../src/MainWindow.cpp" line="1013" />
+        <location filename="../src/MainWindow.cpp" line="1312" />
+        <location filename="../src/MainWindow.cpp" line="2608" />
+        <location filename="../src/MainWindow.cpp" line="2610" />
+        <location filename="../src/MainWindow.cpp" line="2825" />
         <source>Disconnected</source>
         <translation>Getrennt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2676" />
-        <location filename="../src/MainWindow.cpp" line="2688" />
-        <location filename="../src/MainWindow.cpp" line="2695" />
+        <location filename="../src/MainWindow.cpp" line="2696" />
+        <location filename="../src/MainWindow.cpp" line="2708" />
+        <location filename="../src/MainWindow.cpp" line="2715" />
         <source>Connected</source>
         <translation>Verbunden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2331" />
+        <location filename="../src/MainWindow.cpp" line="2351" />
         <source>Scanning %1.0/24...</source>
         <translation>Scanne %1.0/24…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2339" />
+        <location filename="../src/MainWindow.cpp" line="2359" />
         <source>Scan Cancelled</source>
         <translation>Scan abgebrochen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2346" />
+        <location filename="../src/MainWindow.cpp" line="2366" />
         <source>Scanning %1.0/24... %2%</source>
         <translation>Scanne %1.0/24… %2 %</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2392" />
+        <location filename="../src/MainWindow.cpp" line="2412" />
         <source>No devices found</source>
         <translation>Keine Geräte gefunden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2396" />
+        <location filename="../src/MainWindow.cpp" line="2416" />
         <source>Found %1 devices</source>
         <translation>%1 Geräte gefunden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2406" />
-        <location filename="../src/MainWindow.cpp" line="2838" />
+        <location filename="../src/MainWindow.cpp" line="2426" />
+        <location filename="../src/MainWindow.cpp" line="2871" />
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2836" />
+        <location filename="../src/MainWindow.cpp" line="2870" />
         <source>Connection Error</source>
         <translation>Verbindungsfehler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2406" />
+        <location filename="../src/MainWindow.cpp" line="2426" />
         <source>Please enter an IP address</source>
         <translation>Bitte eine IP-Adresse eingeben</translation>
     </message>
@@ -1639,729 +1639,735 @@ brew install libmtp</translation>
         <translation>DWARF II ausgeschaltet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="593" />
+        <location filename="../src/MainWindow.cpp" line="613" />
         <source>Device name updated to %1</source>
         <translation>Gerätename geändert in %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="599" />
+        <location filename="../src/MainWindow.cpp" line="619" />
         <source>Device password updated</source>
         <translation>Gerätepasswort geändert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="605" />
+        <location filename="../src/MainWindow.cpp" line="625" />
         <source>Device name</source>
         <translation>Gerätename</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="606" />
+        <location filename="../src/MainWindow.cpp" line="626" />
         <source>Device password</source>
         <translation>Gerätepasswort</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="607" />
+        <location filename="../src/MainWindow.cpp" line="627" />
         <source>%1 update failed: %2</source>
         <translation>%1 konnte nicht geändert werden: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="613" />
+        <location filename="../src/MainWindow.cpp" line="633" />
         <source>Firmware upload accepted: %1</source>
         <translation>Firmware-Upload angenommen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="614" />
+        <location filename="../src/MainWindow.cpp" line="634" />
         <source>Firmware upload failed (%1): %2</source>
         <translation>Firmware-Upload fehlgeschlagen (%1): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="633" />
-        <location filename="../src/MainWindow.cpp" line="1802" />
+        <location filename="../src/MainWindow.cpp" line="653" />
+        <location filename="../src/MainWindow.cpp" line="1822" />
         <source>Unknown</source>
         <translation>Unbekannt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="638" />
+        <location filename="../src/MainWindow.cpp" line="658" />
         <source>Enter new device name</source>
         <translation>Neuen Gerätenamen eingeben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="688" />
+        <location filename="../src/MainWindow.cpp" line="708" />
         <source>Photo saved:</source>
         <translation>Foto gespeichert:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="712" />
+        <location filename="../src/MainWindow.cpp" line="732" />
         <source>Video saved:</source>
         <translation>Video gespeichert:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1069" />
+        <location filename="../src/MainWindow.cpp" line="1089" />
         <source>SCAN</source>
         <translation>SUCHE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1070" />
+        <location filename="../src/MainWindow.cpp" line="1090" />
         <source>CAM</source>
         <translation>KAMERA</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1071" />
+        <location filename="../src/MainWindow.cpp" line="1091" />
         <source>ASTRO</source>
         <translation>ASTRO</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1072" />
+        <location filename="../src/MainWindow.cpp" line="1092" />
         <source>PANO</source>
         <translation>PANO</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1073" />
+        <location filename="../src/MainWindow.cpp" line="1093" />
         <source>GAL</source>
         <translation>GALERIE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1074" />
+        <location filename="../src/MainWindow.cpp" line="1094" />
         <source>SET</source>
         <translation>SETUP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1080" />
+        <location filename="../src/MainWindow.cpp" line="1100" />
         <source>Help / Hilfe</source>
         <translation>Hilfe</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1081" />
+        <location filename="../src/MainWindow.cpp" line="1101" />
         <source>HELP</source>
         <translation>HILFE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1104" />
+        <location filename="../src/MainWindow.cpp" line="1124" />
         <source>Toggle Motor Control</source>
         <translation>Motorsteuerung ein/aus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1106" />
+        <location filename="../src/MainWindow.cpp" line="1126" />
         <source>Toggle Parameters</source>
         <translation>Parameter ein/aus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1108" />
+        <location filename="../src/MainWindow.cpp" line="1128" />
         <source>Toggle Tracking</source>
         <translation>Tracking ein/aus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1186" />
+        <location filename="../src/MainWindow.cpp" line="1206" />
         <source>Starting tracking...</source>
         <translation>Tracking wird gestartet …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1191" />
+        <location filename="../src/MainWindow.cpp" line="1211" />
         <source>Tracking</source>
         <translation>Tracking</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1201" />
+        <location filename="../src/MainWindow.cpp" line="1221" />
         <source>Select Box</source>
         <translation>Rahmen ziehen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1202" />
-        <location filename="../src/MainWindow.cpp" line="1482" />
-        <location filename="../src/MainWindow.cpp" line="2520" />
+        <location filename="../src/MainWindow.cpp" line="1222" />
+        <location filename="../src/MainWindow.cpp" line="1502" />
+        <location filename="../src/MainWindow.cpp" line="2540" />
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1211" />
+        <location filename="../src/MainWindow.cpp" line="1231" />
         <source>Sentry</source>
         <translation>Wächter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1212" />
+        <location filename="../src/MainWindow.cpp" line="1232" />
         <source>UFO</source>
         <translation>UFO</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1222" />
+        <location filename="../src/MainWindow.cpp" line="1242" />
         <source>Source:</source>
         <translation>Quelle:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1224" />
+        <location filename="../src/MainWindow.cpp" line="1244" />
         <source>Tele</source>
         <translation>Tele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1225" />
+        <location filename="../src/MainWindow.cpp" line="1245" />
         <source>Wide</source>
         <translation>Weitwinkel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1232" />
+        <location filename="../src/MainWindow.cpp" line="1252" />
         <source>UFO mode:</source>
         <translation>UFO-Modus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1234" />
+        <location filename="../src/MainWindow.cpp" line="1254" />
         <source>Manual</source>
         <translation>Manuell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1235" />
+        <location filename="../src/MainWindow.cpp" line="1255" />
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1243" />
+        <location filename="../src/MainWindow.cpp" line="1263" />
         <source>Start MOT</source>
         <translation>MOT starten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1246" />
+        <location filename="../src/MainWindow.cpp" line="1266" />
         <source>Track ID</source>
         <translation>ID folgen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1252" />
-        <location filename="../src/MainWindow.cpp" line="1470" />
-        <location filename="../src/MainWindow.cpp" line="2701" />
+        <location filename="../src/MainWindow.cpp" line="1272" />
+        <location filename="../src/MainWindow.cpp" line="1490" />
+        <location filename="../src/MainWindow.cpp" line="2721" />
         <source>Idle</source>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1269" />
+        <location filename="../src/MainWindow.cpp" line="1289" />
         <source>Dual-camera linkage: click on WIDE view</source>
         <translation>Dual-Kamera-Kopplung: in das Weitwinkelbild klicken</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1270" />
+        <location filename="../src/MainWindow.cpp" line="1290" />
         <source>Dual-camera linkage disabled</source>
         <translation>Dual-Kamera-Kopplung deaktiviert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1297" />
+        <location filename="../src/MainWindow.cpp" line="1317" />
         <source>DWARF II IP</source>
         <translation>IP-Adresse der DWARF II</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1301" />
+        <location filename="../src/MainWindow.cpp" line="1321" />
         <source>Subnet (e.g. 192.168.1)</source>
         <translation>Subnetz (z. B. 192.168.1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1310" />
+        <location filename="../src/MainWindow.cpp" line="1330" />
         <source>Scan Network</source>
         <translation>Netzwerk absuchen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1311" />
+        <location filename="../src/MainWindow.cpp" line="1331" />
         <source>Cancel Scan</source>
         <translation>Suche abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1337" />
+        <location filename="../src/MainWindow.cpp" line="1357" />
         <source>IP</source>
         <translation>IP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1345" />
+        <location filename="../src/MainWindow.cpp" line="1365" />
         <source>Network</source>
         <translation>Netzwerk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1354" />
+        <location filename="../src/MainWindow.cpp" line="1374" />
         <source>Client Mode (View Only)</source>
         <translation>Client-Modus (nur ansehen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1355" />
+        <location filename="../src/MainWindow.cpp" line="1375" />
         <source>In Client Mode, the app will only receive data and streams without sending control commands.</source>
         <translation>Im Client-Modus empfängt die App nur Daten und Streams und sendet keine Steuerbefehle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1363" />
+        <location filename="../src/MainWindow.cpp" line="1383" />
         <source>Devices Found:</source>
         <translation>Gefundene Geräte:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1434" />
+        <location filename="../src/MainWindow.cpp" line="1454" />
         <source>Panorama Mode</source>
         <translation>Panorama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1443" />
+        <location filename="../src/MainWindow.cpp" line="1463" />
         <source>Rows:</source>
         <translation>Zeilen:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1448" />
+        <location filename="../src/MainWindow.cpp" line="1468" />
         <source>Cols:</source>
         <translation>Spalten:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1480" />
+        <location filename="../src/MainWindow.cpp" line="1500" />
         <source>Start Panorama</source>
         <translation>Panorama starten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1496" />
+        <location filename="../src/MainWindow.cpp" line="1516" />
         <source>Panorama controller not available</source>
         <translation>Panorama-Steuerung nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1500" />
+        <location filename="../src/MainWindow.cpp" line="1520" />
         <source>Starting...</source>
         <translation>Starte …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1526" />
+        <location filename="../src/MainWindow.cpp" line="1546" />
         <source>Stopping previous pano...</source>
         <translation>Voriges Panorama wird gestoppt …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1544" />
+        <location filename="../src/MainWindow.cpp" line="1564" />
         <source>Stopping...</source>
         <translation>Stoppe …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1636" />
+        <location filename="../src/MainWindow.cpp" line="1656" />
         <source>Panorama saved:</source>
         <translation>Panorama gespeichert:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1714" />
+        <location filename="../src/MainWindow.cpp" line="1734" />
         <source>Photos</source>
         <translation>Fotos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1715" />
+        <location filename="../src/MainWindow.cpp" line="1735" />
         <source>Videos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1716" />
+        <location filename="../src/MainWindow.cpp" line="1736" />
         <source>Burst</source>
         <translation>Serien</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1717" />
+        <location filename="../src/MainWindow.cpp" line="1737" />
         <source>Astro</source>
         <translation>Astro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1718" />
+        <location filename="../src/MainWindow.cpp" line="1738" />
         <source>Panorama</source>
         <translation>Panorama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1725" />
+        <location filename="../src/MainWindow.cpp" line="1745" />
         <source>Application Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1731" />
+        <location filename="../src/MainWindow.cpp" line="1751" />
         <source>Language:</source>
         <translation>Sprache:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1752" />
+        <location filename="../src/MainWindow.cpp" line="1772" />
         <source>Restart Required</source>
         <translation>Neustart erforderlich</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1753" />
+        <location filename="../src/MainWindow.cpp" line="1773" />
         <source>Please restart the application to apply the language change.</source>
         <translation>Bitte die Anwendung neu starten, damit die Sprache übernommen wird.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1757" />
+        <location filename="../src/MainWindow.cpp" line="1777" />
         <source>Storage</source>
         <translation>Speicher</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1770" />
+        <location filename="../src/MainWindow.cpp" line="1790" />
         <source>System Information (DWARF II)</source>
         <translation>Systeminformationen (DWARF II)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1776" />
-        <location filename="../src/MainWindow.cpp" line="1846" />
-        <location filename="../src/MainWindow.cpp" line="1908" />
-        <location filename="../src/MainWindow.cpp" line="2594" />
-        <location filename="../src/MainWindow.cpp" line="2598" />
-        <location filename="../src/MainWindow.cpp" line="2624" />
-        <location filename="../src/MainWindow.cpp" line="2628" />
-        <location filename="../src/MainWindow.cpp" line="2632" />
-        <location filename="../src/MainWindow.cpp" line="2812" />
-        <location filename="../src/MainWindow.cpp" line="2816" />
-        <location filename="../src/MainWindow.cpp" line="2820" />
+        <location filename="../src/MainWindow.cpp" line="1796" />
+        <location filename="../src/MainWindow.cpp" line="1866" />
+        <location filename="../src/MainWindow.cpp" line="1928" />
+        <location filename="../src/MainWindow.cpp" line="2614" />
+        <location filename="../src/MainWindow.cpp" line="2618" />
+        <location filename="../src/MainWindow.cpp" line="2644" />
+        <location filename="../src/MainWindow.cpp" line="2648" />
+        <location filename="../src/MainWindow.cpp" line="2652" />
+        <location filename="../src/MainWindow.cpp" line="2834" />
+        <location filename="../src/MainWindow.cpp" line="2838" />
+        <location filename="../src/MainWindow.cpp" line="2842" />
         <source>Not connected</source>
         <translation>Nicht verbunden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1784" />
+        <location filename="../src/MainWindow.cpp" line="1804" />
         <source>Battery:</source>
         <translation>Akku:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1785" />
-        <location filename="../src/MainWindow.cpp" line="1836" />
+        <location filename="../src/MainWindow.cpp" line="1805" />
+        <location filename="../src/MainWindow.cpp" line="1856" />
         <source>Firmware:</source>
         <translation>Firmware:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1786" />
+        <location filename="../src/MainWindow.cpp" line="1806" />
         <source>SD Card:</source>
         <translation>SD-Karte:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1788" />
+        <location filename="../src/MainWindow.cpp" line="1808" />
         <source>Note: Battery and SD card info are updated when the device sends notifications.</source>
         <translation>Hinweis: Akku- und SD-Werte werden aktualisiert, wenn das Gerät Meldungen sendet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1795" />
+        <location filename="../src/MainWindow.cpp" line="1815" />
         <source>Device HTTP Configuration</source>
         <translation>Geräte-Konfiguration (HTTP)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1801" />
+        <location filename="../src/MainWindow.cpp" line="1821" />
         <source>Current name:</source>
         <translation>Aktueller Name:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1810" />
+        <location filename="../src/MainWindow.cpp" line="1830" />
         <source>New name:</source>
         <translation>Neuer Name:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1812" />
+        <location filename="../src/MainWindow.cpp" line="1832" />
         <source>Apply Name</source>
         <translation>Name ändern</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1820" />
+        <location filename="../src/MainWindow.cpp" line="1840" />
         <source>Password:</source>
         <translation>Passwort:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1823" />
+        <location filename="../src/MainWindow.cpp" line="1843" />
         <source>Current password</source>
         <translation>Aktuell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1826" />
+        <location filename="../src/MainWindow.cpp" line="1846" />
         <source>New password</source>
         <translation>Neu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1827" />
+        <location filename="../src/MainWindow.cpp" line="1847" />
         <source>Apply Password</source>
         <translation>Passwort ändern</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1839" />
+        <location filename="../src/MainWindow.cpp" line="1859" />
         <source>Browse...</source>
         <translation>Wählen …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1840" />
+        <location filename="../src/MainWindow.cpp" line="1860" />
         <source>Upload</source>
         <translation>Hochladen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1854" />
+        <location filename="../src/MainWindow.cpp" line="1874" />
         <source>System Control</source>
         <translation>Systemsteuerung</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1860" />
+        <location filename="../src/MainWindow.cpp" line="1880" />
         <source>Clock:</source>
         <translation>Uhr:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1861" />
+        <location filename="../src/MainWindow.cpp" line="1881" />
         <source>Sync Time Now</source>
         <translation>Jetzt synchronisieren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1869" />
+        <location filename="../src/MainWindow.cpp" line="1889" />
         <source>Timezone:</source>
         <translation>Zeitzone:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1872" />
+        <location filename="../src/MainWindow.cpp" line="1892" />
         <source>Apply</source>
         <translation>Anwenden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1877" />
+        <location filename="../src/MainWindow.cpp" line="1897" />
         <source>Enable MTP mode</source>
         <translation>MTP-Modus aktivieren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1883" />
+        <location filename="../src/MainWindow.cpp" line="1903" />
         <source>CPU mode:</source>
         <translation>CPU-Modus:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1885" />
+        <location filename="../src/MainWindow.cpp" line="1905" />
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1886" />
+        <location filename="../src/MainWindow.cpp" line="1906" />
         <source>Performance</source>
         <translation>Leistung</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1891" />
+        <location filename="../src/MainWindow.cpp" line="1911" />
         <source>RGB ring light</source>
         <translation>RGB-Leuchtring</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1893" />
+        <location filename="../src/MainWindow.cpp" line="1913" />
         <source>Power indicator</source>
         <translation>Betriebsanzeige</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1900" />
+        <location filename="../src/MainWindow.cpp" line="1920" />
         <source>Shutdown</source>
         <translation>Ausschalten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1901" />
+        <location filename="../src/MainWindow.cpp" line="1921" />
         <source>Reboot</source>
         <translation>Neu starten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1980" />
+        <location filename="../src/MainWindow.cpp" line="2000" />
         <source>Enter a device name before applying</source>
         <translation>Vor dem Anwenden einen Gerätenamen eingeben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1986" />
+        <location filename="../src/MainWindow.cpp" line="2006" />
         <source>Updating device name...</source>
         <translation>Gerätename wird geändert …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1999" />
+        <location filename="../src/MainWindow.cpp" line="2019" />
         <source>Enter current and new password before applying</source>
         <translation>Vor dem Anwenden aktuelles und neues Passwort eingeben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2005" />
+        <location filename="../src/MainWindow.cpp" line="2025" />
         <source>Updating device password...</source>
         <translation>Gerätepasswort wird geändert …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2016" />
+        <location filename="../src/MainWindow.cpp" line="2036" />
         <source>Select firmware package</source>
         <translation>Firmware-Paket wählen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2017" />
+        <location filename="../src/MainWindow.cpp" line="2037" />
         <source>Firmware packages (*.bin *.img *.zip *.tar *.gz);;All files (*)</source>
         <translation>Firmware-Pakete (*.bin *.img *.zip *.tar *.gz);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2032" />
+        <location filename="../src/MainWindow.cpp" line="2052" />
         <source>Select a firmware package first</source>
         <translation>Zuerst ein Firmware-Paket wählen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2036" />
+        <location filename="../src/MainWindow.cpp" line="2056" />
         <source>Upload firmware</source>
         <translation>Firmware hochladen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2037" />
+        <location filename="../src/MainWindow.cpp" line="2057" />
         <source>Upload the selected firmware package to the connected DWARF II?</source>
         <translation>Das gewählte Firmware-Paket auf die verbundene DWARF II hochladen?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2044" />
+        <location filename="../src/MainWindow.cpp" line="2064" />
         <source>Uploading firmware package...</source>
         <translation>Firmware-Paket wird hochgeladen …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2102" />
+        <location filename="../src/MainWindow.cpp" line="2122" />
         <source>Shutdown DWARF II</source>
         <translation>DWARF II ausschalten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2103" />
+        <location filename="../src/MainWindow.cpp" line="2123" />
         <source>Power off the connected DWARF II now?</source>
         <translation>Die verbundene DWARF II jetzt ausschalten?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2114" />
+        <location filename="../src/MainWindow.cpp" line="2134" />
         <source>Reboot DWARF II</source>
         <translation>DWARF II neu starten</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2115" />
+        <location filename="../src/MainWindow.cpp" line="2135" />
         <source>Reboot the connected DWARF II now?</source>
         <translation>Die verbundene DWARF II jetzt neu starten?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2129" />
+        <location filename="../src/MainWindow.cpp" line="2149" />
         <source>Draw a tracking box on the live view</source>
         <translation>Einen Tracking-Rahmen im Livebild ziehen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2454" />
+        <location filename="../src/MainWindow.cpp" line="2474" />
         <source>Abort</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2456" />
+        <location filename="../src/MainWindow.cpp" line="2476" />
         <source>Connecting...</source>
         <translation>Verbindung wird aufgebaut…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2458" />
+        <location filename="../src/MainWindow.cpp" line="2478" />
         <source>Connecting to %1</source>
         <translation>Verbinde mit %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2513" />
+        <location filename="../src/MainWindow.cpp" line="2533" />
         <source>DWARF II is still working</source>
         <translation>Die DWARF II arbeitet noch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2514" />
+        <location filename="../src/MainWindow.cpp" line="2534" />
         <source>Stacking is still running.</source>
         <translation>Das Stacking läuft noch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2515" />
+        <location filename="../src/MainWindow.cpp" line="2535" />
         <source>A panorama is still running.</source>
         <translation>Das Panorama läuft noch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2517" />
+        <location filename="../src/MainWindow.cpp" line="2537" />
         <source>Let the DWARF II carry on, or stop it before disconnecting?</source>
         <translation>Soll die DWARF II weiterarbeiten, oder vor dem Trennen stoppen?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2519" />
+        <location filename="../src/MainWindow.cpp" line="2539" />
         <source>Carry on</source>
         <translation>Weiterlaufen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2676" />
+        <location filename="../src/MainWindow.cpp" line="2696" />
         <source>Connected (View Only)</source>
         <translation>Verbunden (nur ansehen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2678" />
+        <location filename="../src/MainWindow.cpp" line="2698" />
         <source>Connected to DWARF II</source>
         <translation>Mit DWARF II verbunden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2678" />
+        <location filename="../src/MainWindow.cpp" line="2698" />
         <source>Connected to DWARF II (View Only)</source>
         <translation>Mit DWARF II verbunden (nur ansehen)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2687" />
-        <location filename="../src/MainWindow.cpp" line="2694" />
-        <location filename="../src/MainWindow.cpp" line="2701" />
+        <location filename="../src/MainWindow.cpp" line="2707" />
+        <location filename="../src/MainWindow.cpp" line="2714" />
+        <location filename="../src/MainWindow.cpp" line="2721" />
         <source>View-only connection</source>
         <translation>Verbindung nur zum Ansehen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2805" />
+        <location filename="../src/MainWindow.cpp" line="2827" />
         <source>Disconnected from DWARF II</source>
         <translation>Verbindung zu DWARF II getrennt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2651" />
+        <location filename="../src/MainWindow.cpp" line="2671" />
         <source>Cancelled</source>
         <translation>Abgebrochen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2653" />
+        <location filename="../src/MainWindow.cpp" line="2673" />
         <source>Connection cancelled</source>
         <translation>Verbindung abgebrochen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2840" />
-        <location filename="../src/MainWindow.cpp" line="3724" />
+        <location filename="../src/MainWindow.cpp" line="2873" />
+        <location filename="../src/MainWindow.cpp" line="3757" />
         <source>Error: %1</source>
         <translation>Fehler: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2254" />
+        <location filename="../src/MainWindow.cpp" line="2274" />
         <source>Ready</source>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1760" />
+        <location filename="../src/MainWindow.cpp" line="1780" />
         <source>Download folder:</source>
         <translation>Download-Ordner:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1763" />
+        <location filename="../src/MainWindow.cpp" line="1783" />
         <source>Change...</source>
         <translation>Ändern...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3436" />
+        <location filename="../src/MainWindow.cpp" line="3469" />
         <source>Select download folder</source>
         <translation>Download-Ordner auswählen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3249" />
+        <location filename="../src/MainWindow.cpp" line="3282" />
         <source>No media found</source>
         <translation>Keine Medien gefunden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="359" />
+        <location filename="../src/MainWindow.cpp" line="592" />
         <source>%1 GB free of %2 GB</source>
         <translation>%1 GB frei von %2 GB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2828" />
+        <location filename="../src/MainWindow.cpp" line="2850" />
         <source>Another app is controlling the DWARF II. Close the DWARFLAB app and connect again.</source>
         <translation>Eine andere App steuert gerade die DWARF II. Bitte die DWARFLAB-App schließen und erneut verbinden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2984" />
+        <location filename="../src/MainWindow.cpp" line="2854" />
+        <source>The DWARF II closed the connection. It serves only one controller: this happens when another app or a second instance connects.</source>
+        <translation>Die DWARF II hat die Verbindung geschlossen. Sie bedient nur eine Steuerung: Das passiert, wenn sich eine andere App oder eine zweite Instanz verbindet.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="3017" />
         <source>Dual-camera linkage at %1, %2</source>
         <translation>Dual-Kamera-Kopplung bei %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3523" />
+        <location filename="../src/MainWindow.cpp" line="3556" />
         <source>Deleting %1...</source>
         <translation>Lösche %1 …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3533" />
+        <location filename="../src/MainWindow.cpp" line="3566" />
         <source>Deleted %1 via HTTP</source>
         <translation>%1 über HTTP gelöscht</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3551" />
+        <location filename="../src/MainWindow.cpp" line="3584" />
         <source>HTTP delete not supported, trying USB/MTP...</source>
         <translation>Löschen per HTTP nicht unterstützt, versuche USB/MTP …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3559" />
+        <location filename="../src/MainWindow.cpp" line="3592" />
         <source>MTP not supported on this platform</source>
         <translation>MTP wird auf dieser Plattform nicht unterstützt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3560" />
-        <location filename="../src/MainWindow.cpp" line="3600" />
-        <location filename="../src/MainWindow.cpp" line="3611" />
-        <location filename="../src/MainWindow.cpp" line="3621" />
+        <location filename="../src/MainWindow.cpp" line="3593" />
+        <location filename="../src/MainWindow.cpp" line="3633" />
+        <location filename="../src/MainWindow.cpp" line="3644" />
+        <location filename="../src/MainWindow.cpp" line="3654" />
         <source>Delete Failed</source>
         <translation>Löschen fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3561" />
+        <location filename="../src/MainWindow.cpp" line="3594" />
         <source>Neither HTTP nor MTP delete is supported.
 
 Please delete files using the official DWARF app.</source>
@@ -2370,36 +2376,36 @@ Please delete files using the official DWARF app.</source>
 Bitte Dateien mit der offiziellen DWARF-App löschen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3569" />
+        <location filename="../src/MainWindow.cpp" line="3602" />
         <source>MTP tools not installed</source>
         <translation>MTP-Werkzeuge nicht installiert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3573" />
+        <location filename="../src/MainWindow.cpp" line="3606" />
         <source>Install MTP tools with:
 sudo apt-get install mtp-tools</source>
         <translation>MTP-Werkzeuge installieren mit:
 sudo apt-get install mtp-tools</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3575" />
+        <location filename="../src/MainWindow.cpp" line="3608" />
         <source>Install MTP tools with:
 brew install libmtp</source>
         <translation>MTP-Werkzeuge installieren mit:
 brew install libmtp</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3577" />
+        <location filename="../src/MainWindow.cpp" line="3610" />
         <source>Connect DWARF II via USB and try again.</source>
         <translation>DWARF II per USB verbinden und erneut versuchen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3580" />
+        <location filename="../src/MainWindow.cpp" line="3613" />
         <source>MTP Tools Required</source>
         <translation>MTP-Werkzeuge erforderlich</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3581" />
+        <location filename="../src/MainWindow.cpp" line="3614" />
         <source>MTP delete requires USB connection and tools.
 
 %1</source>
@@ -2408,17 +2414,17 @@ brew install libmtp</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3591" />
+        <location filename="../src/MainWindow.cpp" line="3624" />
         <source>Deleted %1 via MTP</source>
         <translation>%1 über MTP gelöscht</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3599" />
+        <location filename="../src/MainWindow.cpp" line="3632" />
         <source>MTP delete failed: %1</source>
         <translation>Löschen per MTP fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3601" />
+        <location filename="../src/MainWindow.cpp" line="3634" />
         <source>Could not delete '%1' via MTP:
 %2
 
@@ -2429,74 +2435,74 @@ Make sure DWARF II is connected via USB.</source>
 Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3610" />
+        <location filename="../src/MainWindow.cpp" line="3643" />
         <source>HTTP delete failed: %1</source>
         <translation>Löschen per HTTP fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3612" />
+        <location filename="../src/MainWindow.cpp" line="3645" />
         <source>Could not delete '%1' via HTTP:
 %2</source>
         <translation>„%1“ konnte nicht per HTTP gelöscht werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3622" />
+        <location filename="../src/MainWindow.cpp" line="3655" />
         <source>Not connected to DWARF II.</source>
         <translation>Nicht mit der DWARF II verbunden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3649" />
+        <location filename="../src/MainWindow.cpp" line="3682" />
         <source>No file path available</source>
         <translation>Kein Dateipfad vorhanden</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3655" />
+        <location filename="../src/MainWindow.cpp" line="3688" />
         <source>No DWARF IP configured</source>
         <translation>Keine DWARF-IP konfiguriert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3660" />
+        <location filename="../src/MainWindow.cpp" line="3693" />
         <source>No download folder configured</source>
         <translation>Kein Download-Ordner konfiguriert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3703" />
+        <location filename="../src/MainWindow.cpp" line="3736" />
         <source>Downloading %1...</source>
         <translation>Lade %1 herunter...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3709" />
+        <location filename="../src/MainWindow.cpp" line="3742" />
         <source>Downloaded %1</source>
         <translation>%1 heruntergeladen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3714" />
+        <location filename="../src/MainWindow.cpp" line="3747" />
         <source>Download failed: %1 - %2</source>
         <translation>Download fehlgeschlagen: %1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="739" />
+        <location filename="../src/MainWindow.cpp" line="759" />
         <source>Live Stream (TELE)</source>
         <translation>Live-Stream (TELE)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="742" />
+        <location filename="../src/MainWindow.cpp" line="762" />
         <source>Live Stream (WIDE)</source>
         <translation>Live-Stream (WIDE)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="934" />
+        <location filename="../src/MainWindow.cpp" line="954" />
         <source>%1 deg/s</source>
         <translation>%1 °/s</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3517" />
+        <location filename="../src/MainWindow.cpp" line="3550" />
         <source>Delete Media</source>
         <translation>Medium löschen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3518" />
+        <location filename="../src/MainWindow.cpp" line="3551" />
         <source>Are you sure you want to delete '%1' from the DWARF II?</source>
         <translation>Möchten Sie '%1' wirklich vom DWARF II löschen?</translation>
     </message>
@@ -2655,33 +2661,33 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1558" />
-        <location filename="../src/MainWindow.cpp" line="1584" />
+        <location filename="../src/MainWindow.cpp" line="1578" />
+        <location filename="../src/MainWindow.cpp" line="1604" />
         <source>Starting (%1 x %2)...</source>
         <translation>Starte (%1 × %2) …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1565" />
+        <location filename="../src/MainWindow.cpp" line="1585" />
         <source>Running (%1/%2 photos)</source>
         <translation>Läuft (%1/%2 Fotos)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1608" />
+        <location filename="../src/MainWindow.cpp" line="1628" />
         <source>Running (%1 x %2)...</source>
         <translation>Läuft (%1 × %2) …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1614" />
+        <location filename="../src/MainWindow.cpp" line="1634" />
         <source>Stopped</source>
         <translation>Gestoppt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1621" />
+        <location filename="../src/MainWindow.cpp" line="1641" />
         <source>Failed: %1</source>
         <translation>Fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3165" />
+        <location filename="../src/MainWindow.cpp" line="3198" />
         <source>Completed (%1 x %2)</source>
         <translation>Fertig (%1 × %2)</translation>
     </message>

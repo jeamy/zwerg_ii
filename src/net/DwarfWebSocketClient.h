@@ -21,6 +21,9 @@ public:
   // Why the device closed the connection, as far as it said
   int closeCode() const { return static_cast<int>(m_webSocket.closeCode()); }
   QString closeReason() const { return m_webSocket.closeReason(); }
+  bool closedByDevice() const {
+    return m_webSocket.error() == QAbstractSocket::RemoteHostClosedError;
+  }
 
   // Send command to DWARF II
   void sendCommand(uint32_t moduleId, uint32_t cmd,

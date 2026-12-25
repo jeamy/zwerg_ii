@@ -18,6 +18,9 @@ public:
   explicit DwarfHttpClient(const QString &ip, QObject *parent = nullptr);
   void fetchMediaList();
   void fetchDefaultParamsConfig();
+  // Name, SD card and firmware version. The answer also carries passwords;
+  // only these values leave the client.
+  void fetchDeviceInfo();
   void deleteMedia(const QString &filePath);
   void setDeviceName(const QString &newName,
                      const QString &oldName = QString());
@@ -29,6 +32,8 @@ signals:
   void mediaListReceived(const QJsonDocument &document);
   void defaultParamsConfigReceived(const QJsonDocument &document);
   void mediaDeleted(const QString &filePath);
+  void deviceInfoReceived(const QString &name, int freeGB, int totalGB);
+  void firmwareVersionReceived(const QString &version);
   void deleteError(const QString &filePath, const QString &error);
   void deviceSettingChanged(int mode, const QString &appliedValue);
   void deviceSettingError(int mode, const QString &error);

@@ -200,6 +200,41 @@ void DwarfHttpClient::deleteMedia(const QString &filePath) {
   (*sendDeleteRequest)(true);
 }
 
+void DwarfHttpClient::fetchDeviceInfo() {
+  auto post = [this](const QString &path, auto handle) {
+    QNetworkRequest request(
+        QUrl(QString("http://%1:%2/%3").arg(m_ip).arg(HTTP_PORT).arg(path)));
+    request.setHeader(QNetworkRequest::ContentTypeHeader,
+                      QStringLiteral("application/json"));
+    request.setTransferTimeout(5000);
+    QNetworkReply *reply = m_manager->post(request, QByteArray("{}"));
+    connect(reply, &QNetworkReply::finished, this, [reply, handle]() {
+      reply->deleteLater();
+      const QJsonObject obj =
+          QJsonDocument::fromJson(reply->readAll()).object();
+      if (reply->error() == QNetworkReply::NoError &&
+          obj.value(QStringLiteral("code")).toInt(-1) == 0)
+        handle(obj.value(QStringLiteral("data")).toObject());
+    });
+  };
+
+  post(QStringLiteral("deviceInfo"), [this](const QJsonObject &data) {
+    const QJsonObject card = data.value(QStringLiteral("sdCardInfo")).toObject();
+    const bool hasCard = card.value(QStringLiteral("hasSdcard")).toBool();
+    emit deviceInfoReceived(
+        data.value(QStringLiteral("deviceName")).toString(),
+        hasCard ? card.value(QStringLiteral("availableSize")).toInt() : 0,
+        hasCard ? card.value(QStringLiteral("totalSize")).toInt() : 0);
+  });
+  post(QStringLiteral("firmwareVersion"), [this](const QJsonObject &data) {
+    emit firmwareVersionReceived(
+        QStringLiteral("%1.%2.%3")
+            .arg(data.value(QStringLiteral("majorVersion")).toInt())
+            .arg(data.value(QStringLiteral("minorVersion")).toInt())
+            .arg(data.value(QStringLiteral("patchVersion")).toInt()));
+  });
+}
+
 void DwarfHttpClient::setDeviceName(const QString &newName,
                                     const QString &oldName) {
   const QString trimmedName = newName.trimmed();

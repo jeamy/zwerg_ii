@@ -578,6 +578,26 @@ void MainWindow::ensureHttpClientForCurrentIp() {
   m_httpClientIp = ip;
   connect(m_httpClient, &DwarfHttpClient::mediaListReceived, this,
           &MainWindow::onMediaListReceived);
+  connect(m_httpClient, &DwarfHttpClient::deviceInfoReceived, this,
+          [this](const QString &name, int freeGB, int totalGB) {
+            if (!name.isEmpty()) {
+              setCurrentDeviceName(name);
+              AppConfig *cfg = AppConfig::instance();
+              cfg->setValue("connection", "last_device_name",
+                            m_currentDeviceName);
+              cfg->save();
+            }
+            if (m_sdSpaceLabel && totalGB > 0) {
+              m_sdSpaceLabel->setText(
+                  tr("%1 GB free of %2 GB").arg(freeGB).arg(totalGB));
+              Ui::setState(m_sdSpaceLabel, "");
+            }
+          });
+  connect(m_httpClient, &DwarfHttpClient::firmwareVersionReceived, this,
+          [this](const QString &version) {
+            if (m_firmwareLabel)
+              m_firmwareLabel->setText(version);
+          });
   connect(m_httpClient, &DwarfHttpClient::defaultParamsConfigReceived, this,
           &MainWindow::onDefaultParamsConfigReceived);
   connect(m_httpClient, &DwarfHttpClient::deviceSettingChanged, this,
@@ -2738,8 +2758,10 @@ void MainWindow::onWebSocketConnected() {
   // Load default parameter configuration (params_config.json)
   ensureHttpClientForCurrentIp();
   applyCachedParamsConfig();
-  if (m_httpClient)
+  if (m_httpClient) {
     m_httpClient->fetchDefaultParamsConfig();
+    m_httpClient->fetchDeviceInfo();
+  }
 }
 
 void MainWindow::persistParamsConfig(const QJsonDocument &document) {
@@ -2827,14 +2849,25 @@ void MainWindow::onWebSocketError(const QString &error) {
     if (reason.contains(QLatin1String("DEVICE_OCCUPIED"))) {
       text = tr("Another app is controlling the DWARF II. Close the DWARFLAB "
                 "app and connect again.");
+    } else if (reason.isEmpty() && m_wsClient->closeCode() == 1000 &&
+               m_wsClient->closedByDevice()) {
+      text = tr("The DWARF II closed the connection. It serves only one "
+                "controller: this happens when another app or a second "
+                "instance connects.");
     } else if (!reason.isEmpty() || m_wsClient->closeCode() != 1000) {
       text += QStringLiteral("\n(%1 %2)").arg(m_wsClient->closeCode()).arg(reason);
     }
     qWarning() << "[MainWindow] Connection lost:" << error
                << "code" << m_wsClient->closeCode() << "reason" << reason;
   }
-  QMessageBox::critical(this, tr("Connection Error"), text);
+  // The connection is gone: nothing can be stopped or asked any more
+  if (m_wsClient) {
+    m_wsClient->disconnect();
+    m_wsClient->deleteLater();
+    m_wsClient = nullptr;
+  }
   onDisconnectClicked(); // Ensure full cleanup on error
+  QMessageBox::critical(this, tr("Connection Error"), text);
   m_statusLabel->setText(tr("Error"));
   updateStatusStyle("error");
   statusBar()->showMessage(tr("Error: %1").arg(error));
