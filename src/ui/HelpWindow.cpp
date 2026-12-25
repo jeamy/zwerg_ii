@@ -1,4 +1,6 @@
 #include "HelpWindow.h"
+#include "../AppConfig.h"
+#include <QLocale>
 #include <QLabel>
 #include <QScrollArea>
 
@@ -21,6 +23,14 @@ HelpWindow::HelpWindow(QWidget *parent) : QWidget(parent, Qt::Window) {
     m_browser = new QTextBrowser();
     m_browser->setOpenExternalLinks(true);
     mainLayout->addWidget(m_browser);
+
+    // Start in the language the app runs in
+    const QString appLanguage =
+        AppConfig::instance()
+            ->getValue("ui", "language", QLocale::system().name().left(2))
+            .toString();
+    m_languageCombo->setCurrentIndex(
+        qMax(0, m_languageCombo->findData(appLanguage)));
 
     connect(m_languageCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &HelpWindow::updateContent);
 
@@ -45,93 +55,68 @@ void HelpWindow::updateContent() {
                 li { margin-bottom: 8px; }
                 .note { color: #aaa; font-style: italic; font-size: 0.9em; }
             </style>
-            <h1>zwergII - Detaillierte Anleitung</h1>
-            
-            <h3>1. Verbindung (SCAN & SET)</h3>
-            <p>Um das DWARF II zu steuern, ist eine aktive Netzwerkverbindung erforderlich.</p>
+            <h1>zwergII - Anleitung</h1>
+
+            <h3>Aufbau</h3>
             <ul>
-                <li><b>Netzwerk-Scan:</b> Klicke auf 'Scan Network', um das Teleskop automatisch im lokalen WLAN zu finden. Stelle sicher, dass dein PC mit dem DWARF-WLAN (Dwarf_XXXX) verbunden ist.</li>
-                <li><b>Manuelle IP:</b> Falls der Scan fehlschlägt, gib die IP-Adresse (Standard meist 192.168.8.223 oder 10.1.1.102) direkt ein.</li>
-                <li><b>Verbindungsstatus:</b> Die Statusleiste unten zeigt den aktuellen Ping und die Verbindungsqualität an.</li>
+                <li><b>Oben:</b> Verbindungsstatus, rechts die Knöpfe zum Ein- und Ausblenden von Motorsteuerung, Parametern und Tracking.</li>
+                <li><b>Links:</b> Seitenleiste und die gewählte Seite. Die meisten Einträge erscheinen erst nach dem Verbinden.</li>
+                <li><b>Rechts:</b> Motorsteuerung, Fokus und Kameraparameter. Auf der Astro-Seite wird die Spalte bei Fenstern unter 1600 px ausgeblendet.</li>
             </ul>
 
-            <h3>2. Kamera & Live-Stream (CAM)</h3>
-            <p>Zentrale Steuerung für beide Sensoren des DWARF II.</p>
+            <h3>1. Verbinden (SUCHE)</h3>
             <ul>
-                <li><b>Tele / Wide:</b> Die Tele-Kamera (Astro) und die Weitwinkel-Kamera (Orientierung) können gleichzeitig genutzt werden.</li>
-                <li><b>Picture-in-Picture (PiP):</b> Klicke doppelt auf das kleine Fenster, um die Kameras zu tauschen. Du kannst das PiP-Fenster beliebig verschieben.</li>
-                <li><b>Belichtung (Exposure):</b>
-                    <ul>
-                        <li><i>Auto:</i> Das System regelt Helligkeit automatisch (gut für Tag).</li>
-                        <li><i>Manuell:</i> Shutter (Zeit) und Gain (ISO) können für Astro-Aufnahmen fest eingestellt werden.</li>
-                    </ul>
-                </li>
-                <li><b>IR-Cut Filter:</b>
-                    <ul>
-                        <li><i>CUT:</i> Blockiert Infrarot (natürliche Farben, für Tag).</li>
-                        <li><i>PASS:</i> Lässt Infrarot durch (für Astrofotografie erforderlich).</li>
-                    </ul>
-                </li>
-                <li><b>Bildparameter:</b> Kontrast, Sättigung, Schärfe und Weißabgleich können über das schwebende Overlay-Panel in Echtzeit angepasst werden.</li>
+                <li><b>Netzwerk absuchen:</b> findet die DWARF II im Subnetz; alternativ die IP eintragen (im WLAN der DWARF meist 192.168.88.1) und <b>Verbinden</b>.</li>
+                <li><b>Nur eine Steuerung:</b> Die DWARF II bedient eine Verbindung. Vorher die DWARFLAB-App schließen; verbindet sich eine andere App oder zweite Instanz, wird die bestehende Verbindung getrennt.</li>
+                <li><b>Nur ansehen:</b> Im Client-Modus werden keine Steuerbefehle gesendet.</li>
+                <li><b>Schließen und Trennen:</b> zwergII stoppt dabei Motoren und laufende Vorgänge. Läuft ein Stacking oder Panorama, wird gefragt: Weiterlaufen, Stopp oder Abbrechen. Bei Absturz, Strg+C oder WLAN-Ausfall kann nicht gestoppt werden.</li>
             </ul>
 
-            <h3>3. Astronomie & Navigation (ASTRO)</h3>
-            <p>Die Hauptfunktion für Deep-Sky Beobachtungen.</p>
+            <h3>2. Kamera (KAMERA)</h3>
             <ul>
-                <li><b>Sternkarte:</b> Eine interaktive OpenGL-Karte des Himmels. Nutze das Mausrad zum Zoomen und ziehe mit der Maus zum Navigieren.</li>
-                <li><b>Objektsuche:</b> Über den Suchen-Tab findest du Deep-Sky-Objekte (Messier, NGC) und Sterne.</li>
-                <li><b>GOTO:</b> Wähle ein Objekt aus und klicke auf 'GOTO'. Das Teleskop fährt das Ziel automatisch an.
-                    <br><span class='note'>Hinweis: Das Teleskop muss zuvor kalibriert sein!</span></li>
-                <li><b>Kalibrierung:</b> Führe eine 3-Punkt-Kalibrierung durch, damit das Teleskop seine Orientierung am Himmel kennt.</li>
-                <li><b>LX200 Server:</b> Aktiviere diesen im Unter-Reiter 'Settings' der Astronomie-Seite.
-                    <ul>
-                        <li>Ermöglicht die Fernsteuerung durch Apps wie <b>SkySafari</b> oder <b>Stellarium</b>.</li>
-                        <li>Verwende die IP deines PCs und Port 4030 in der externen App.</li>
-                    </ul>
-                </li>
-                <li><b>Standort & Anzeige:</b> Ebenfalls im Astro-Settings-Tab kannst du Koordinaten setzen oder das Himmelsgitter einblenden.</li>
-                <li><b>Live Stacking:</b> Startet die Aufnahme von mehreren Bildern hintereinander. Diese werden direkt im Gerät kombiniert, um Rauschen zu minimieren. Die App zeigt den Fortschritt und die Anzahl der akzeptierten Frames an.</li>
+                <li><b>TELE / WIDE</b> wählt die Kamera. Ein <b>Doppelklick auf das kleine Bild</b> tauscht die beiden Ansichten; das kleine Bild lässt sich verschieben.</li>
+                <li><b>Aufnahmen:</b> Foto, Video (nur Tele), Serie und Zeitraffer. Sie werden auf der SD-Karte gespeichert.</li>
+                <li><b>Belichtung:</b> Auto oder Manuell (Verschlusszeit). Gain wird immer manuell eingestellt.</li>
+                <li><b>IR-Filter:</b> Haken gesetzt = Pass, sonst IR-Cut (nur Tele; Richtung noch nicht am Gerät bestätigt).</li>
+                <li><b>Bild und Weißabgleich:</b> Helligkeit, Kontrast, Sättigung, Schärfe, Farbton, Farbtemperatur. Werte und Bereiche kommen vom Gerät; gesendet wird beim Loslassen des Reglers.</li>
+                <li><b>Tracking:</b> <i>Rahmen ziehen</i> und im Bild ein Ziel markieren, dazu Wächter-, UFO- und MOT-Modus. Noch nicht als funktionsfähig bestätigt.</li>
             </ul>
 
-            <h3>4. Panorama (PANO)</h3>
-            <p>Erstellung von Mosaik-Aufnahmen mit der Weitwinkel-Kamera.</p>
+            <h3>3. Motor und Fokus</h3>
             <ul>
-                <li><b>Raster-Einstellung:</b> Wähle wie viele Bilder horizontal und vertikal aufgenommen werden sollen (z.B. 3x3 oder 5x5).</li>
-                <li><b>Vorschau:</b> Das Raster wird auf dem Live-Stream eingeblendet, um den Bildausschnitt zu kontrollieren.</li>
-                <li><b>Ablauf:</b> Das Teleskop fährt alle Positionen automatisch ab und speichert das Ergebnis auf der SD-Karte.</li>
+                <li><b>Pfeile oder Joystick</b> gedrückt halten, um zu schwenken; <b>Tempo</b> in fünf Stufen.</li>
+                <li><b>Doppelklick ins große Weitwinkelbild:</b> schwenkt in Richtung des Punkts. Mit <b>Kopplung</b> richtet die DWARF die Tele-Kamera auf den Punkt aus.</li>
+                <li><b>Fokus:</b> AUTO, Einzelschritte (Fern − / Nah +), Dauerfokus (Fern/Nah halten) und ASTRO-AF.</li>
             </ul>
 
-            <h3>5. Motor & Fokus (Overlays)</h3>
-            <p>Feinsteuerung der Hardware-Komponenten.</p>
+            <h3>4. Astro (ASTRO)</h3>
+            <p>Kalibrierung und GOTO brauchen Sterne und funktionieren nicht in Innenräumen.</p>
             <ul>
-                <li><b>Virtueller Joystick:</b> Über das schwebende Overlay kannst du das Teleskop in alle Richtungen bewegen. Die Geschwindigkeit (deg/s) ist stufenlos einstellbar.</li>
-                <li><b>Fokus:</b>
-                    <ul>
-                        <li><i>Auto-Fokus:</i> Das System sucht automatisch die optimale Schärfe.</li>
-                        <li><i>Manuelle Schritte:</i> Nutze die Pfeiltasten für extrem feine Justierung (wichtig für Planeten und Sterne).</li>
-                    </ul>
-                </li>
+                <li><b>Sternkarte:</b> Mausrad zoomt, Ziehen verschiebt, ein Klick wählt ein Objekt, ein <b>Doppelklick startet GOTO</b>. Suche und „Heute Nacht sichtbar“ stehen rechts neben der Karte.</li>
+                <li><b>GOTO und Kalibrierung</b> (Plate-Solving) lassen sich mit <b>Stopp</b> abbrechen.</li>
+                <li><b>Sonne/Mond folgen</b> für das Sonnensystem. <b>Niemals ohne Sonnenfilter auf die Sonne richten.</b></li>
+                <li><b>Stacking:</b> Bilderzahl, Belichtung und Gain wählen; Darkframes nur für Tele. Flat- und Bias-Bilder werden nicht angeboten.</li>
+                <li><b>Einstellungen:</b> Beobachtungsort, Kartendarstellung, EQ-Ausrichtung und LX200-Server (Port 4030) für SkySafari oder Stellarium.</li>
             </ul>
 
-            <h3>6. Galerie & Medien (GAL)</h3>
-            <p>Verwaltung der Aufnahmen auf dem Teleskop.</p>
+            <h3>5. Panorama (PANO)</h3>
             <ul>
-                <li><b>Browser:</b> Durchsuche Fotos, Videos, Astro-Stacks und Panoramen direkt auf der SD-Karte.</li>
-                <li><b>Download:</b> Lade Bilder direkt auf deinen PC herunter. Den Zielordner kannst du im SET-Tab festlegen.</li>
-                <li><b>Lightbox:</b> Klicke auf ein Bild für eine Vollbild-Vorschau.</li>
+                <li>Zeilen und Spalten wählen; das Raster wird im Weitwinkelbild angezeigt.</li>
+                <li><b>Panorama starten</b> und <b>Stopp</b>. Eine bereits laufende Aufnahme wird erkannt, sobald die DWARF den Fortschritt meldet.</li>
             </ul>
 
-            <h3>7. Einstellungen (SET)</h3>
-            <p>Allgemeine Konfiguration der Anwendung.</p>
+            <h3>6. Galerie (GALERIE)</h3>
             <ul>
-                <li><b>Download-Ordner:</b> Zielverzeichnis für Medien-Downloads.</li>
-                <li><b>Sprache:</b> Wechsel zwischen DE/EN (Neustart erforderlich).</li>
-                <li><b>System-Info:</b> Live-Daten (Akku, Firmware, SD-Karte).</li>
-                <li><span class='note'>Wichtig: Spezifische Astro-Einstellungen (LX200, Standort) befinden sich direkt im ASTRO-Tab unter 'Settings'.</span></li>
+                <li>Fotos, Videos, Serien, Astro und Panoramen von der SD-Karte.</li>
+                <li>Ein Klick öffnet die Vorschau mit <b>Herunterladen</b> und <b>Löschen</b>. Der Zielordner wird unter SETUP gewählt.</li>
             </ul>
 
-            <hr>
-            <p><i>Vibe coding mit Unterstützung von Windsurf und verschiedenen KI-Modellen.</i></p>
+            <h3>7. Einstellungen (SETUP)</h3>
+            <ul>
+                <li>Sprache (Neustart nötig) und Download-Ordner.</li>
+                <li>Akku, Firmware, SD-Karte; Gerätename, Passwort und Firmware-Upload.</li>
+                <li>Uhrzeit, Zeitzone, MTP, CPU-Modus, RGB-Ring, Betriebsanzeige, Ausschalten und Neustart.</li>
+            </ul>
         )";
     } else {
         html = R"(
@@ -143,93 +128,68 @@ void HelpWindow::updateContent() {
                 li { margin-bottom: 8px; }
                 .note { color: #aaa; font-style: italic; font-size: 0.9em; }
             </style>
-            <h1>zwergII - Detailed Instructions</h1>
-            
-            <h3>1. Connection (SCAN & SET)</h3>
-            <p>Control of the DWARF II requires an active network connection.</p>
+            <h1>zwergII - Instructions</h1>
+
+            <h3>Layout</h3>
             <ul>
-                <li><b>Network Scan:</b> Click 'Scan Network' to automatically find the telescope on your local Wi-Fi. Ensure your PC is connected to the DWARF Wi-Fi (Dwarf_XXXX).</li>
-                <li><b>Manual IP:</b> If the scan fails, enter the IP address (default is usually 192.168.8.223 or 10.1.1.102) manually.</li>
-                <li><b>Connection Status:</b> The bottom status bar shows current ping and connection quality.</li>
+                <li><b>Top bar:</b> connection status; on the right the buttons that show or hide motor control, parameters and tracking.</li>
+                <li><b>Left:</b> navigation rail and the selected page. Most entries appear after connecting.</li>
+                <li><b>Right:</b> motor control, focus and camera parameters. On the Astro page this column is hidden in windows narrower than 1600 px.</li>
             </ul>
 
-            <h3>2. Camera & Live-Stream (CAM)</h3>
-            <p>Central control for both sensors of the DWARF II.</p>
+            <h3>1. Connecting (SCAN)</h3>
             <ul>
-                <li><b>Tele / Wide:</b> Use the Tele camera (Astro) and the Wide-angle camera (Orientation) simultaneously.</li>
-                <li><b>Picture-in-Picture (PiP):</b> Double-click the small window to swap cameras. You can drag the PiP window to any position.</li>
-                <li><b>Exposure Control:</b>
-                    <ul>
-                        <li><i>Auto:</i> The system adjusts brightness automatically (good for daytime).</li>
-                        <li><i>Manual:</i> Set shutter speed and Gain (ISO) fixed for astrophotography.</li>
-                    </ul>
-                </li>
-                <li><b>IR-Cut Filter:</b>
-                    <ul>
-                        <li><i>CUT:</i> Blocks infrared (natural colors, for daytime).</li>
-                        <li><i>PASS:</i> Passes infrared (required for astrophotography).</li>
-                    </ul>
-                </li>
-                <li><b>Image Parameters:</b> Fine-tune contrast, saturation, sharpness, and white balance in real-time using the floating overlay panel.</li>
+                <li><b>Scan Network</b> finds the DWARF II in the subnet; or enter the IP (usually 192.168.88.1 on the DWARF Wi-Fi) and <b>Connect</b>.</li>
+                <li><b>One controller only:</b> the DWARF II serves a single connection. Close the DWARFLAB app first; another app or a second instance connecting drops the existing one.</li>
+                <li><b>View only:</b> Client Mode sends no control commands.</li>
+                <li><b>Closing and disconnecting:</b> zwergII stops the motors and running jobs. With stacking or a panorama running it asks: Carry on, Stop or Cancel. It cannot stop anything after a crash, Ctrl+C or a Wi-Fi loss.</li>
             </ul>
 
-            <h3>3. Astronomy & Navigation (ASTRO)</h3>
-            <p>Main features for deep-sky observations.</p>
+            <h3>2. Camera (CAM)</h3>
             <ul>
-                <li><b>Star Map:</b> An interactive OpenGL sky map. Use the scroll wheel to zoom and drag with the mouse to navigate.</li>
-                <li><b>Object Search:</b> Find deep-sky objects (Messier, NGC) and stars in the search tab.</li>
-                <li><b>GOTO:</b> Select an object and click 'GOTO'. The telescope will automatically slew to the target.
-                    <br><span class='note'>Note: The telescope must be calibrated first!</span></li>
-                <li><b>Calibration:</b> Perform a 3-point calibration so the telescope knows its orientation in the sky.</li>
-                <li><b>LX200 Server:</b> Enable this in the 'Settings' sub-tab of the Astronomy page.
-                    <ul>
-                        <li>Allows control via apps like <b>SkySafari</b> or <b>Stellarium</b>.</li>
-                        <li>Use your PC's IP and port 4030 in the external app.</li>
-                    </ul>
-                </li>
-                <li><b>Location & Display:</b> Also found in Astro Settings. Set coordinates or toggle the celestial grid.</li>
-                <li><b>Live Stacking:</b> Starts capturing multiple images. They are combined directly in the device to minimize noise. The app shows progress and the number of accepted frames.</li>
+                <li><b>TELE / WIDE</b> selects the camera. <b>Double-click the small picture</b> to swap the two views; the small picture can be dragged.</li>
+                <li><b>Capture:</b> photo, video (tele only), burst and timelapse, saved on the SD card.</li>
+                <li><b>Exposure:</b> auto or manual (shutter time). Gain is always manual.</li>
+                <li><b>IR filter:</b> ticked = Pass, otherwise IR-Cut (tele only; direction not yet confirmed on the device).</li>
+                <li><b>Image and white balance:</b> brightness, contrast, saturation, sharpness, hue, color temperature. Values and ranges come from the device; a slider sends when released.</li>
+                <li><b>Tracking:</b> <i>Select Box</i> and mark a target in the picture, plus sentry, UFO and MOT modes. Not yet confirmed to work.</li>
             </ul>
 
-            <h3>4. Panorama (PANO)</h3>
-            <p>Create mosaic shots using the Wide-angle camera.</p>
+            <h3>3. Motor and focus</h3>
             <ul>
-                <li><b>Grid Setup:</b> Choose how many images to take horizontally and vertically (e.g., 3x3 or 5x5).</li>
-                <li><b>Preview:</b> The grid is overlaid on the live stream to help check the field of view.</li>
-                <li><b>Process:</b> The telescope automatically scans all positions and saves the result to the SD card.</li>
+                <li>Hold the <b>arrows or joystick</b> to move; <b>Speed</b> has five steps.</li>
+                <li><b>Double-click in the large wide picture</b> to move towards that point. With <b>Dual Link</b> the DWARF aims the tele camera at it.</li>
+                <li><b>Focus:</b> AUTO, single steps (Far - / Near +), continuous focus (Hold Far/Near) and ASTRO AF.</li>
             </ul>
 
-            <h3>5. Motor & Focus (Overlays)</h3>
-            <p>Fine control over hardware components.</p>
+            <h3>4. Astro (ASTRO)</h3>
+            <p>Calibration and GOTO need stars and do not work indoors.</p>
             <ul>
-                <li><b>Virtual Joystick:</b> Use the floating overlay to move the telescope in all directions. Speed (deg/s) is adjustable.</li>
-                <li><b>Focus:</b>
-                    <ul>
-                        <li><i>Auto-Focus:</i> The system automatically finds the optimal sharpness.</li>
-                        <li><i>Manual Steps:</i> Use arrow keys for extremely fine adjustment (essential for planets and stars).</li>
-                    </ul>
-                </li>
+                <li><b>Star map:</b> wheel zooms, dragging moves, a click selects an object, a <b>double-click starts GOTO</b>. Search and Visible Tonight are beside the map.</li>
+                <li><b>GOTO and calibration</b> (plate solving) can be ended with <b>Stop</b>.</li>
+                <li><b>Track Sun/Moon</b> for the solar system. <b>Never point at the Sun without a solar filter.</b></li>
+                <li><b>Stacking:</b> choose frames, exposure and gain; dark frames for tele only. Flat and bias frames are not offered.</li>
+                <li><b>Settings:</b> observer location, map display, EQ alignment and the LX200 server (port 4030) for SkySafari or Stellarium.</li>
             </ul>
 
-            <h3>6. Gallery & Media (GAL)</h3>
-            <p>Manage recordings stored on the telescope.</p>
+            <h3>5. Panorama (PANO)</h3>
             <ul>
-                <li><b>Browser:</b> Browse photos, videos, astro-stacks, and panoramas directly on the SD card.</li>
-                <li><b>Download:</b> Download images directly to your PC. Set the destination folder in the SET tab.</li>
-                <li><b>Lightbox:</b> Click an image for a full-screen preview.</li>
+                <li>Choose rows and columns; the grid is shown on the wide picture.</li>
+                <li><b>Start Panorama</b> and <b>Stop</b>. A run already in progress is picked up as soon as the DWARF reports progress.</li>
+            </ul>
+
+            <h3>6. Gallery (GAL)</h3>
+            <ul>
+                <li>Photos, videos, bursts, astro and panoramas from the SD card.</li>
+                <li>A click opens the preview with <b>Download</b> and <b>Delete</b>. Choose the target folder under SET.</li>
             </ul>
 
             <h3>7. Settings (SET)</h3>
-            <p>General application configuration.</p>
             <ul>
-                <li><b>Download Folder:</b> Destination for media downloads.</li>
-                <li><b>Language:</b> Switch between EN/DE (restart required).</li>
-                <li><b>System Info:</b> Live data (Battery, Firmware, SD Space).</li>
-                <li><span class='note'>Note: Specific Astro settings (LX200, Location) are located directly within the ASTRO tab under 'Settings'.</span></li>
+                <li>Language (restart required) and download folder.</li>
+                <li>Battery, firmware, SD card; device name, password and firmware upload.</li>
+                <li>Time, time zone, MTP, CPU mode, RGB ring, power indicator, shutdown and reboot.</li>
             </ul>
-
-            <hr>
-            <p><i>Vibe coding supported by Windsurf and various AI models.</i></p>
         )";
     }
 
