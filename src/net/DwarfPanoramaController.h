@@ -18,6 +18,7 @@ public:
 
     int estimated_completed_tiles = 0;
     bool pano_running = false;
+    bool isRunning() const { return pano_running || m_isRunning; }
 
     void setClient(DwarfWebSocketClient *client);
 

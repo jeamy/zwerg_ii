@@ -1,3 +1,6 @@
+#include <QPushButton>
+#include <QEventLoop>
+#include <QCloseEvent>
 #include <QLocale>
 #include <QScrollArea>
 #include "ui/UiBehaviour.h"
@@ -1648,6 +1651,10 @@ void MainWindow::setupUi() {
       return;
     if (m_contentStack->currentWidget() == m_panoTab) {
       m_panoramaController->sendPanoramaUiOpen();
+      // This switches the shooting mode; parameter IDs differ per mode
+      if (m_cameraController && m_wsClient && m_wsClient->isConnected())
+        m_cameraController->fetchAllParams(
+            DwarfCameraController::CameraKind::Wide);
     }
   });
 
@@ -2451,7 +2458,116 @@ void MainWindow::onConnectClicked() {
   statusBar()->showMessage(tr("Connecting to %1").arg(ip));
 }
 
+void MainWindow::stopAllDeviceActivity() {
+  if (!m_wsClient || !m_wsClient->isConnected() || m_wsClient->isClientMode())
+    return;
+
+  // Motion first
+  if (m_motorController) {
+    m_motorController->stopJoystick();
+    m_motorController->stopMotor(DwarfMotorController::Axis::Azimuth);
+    m_motorController->stopMotor(DwarfMotorController::Axis::Altitude);
+  }
+  if (m_focusController) {
+    m_focusController->stopManualContinuousFocus();
+    m_focusController->stopAstroAutoFocus();
+  }
+  if (m_trackingController) {
+    m_trackingController->stopTrack();
+    m_trackingController->stopSentryMode();
+    m_trackingController->stopUfoMode();
+  }
+  if (m_astroController) {
+    m_astroController->stopCalibration();
+    m_astroController->stopGoto();
+    m_astroController->stopOneClickGoto();
+    m_astroController->stopTrackSpecialTarget();
+    m_astroController->stopLiveStacking();
+    m_astroController->stopWideLiveStacking();
+    m_astroController->stopCaptureDarkFrame();
+    m_astroController->stopEqSolving();
+  }
+  if (m_panoramaController)
+    m_panoramaController->stopPanorama();
+  if (m_cameraController) {
+    using Kind = DwarfCameraController::CameraKind;
+    m_cameraController->stopRecord(Kind::Tele);
+    for (Kind kind : {Kind::Tele, Kind::Wide}) {
+      m_cameraController->stopBurst(kind);
+      m_cameraController->stopTimelapse(kind);
+    }
+  }
+}
+
+bool MainWindow::prepareToLeaveDevice() {
+  if (!m_wsClient || !m_wsClient->isConnected() || m_wsClient->isClientMode())
+    return true;
+
+  const bool stacking =
+      m_astroController && m_astroController->isStackingRunning();
+  const bool panorama =
+      m_panoramaController && m_panoramaController->isRunning();
+  if (stacking || panorama) {
+    QMessageBox box(this);
+    box.setIcon(QMessageBox::Question);
+    box.setWindowTitle(tr("DWARF II is still working"));
+    box.setText(stacking ? tr("Stacking is still running.")
+                         : tr("A panorama is still running."));
+    box.setInformativeText(
+        tr("Let the DWARF II carry on, or stop it before disconnecting?"));
+    QPushButton *keep =
+        box.addButton(tr("Carry on"), QMessageBox::AcceptRole);
+    QPushButton *stop = box.addButton(tr("Stop"), QMessageBox::DestructiveRole);
+    box.addButton(QMessageBox::Cancel)->setText(tr("Cancel"));
+    Ui::setVariant(keep, "primary");
+    Ui::setVariant(stop, "danger");
+    box.setDefaultButton(keep);
+    box.exec();
+
+    if (box.clickedButton() == keep) {
+      // Other stop commands could disturb the running job (mount, tracking):
+      // only end a move started by a click that is still under way
+      if (m_motorController && !m_clickMove.hasExpired()) {
+        m_motorController->stopMotor(DwarfMotorController::Axis::Azimuth);
+        m_motorController->stopMotor(DwarfMotorController::Axis::Altitude);
+      }
+      return true;
+    }
+    if (box.clickedButton() != stop)
+      return false;
+  }
+
+  stopAllDeviceActivity();
+  return true;
+}
+
+void MainWindow::closeEvent(QCloseEvent *event) {
+  if (m_wsClient && m_wsClient->isConnected()) {
+    if (!prepareToLeaveDevice()) {
+      event->ignore();
+      return;
+    }
+  }
+  // The dialog may have taken long enough for the connection to drop
+  if (m_wsClient && m_wsClient->isConnected()) {
+    // The replies no longer matter, and nothing may start after the stops
+    if (m_dispatcher)
+      disconnect(m_wsClient, nullptr, m_dispatcher, nullptr);
+    disconnect(m_wsClient, nullptr, this, nullptr);
+    // Keep running until the queued commands have left
+    QEventLoop loop;
+    connect(m_wsClient, &DwarfWebSocketClient::disconnected, &loop,
+            &QEventLoop::quit);
+    QTimer::singleShot(1500, &loop, &QEventLoop::quit);
+    m_wsClient->disconnect();
+    loop.exec(QEventLoop::ExcludeUserInputEvents);
+  }
+  QMainWindow::closeEvent(event);
+}
+
 void MainWindow::onDisconnectClicked() {
+  if (!prepareToLeaveDevice())
+    return;
   if (m_wsClient) {
     m_wsClient->disconnect();
     m_wsClient->deleteLater();
@@ -2705,7 +2821,19 @@ void MainWindow::onWebSocketDisconnected() {
 }
 
 void MainWindow::onWebSocketError(const QString &error) {
-  QMessageBox::critical(this, tr("Connection Error"), error);
+  QString text = error;
+  if (m_wsClient) {
+    const QString reason = m_wsClient->closeReason();
+    if (reason.contains(QLatin1String("DEVICE_OCCUPIED"))) {
+      text = tr("Another app is controlling the DWARF II. Close the DWARFLAB "
+                "app and connect again.");
+    } else if (!reason.isEmpty() || m_wsClient->closeCode() != 1000) {
+      text += QStringLiteral("\n(%1 %2)").arg(m_wsClient->closeCode()).arg(reason);
+    }
+    qWarning() << "[MainWindow] Connection lost:" << error
+               << "code" << m_wsClient->closeCode() << "reason" << reason;
+  }
+  QMessageBox::critical(this, tr("Connection Error"), text);
   onDisconnectClicked(); // Ensure full cleanup on error
   m_statusLabel->setText(tr("Error"));
   updateStatusStyle("error");
@@ -2864,6 +2992,7 @@ void MainWindow::onMainViewPointClicked(const QPointF &normalizedPos) {
   const double deadZone = 0.1;
 
   double speed = 5.0;
+  m_clickMove.setRemainingTime(1000);
 
   double absNx = std::fabs(nx);
   double absNy = std::fabs(ny);
@@ -3932,9 +4061,11 @@ void MainWindow::loadSettings() {
   m_galleryOverlayEnabled = cfg->getValue("display", "gallery_overlay_enabled", false).toBool();
 
   const int mainStream = cfg->getValue("display", "main_stream", 0).toInt();
-  const int pipStream = cfg->getValue("display", "pip_stream", 1).toInt();
   m_mainStream = (mainStream == 1) ? CameraStream::Wide : CameraStream::Tele;
-  m_pipStream = (pipStream == 1) ? CameraStream::Wide : CameraStream::Tele;
+  // Not read back: older files can hold the same camera for both views, and
+  // then swapping them does nothing
+  m_pipStream = (m_mainStream == CameraStream::Tele) ? CameraStream::Wide
+                                                     : CameraStream::Tele;
   updateCameraStreamViews();
 
   if (m_pipContainer) {

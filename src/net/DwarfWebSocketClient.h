@@ -18,6 +18,9 @@ public:
   bool isConnected() const;
   bool isClientMode() const { return m_clientMode; }
   QString ip() const { return m_ip; }
+  // Why the device closed the connection, as far as it said
+  int closeCode() const { return static_cast<int>(m_webSocket.closeCode()); }
+  QString closeReason() const { return m_webSocket.closeReason(); }
 
   // Send command to DWARF II
   void sendCommand(uint32_t moduleId, uint32_t cmd,

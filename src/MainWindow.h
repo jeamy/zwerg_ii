@@ -4,6 +4,7 @@
 #include "net/DwarfMessageDispatcher.h"
 #include "net/DwarfWebSocketClient.h"
  #include "net/DwarfCameraController.h"
+#include <QDeadlineTimer>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QElapsedTimer>
@@ -213,6 +214,7 @@ private:
 protected:
   bool eventFilter(QObject *obj, QEvent *event) override;
   void resizeEvent(QResizeEvent *event) override;
+  void closeEvent(QCloseEvent *event) override;
 
 private:
   DwarfFinder *m_finder;
@@ -246,9 +248,16 @@ private:
   DraggablePiP *m_pipContainer;
   DwarfMjpegView *m_mainVideoWidget;
   DwarfMjpegView *m_pipVideoWidget;
-  CameraStream m_mainStream;
-  CameraStream m_pipStream;
+  // The PiP view always shows the other camera
+  CameraStream m_mainStream = CameraStream::Tele;
+  CameraStream m_pipStream = CameraStream::Wide;
   void updateCameraStreamViews();
+  // Stop motion and running jobs on the device; it keeps going otherwise
+  void stopAllDeviceActivity();
+  // Asks what to do with a running stacking or panorama, then stops the rest.
+  // False: the user cancelled, stay connected.
+  bool prepareToLeaveDevice();
+  QDeadlineTimer m_clickMove; // motor move started by a click on the video
   void updateStreamRouting();
   void startStreaming(const QString &ip);
   void stopStreaming();

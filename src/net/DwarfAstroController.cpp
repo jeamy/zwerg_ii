@@ -127,6 +127,10 @@ void DwarfAstroController::oneClickGotoDSO(double ra, double dec, const QString 
     emit gotoStarted(targetName);
 }
 
+void DwarfAstroController::stopOneClickGoto() {
+    sendCommand(AstroCmd::STOP_ONE_CLICK_GOTO, QByteArray());
+}
+
 void DwarfAstroController::stopGoto() {
     qDebug() << "Stopping GOTO...";
     dwarf::ReqStopGoto req;
@@ -666,6 +670,8 @@ void DwarfAstroController::handleNotification(quint32 cmd, const QByteArray &dat
         case NotifyCmd::STACKING_PROGRESS: {
             dwarf::ResNotifyProgressCaptureRawLiveStacking res;
             if (res.ParseFromArray(data.data(), data.size())) {
+                if (m_stackingState == 0)
+                    m_stackingState = 1; // already running when we connected
                 m_stackingTotalFrames = res.total_count();
                 m_stackingCurrentFrame = res.current_count();
                 m_stackingStackedFrames = res.stacked_count();
@@ -685,6 +691,8 @@ void DwarfAstroController::handleNotification(quint32 cmd, const QByteArray &dat
         case NotifyCmd::WIDE_STACKING_PROGRESS: {
             dwarf::ResNotifyProgressCaptureWideRawLiveStacking res;
             if (res.ParseFromArray(data.data(), data.size())) {
+                if (m_stackingState == 0)
+                    m_stackingState = 1; // already running when we connected
                 m_stackingTotalFrames = res.total_count();
                 m_stackingCurrentFrame = res.current_count();
                 m_stackingStackedFrames = res.stacked_count();

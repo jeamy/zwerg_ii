@@ -23,6 +23,7 @@ public:
     void gotoDSO(double ra, double dec, const QString &targetName);
     void oneClickGotoDSO(double ra, double dec, const QString &targetName);
     void stopGoto();
+    void stopOneClickGoto();
     
     // GOTO Solar System (GPS needed)
     void gotoSolarSystem(int index, double lon, double lat, const QString &targetName);
@@ -54,6 +55,8 @@ public:
     
     // Stacking state getters
     bool isStacking() const { return m_stackingState != 0; }
+    // State 1 of the API: running (2 stopping, 3 stopped)
+    bool isStackingRunning() const { return m_stackingState == 1; }
     int stackingState() const { return m_stackingState; }
     void getStackingProgress(int &current, int &total, int &stacked, int &rejected) const;
     void getStackingSettings(int &expIndex, int &gainIndex, int &binIndex) const;
