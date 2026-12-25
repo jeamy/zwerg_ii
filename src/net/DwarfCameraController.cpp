@@ -524,10 +524,13 @@ void DwarfCameraController::handleParamNotification(const QByteArray &data) {
 void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
                                                 const QByteArray &data) {
   // Determine camera kind from module ID
-  CameraKind kind = (moduleId == 1) ? CameraKind::Tele : CameraKind::Wide;
+  // Wide commands are 12xxx. Some of their replies (wide timelapse) arrive on
+  // the tele module, so go by the command, not the module.
+  const CameraKind kind =
+      (cmd >= 12000 && cmd < 13000) ? CameraKind::Wide : CameraKind::Tele;
 
   // Handle PHOTO response (10002 for Tele, 12022 for Wide)
-  if ((moduleId == 1 && cmd == 10002) || (moduleId == 2 && cmd == 12022)) {
+  if (cmd == 10002 || cmd == 12022) {
     dwarf::ComResponse res;
     bool ok = res.ParseFromArray(data.data(), data.size());
     const int code = ok ? res.code() : -1;
@@ -544,7 +547,7 @@ void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
   }
 
   // Handle BURST response
-  if ((moduleId == 1 && cmd == 10003) || (moduleId == 2 && cmd == 12023)) {
+  if (cmd == 10003 || cmd == 12023) {
     dwarf::ComResponse res;
     const bool ok = res.ParseFromArray(data.data(), data.size());
     const int code = ok ? res.code() : -1;
@@ -553,7 +556,7 @@ void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
     return;
   }
 
-  if ((moduleId == 1 && cmd == 10004) || (moduleId == 2 && cmd == 12024)) {
+  if (cmd == 10004 || cmd == 12024) {
     dwarf::ComResponse res;
     const bool ok = res.ParseFromArray(data.data(), data.size());
     const int code = ok ? res.code() : -1;
@@ -563,7 +566,7 @@ void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
   }
 
   // Handle TIMELAPSE response
-  if ((moduleId == 1 && cmd == 10033) || (moduleId == 2 && cmd == 12025)) {
+  if (cmd == 10033 || cmd == 12025) {
     dwarf::ComResponse res;
     const bool ok = res.ParseFromArray(data.data(), data.size());
     const int code = ok ? res.code() : -1;
@@ -572,7 +575,7 @@ void DwarfCameraController::handleCameraMessage(quint32 moduleId, quint32 cmd,
     return;
   }
 
-  if ((moduleId == 1 && cmd == 10034) || (moduleId == 2 && cmd == 12026)) {
+  if (cmd == 10034 || cmd == 12026) {
     dwarf::ComResponse res;
     const bool ok = res.ParseFromArray(data.data(), data.size());
     const int code = ok ? res.code() : -1;
