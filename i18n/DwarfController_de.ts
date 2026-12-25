@@ -1618,11 +1618,6 @@ brew install libmtp</translation>
         <translation>Bitte eine IP-Adresse eingeben</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="356"/>
-        <source>%1 GB / %2 GB free</source>
-        <translation>%1 GB / %2 GB frei</translation>
-    </message>
-    <message>
         <location filename="../src/MainWindow.cpp" line="462"/>
         <source>Shutdown in progress...</source>
         <translation>Gerät wird ausgeschaltet …</translation>
@@ -2294,6 +2289,11 @@ brew install libmtp</translation>
         <location filename="../src/MainWindow.cpp" line="3120"/>
         <source>No media found</source>
         <translation>Keine Medien gefunden</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="356"/>
+        <source>%1 GB free of %2 GB</source>
+        <translation>%1 GB frei von %2 GB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2856"/>

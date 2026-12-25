@@ -18,8 +18,8 @@ message ResNotifyChargeStatus {
 
 // 15203 - SD Card Info
 message ResNotifySDcardInfo {
-  int64 total = 1;      // Total capacity in bytes
-  int64 available = 2;  // Available space in bytes
+  uint32 available = 1; // Free space in GB
+  uint32 total = 2;     // Capacity in GB
 }
 
 // 15206 - Dark Frame Operation State

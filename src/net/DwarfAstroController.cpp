@@ -625,8 +625,7 @@ void DwarfAstroController::handleNotification(quint32 cmd, const QByteArray &dat
         case NotifyCmd::SD_CARD_INFO: {
             dwarf::ResNotifySDcardInfo res;
             if (res.ParseFromArray(data.data(), data.size())) {
-                // Values are in MB
-                emit sdCardInfoReceived(res.total() / 1024.0f, res.available() / 1024.0f);
+                emit sdCardInfoReceived(res.total(), res.available());
             }
             break;
         }

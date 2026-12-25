@@ -353,7 +353,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
     connect(m_astroController, &DwarfAstroController::sdCardInfoReceived, this, [this](float total, float free) {
         if (m_sdSpaceLabel) {
-            m_sdSpaceLabel->setText(tr("%1 GB / %2 GB free").arg(QString::number(free, 'f', 1)).arg(QString::number(total, 'f', 1)));
+            m_sdSpaceLabel->setText(tr("%1 GB free of %2 GB").arg(free).arg(total));
             Ui::setState(m_sdSpaceLabel, "");
         }
     });
