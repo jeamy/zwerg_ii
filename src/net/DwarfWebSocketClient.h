@@ -2,6 +2,7 @@
 
 #include "base.pb.h"
 #include <QObject>
+#include <QElapsedTimer>
 #include <QTimer>
 #include <QWebSocket>
 #include <memory>
@@ -53,6 +54,9 @@ private:
   QString m_ip;
   bool m_clientMode;
   QTimer m_pingTimer;
+  QElapsedTimer m_lastReceived; // any message, "pong" included
+  // Several heartbeats without an answer: the device is gone
+  static constexpr int SILENCE_LIMIT_MS = 20000;
   QString m_clientId;
 
   static constexpr int WEBSOCKET_PORT = 9900;

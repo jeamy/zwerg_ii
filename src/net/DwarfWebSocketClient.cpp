@@ -91,6 +91,7 @@ void DwarfWebSocketClient::sendTextCommand(const QString &text) {
 
 void DwarfWebSocketClient::onConnected() {
   qDebug() << "WebSocket connected to" << m_ip;
+  m_lastReceived.start();
   m_pingTimer.start();
   emit connected();
 }
@@ -102,6 +103,7 @@ void DwarfWebSocketClient::onDisconnected() {
 }
 
 void DwarfWebSocketClient::onBinaryMessageReceived(const QByteArray &message) {
+  m_lastReceived.start();
   dwarf::WsPacket packet;
   if (!packet.ParseFromArray(message.data(), message.size())) {
     qWarning() << "Failed to parse WsPacket";
@@ -117,6 +119,7 @@ void DwarfWebSocketClient::onBinaryMessageReceived(const QByteArray &message) {
 }
 
 void DwarfWebSocketClient::onTextMessageReceived(const QString &message) {
+  m_lastReceived.start();
   // DWARF API 4.6: Server returns "pong" in response to "ping"
   if (message == QStringLiteral("pong")) {
     qDebug() << "[DwarfWebSocketClient] Received heartbeat pong";
@@ -134,6 +137,17 @@ void DwarfWebSocketClient::onError(QAbstractSocket::SocketError error) {
 void DwarfWebSocketClient::sendPing() {
   if (!isConnected())
     return;
+
+  // A device that was switched off or left the Wi-Fi closes nothing
+  if (m_lastReceived.isValid() && m_lastReceived.elapsed() > SILENCE_LIMIT_MS) {
+    qWarning() << "[DwarfWebSocketClient] No answer for"
+               << m_lastReceived.elapsed() << "ms, giving up";
+    m_pingTimer.stop();
+    m_webSocket.abort();
+    emit errorOccurred(tr("The DWARF II no longer answers. Is it switched on "
+                          "and in the network?"));
+    return;
+  }
 
   // DWARF API 4.6: Client sends "ping", server returns "pong"
   m_webSocket.sendTextMessage(QStringLiteral("ping"));

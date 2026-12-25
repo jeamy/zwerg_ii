@@ -159,7 +159,7 @@ void MediaLightbox::loadFullImage() {
     m_downloader = new DwarfFtpDownloader(this);
     connect(m_downloader, &DwarfFtpDownloader::downloadError, this, [this]() {
       m_infoLabel->setText(m_info + QStringLiteral(" | ") +
-                           tr("Full image could not be loaded"));
+                           tr("Full image could not be loaded (is the DWARF II on?)"));
     });
   }
   m_infoLabel->setText(m_info + QStringLiteral(" | ") +
@@ -179,7 +179,7 @@ void MediaLightbox::loadFullImage() {
         QPixmap full;
         if (!full.loadFromData(data)) {
           m_infoLabel->setText(m_info + QStringLiteral(" | ") +
-                               tr("Full image could not be loaded"));
+                               tr("Full image could not be loaded (is the DWARF II on?)"));
           return;
         }
         m_pixmap = full;

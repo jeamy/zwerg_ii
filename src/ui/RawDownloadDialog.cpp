@@ -62,7 +62,8 @@ RawDownloadDialog::RawDownloadDialog(const QString &ip,
                            readListing(listing);
                          else
                            m_status->setText(
-                               tr("The file list could not be read."));
+                               tr("The file list could not be read. Is the DWARF II "
+                                  "still on and in the network?"));
                        });
 }
 

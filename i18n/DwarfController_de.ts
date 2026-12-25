@@ -1495,6 +1495,14 @@ brew install libmtp</translation>
     </message>
 </context>
 <context>
+    <name>DwarfWebSocketClient</name>
+    <message>
+        <location filename="../src/net/DwarfWebSocketClient.cpp" line="147" />
+        <source>The DWARF II no longer answers. Is it switched on and in the network?</source>
+        <translation>Die DWARF II antwortet nicht mehr. Ist sie eingeschaltet und im Netz?</translation>
+    </message>
+</context>
+<context>
     <name>HelpWindow</name>
     <message>
         <location filename="../src/ui/HelpWindow.cpp" line="8" />
@@ -2602,8 +2610,8 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
     <message>
         <location filename="../src/ui/MediaLightbox.cpp" line="162" />
         <location filename="../src/ui/MediaLightbox.cpp" line="182" />
-        <source>Full image could not be loaded</source>
-        <translation>Volles Bild konnte nicht geladen werden</translation>
+        <source>Full image could not be loaded (is the DWARF II on?)</source>
+        <translation>Volles Bild konnte nicht geladen werden (ist die DWARF II an?)</translation>
     </message>
     <message>
         <location filename="../src/ui/MediaLightbox.cpp" line="166" />
@@ -2757,52 +2765,52 @@ Bitte prüfen, ob die DWARF II per USB verbunden ist.</translation>
     </message>
     <message>
         <location filename="../src/ui/RawDownloadDialog.cpp" line="65" />
-        <source>The file list could not be read.</source>
-        <translation>Die Dateiliste konnte nicht gelesen werden.</translation>
+        <source>The file list could not be read. Is the DWARF II still on and in the network?</source>
+        <translation>Die Dateiliste konnte nicht gelesen werden. Ist die DWARF II noch eingeschaltet und im Netz?</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="86" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="87" />
         <source>This session has no raw frames on the device.</source>
         <translation>Zu dieser Aufnahme liegen keine Rohbilder auf dem Gerät.</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="87" />
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="191" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="88" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="192" />
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="91" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="92" />
         <source>%1 files, %2. Target folder: %3</source>
         <translation>%1 Dateien, %2. Zielordner: %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="99" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="100" />
         <source>The target folder could not be created: %1</source>
         <translation>Der Zielordner konnte nicht angelegt werden: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="110" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="111" />
         <source>Not enough space: %1 needed, %2 free.</source>
         <translation>Zu wenig Platz: %1 nötig, %2 frei.</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="139" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="140" />
         <source>File %1 of %2, %3 of %4</source>
         <translation>Datei %1 von %2, %3 von %4</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="158" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="159" />
         <source>Writing failed: %1</source>
         <translation>Schreiben fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="181" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="182" />
         <source>Done: %1 files in %2</source>
         <translation>Fertig: %1 Dateien in %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/RawDownloadDialog.cpp" line="186" />
+        <location filename="../src/ui/RawDownloadDialog.cpp" line="187" />
         <source>%1 of %2 files failed. Start again to fetch the missing ones.</source>
         <translation>%1 von %2 Dateien fehlgeschlagen. Erneut starten, um die fehlenden zu holen.</translation>
     </message>
