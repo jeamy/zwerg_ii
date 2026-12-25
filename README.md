@@ -8,6 +8,30 @@ Desktop application for controlling the **DWARF II smart telescope**.
 
 This project implements communication with the device via **WebSocket (Protobuf)** and **HTTP**, provides a modern Qt UI client, and includes extensive protocol/API documentation in this repository.
 
+## Screenshots
+
+Taken from the app connected to a DWARF II.
+
+| Camera | Network scan |
+|---|---|
+| ![Camera page with live view, tracking and the motor, focus and parameter column](docs/screenshots/cam.png) | ![Scan page with the device found on the network](docs/screenshots/scan.png) |
+
+| Astro star map | Gallery, Astro tab |
+|---|---|
+| ![Star map with object search, calibration and solar system tracking](docs/screenshots/astro.png) | ![Stacked astro images stored on the device](docs/screenshots/gallery-astro.png) |
+
+| Settings |
+|---|
+| ![Application, device and system settings](docs/screenshots/settings.png) |
+
+## Status
+
+Not every function has been verified against a device yet.
+
+- **Verified on a DWARF II:** brightness, contrast, exposure, gain and color temperature on both cameras; live view.
+- **Open:** object tracking has not been shown to work. The direction of the IR filter switch is unconfirmed, and the wide camera reports white balance auto/manual the other way round than the tele camera.
+- **One controller at a time:** close the DWARFLAB app on the phone, otherwise the device may refuse the connection (`DEVICE_OCCUPIED`).
+
 ## Features
 
 - **Connection & Discovery**
@@ -17,7 +41,7 @@ This project implements communication with the device via **WebSocket (Protobuf)
 - **Camera**
   - Tele and wide camera control
   - Photo, burst, timelapse, and Tele video capture
-  - Camera parameters such as exposure, gain, white balance, IR-cut, and image tuning
+  - Camera parameters such as exposure, gain, white balance, IR-cut, and image tuning; IDs, ranges and value lists are read from the device for the current shooting mode
 - **Live view / Streams**
   - MJPEG/JPG live streams (`mainstream` / `secondstream`)
   - Picture-in-picture (PiP) and multi-view UI
@@ -32,6 +56,8 @@ This project implements communication with the device via **WebSocket (Protobuf)
   - Focus control including autofocus, continuous focus, and astro autofocus
   - Live tracking overlay for object tracking and related tracking modes
   - Panorama capture workflow
+- **User interface**
+  - Top bar, navigation rail, docked motor/focus/parameter column; one dark theme (`styles/app.qss`, Geist fonts)
 - **Media/Gallery**
   - Media lists, thumbnails, lightbox view
   - Download via FTP 
@@ -57,6 +83,7 @@ This project implements communication with the device via **WebSocket (Protobuf)
   - `proto/` (`.proto` files + generated Protobuf artifacts)
 - `capture/` (tcpdump/pcapng captures + scripts/notes for dataflow between camera and app)
 - `styles/` (Qt stylesheet `app.qss`)
+- `resources/` (icons and fonts)
 - `i18n/` (translations `.qm`)
 - `docs/` (API/protocol documentation)
 - `data/` (catalog data / helper scripts)
@@ -261,12 +288,14 @@ After the build (in the `build/` directory), run the generated binary:
 
 - **Power on the DWARF II**
 - Connect to the **DWARF II Wi-Fi** (typically AP mode)
-- In the app, use the device IP (often `192.168.88.1`)
+- In the app, use the device IP (often `192.168.88.1`), or join the DWARF II to your own Wi-Fi and use **SCAN**
+- Close the DWARFLAB phone app before connecting
 - Connect and use the modules (camera/astro/motor/gallery)
 
 ## Documentation
 
 - **API/Protocol (DWARF II)**: [`docs/DWARF_II_API_COMPLETE.md`](docs/DWARF_II_API_COMPLETE.md)
+- **Camera parameters (as used by the DWARFLAB app)**: [`docs/APP_PROTOCOL_CAMERA_PARAMS.md`](docs/APP_PROTOCOL_CAMERA_PARAMS.md)
 - **Development setup**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 
 ## Notes
@@ -277,6 +306,8 @@ After the build (in the `build/` directory), run the generated binary:
 ## License
 
 MIT License. See [`LICENSE`](LICENSE).
+
+The bundled Geist fonts are licensed under the SIL Open Font License, see [`resources/fonts/OFL.txt`](resources/fonts/OFL.txt).
 
 ## Release Build Scripts
 
